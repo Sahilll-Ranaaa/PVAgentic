@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<title>The PV Hub – Enterprise process automation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#04070F;--panel:#0A2733;--teal:#1BB1CB;--blue:#2F5BFF;--bg:#F5F5F5;--ink:#0B1020;--line:#D6D9E0;--btn:#0A1226;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;font-weight:500;letter-spacing:-.035em;line-height:1.14;margin:0}
+a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1536px,100% - 96px);margin-inline:auto}
+section{padding:112px 0}
+.eyebrow{font:600 14px/1 Inter;letter-spacing:.02em;text-transform:uppercase;color:var(--blue);margin:0 0 20px;display:block}
+.dk .eyebrow{color:var(--teal)}
+h2{font-size:clamp(34px,3.6vw,56px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 25px;border-radius:4px;font:600 16px Inter;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.btn.pri{background:var(--btn);color:#fff}.btn.pri:hover{background:#1b2540}
+.btn.wh{background:#fff;color:var(--ink)}.btn.wh:hover{background:#e6e9ef}
+.btn.out{border-color:#33394A;color:#fff;background:transparent}.btn.out:hover{border-color:#fff}
+.btn.lt{border-color:#D5D8DF;background:#F8F8F8;font-size:14px;padding:11px 18px;color:var(--ink)}.btn.lt:hover{background:#fff;border-color:var(--ink)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:#F8F8F8;border-bottom:1px solid #1d1d1d}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:88px;width:min(1800px,100% - 96px);margin-inline:auto}
+.logo{display:inline-flex;align-items:center}.logo svg,.logo img{height:37px;width:auto;display:block;object-fit:contain}
+.nav ul{display:flex;gap:38px;font-weight:500;font-size:17px}.nav ul a{display:inline-flex;align-items:center;gap:8px}.nav ul a:hover{opacity:.65}
+.nav .btn{justify-self:end;padding:12px 20px}
+.nav ul svg{width:14px;height:14px}
+
+/* hero */
+.dk{background:var(--dark);color:#fff}
+.hero{min-height:calc(100vh - 72px);display:flex;flex-direction:column;justify-content:center;padding:80px 0;text-align:left;position:relative;overflow:hidden;box-sizing:border-box}
+.hero-in{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center;will-change:opacity,transform}
+.hero-col-left{display:flex;flex-direction:column;align-items:flex-start}
+.hero h1{font-size:clamp(34px,3.6vw,54px);font-weight:500;letter-spacing:-.035em;line-height:1.18;margin:0 0 20px;color:#FFFFFF}
+.hero h1 span.ai-gradient{background:linear-gradient(135deg,#38BDF8 0%,#818CF8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.lead{max-width:540px;margin:0 0 26px;font-size:17.5px;line-height:1.6;color:#C4C9D6}
+.hero ul{margin:0 0 34px;display:flex;flex-direction:column;gap:12px;padding:0;list-style:none}
+.hero li{display:flex;gap:10px;align-items:center;font-size:15px;color:#E1E4EC}
+.hero li svg{color:var(--teal);width:18px;height:18px;flex-shrink:0}
+.hero .cta{display:flex;gap:16px;justify-content:flex-start;flex-wrap:wrap}
+
+/* Right Side Image / Visual Mockup */
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center}
+.hero-visual::before{content:"";position:absolute;inset:-20px;background:radial-gradient(circle at 50% 50%,rgba(47,91,255,.22),rgba(6,182,212,.12) 40%,transparent 70%);z-index:0;pointer-events:none;filter:blur(35px)}
+.hero-img{position:relative;z-index:1;width:100%;max-width:580px;height:auto;border-radius:18px;box-shadow:0 20px 50px -12px rgba(0,0,0,.5);transition:transform .35s ease}
+.hero-img:hover{transform:translateY(-3px) scale(1.015)}
+
+@media(max-width:1024px){
+  .hero{min-height:auto;padding:72px 0 50px}
+  .hero-in{grid-template-columns:1fr;gap:36px;text-align:left}
+  .hero p.lead{max-width:100%}
+  .hero-visual{justify-content:center}
+  .hero-img{max-width:520px}
+}
+@media(max-width:600px){
+  .hero{padding:54px 0 36px}
+  .hero h1{font-size:32px;line-height:1.2}
+  .hero p.lead{font-size:15.5px}
+  .hero ul{gap:10px;margin-bottom:28px}
+  .hero li{font-size:14px}
+  .hero .cta{flex-direction:column;width:100%}
+  .hero .cta .btn{width:100%;text-align:center}
+}
+
+/* stats */
+.stats{padding:60px 0 120px}
+.stats h2{margin-bottom:60px;font-size:clamp(28px,2.8vw,42px)}
+.sg{display:grid;grid-template-columns:repeat(4,1fr)}
+.sg div{border-left:1px solid #2A2F3B;padding:0 38px;min-height:130px}
+.sg b{display:block;font:500 clamp(44px,4.4vw,64px)/1 Manrope;letter-spacing:-.04em;margin-bottom:14px}.sg sup{font-size:.4em;vertical-align:top;position:relative;top:.15em;margin-right:2px}
+.sg span{font-size:18px;line-height:1.55;display:block;max-width:300px}
+
+/* light section header */
+.hd{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;margin-bottom:84px}
+.hd p{margin:34px 0 0;max-width:430px;font-size:16px;line-height:1.65;justify-self:start}
+.hd h2{max-width:11em}
+
+.ib{width:48px;height:48px;border-radius:5px;border:1px solid #D9DEF3;background:#F0F3FF;display:grid;place-items:center;color:var(--blue);margin-bottom:50px;transition:transform .3s,background .3s}
+.ib svg{width:22px;height:22px}
+
+
+
+/* about */
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center}
+.ab h2{margin-bottom:28px}.ab p{margin:0 0 26px;max-width:32em}
+.ab li{display:flex;gap:14px;align-items:center;padding:6px 0;font-size:16px}.ab li svg{color:var(--blue);width:20px;height:20px}
+.ab .btn{margin-top:30px}
+.slot{aspect-ratio:1/1;border-radius:14px;background:#E8E8E8;width:100%;max-width:580px;justify-self:end;overflow:hidden;box-shadow:0 20px 48px -16px rgba(11,16,32,.12);border:1px solid #E2E6EF;position:relative}
+.slot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.slot:hover img{transform:scale(1.02)}
+
+/* faq */
+.fq details{border-bottom:1px solid var(--line)}.fq details:first-child{border-top:1px solid var(--line)}
+.fq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-weight:600;font-size:18px;cursor:pointer;list-style:none}
+.fq summary::-webkit-details-marker{display:none}.fq summary svg{transition:transform .3s}.fq details[open] summary svg{transform:rotate(180deg)}
+.fq .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}.fq details[open] .ans{grid-template-rows:1fr}
+.fq .ans>div{overflow:hidden}.fq .ans p{margin:0 0 24px;max-width:46em;color:#262C3C}
+
+/* contact */
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:96px}
+.ct h2{margin-bottom:28px}.ct .p{margin:0 0 30px;max-width:30em}
+.ct li{display:flex;gap:14px;align-items:center;padding:6px 0}.ct li svg{color:var(--teal);width:20px;height:20px}
+form{display:grid;gap:22px}label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+input,textarea{width:100%;background:transparent;border:1px solid #2A2F3B;border-radius:4px;color:#fff;font:400 16px Inter;padding:14px 16px;transition:border-color .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--teal)}textarea{min-height:150px;resize:vertical}::placeholder{color:#7C8394}
+.ok{display:none;padding:16px;border:1px solid var(--teal);border-radius:4px;color:var(--teal)}
+
+/* footer */
+footer{padding:84px 0 44px;background:var(--bg);border-top:1px solid #E2E6EF}
+.fo{display:grid;grid-template-columns:1.8fr 1.15fr 1.15fr 1fr;gap:48px;align-items:start}
+.fo-brand{max-width:380px}
+.fo-brand .logo svg,.fo-brand .logo img{height:32px;width:auto;display:block;object-fit:contain}
+.fo-tagline{margin:16px 0 0;font-size:14.5px;line-height:1.6;color:#555E70}
+.fo-contact{display:flex;flex-direction:column;gap:14px;margin-top:24px}
+.mail{display:inline-flex;align-items:flex-start;gap:12px;font-size:14.5px;color:#4B5364;text-decoration:none;transition:color .2s}
+.mail svg{width:18px;height:18px;color:var(--blue);margin-top:2px;flex-shrink:0}
+.mail b{display:block;font-weight:600;font-size:13.5px;color:var(--ink);line-height:1.2;margin-bottom:2px}
+.mail span{display:block;font-size:13.5px;color:#5E6778;transition:color .2s}
+.mail:hover span{color:var(--blue);text-decoration:underline}
+
+.fo-col h4{margin:0 0 20px;font:700 13px Inter;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+.fo-col ul{display:flex;flex-direction:column;gap:11px}
+.fo-col li{font-size:14.5px;line-height:1.4}
+.fo-col a{color:#555E70;text-decoration:none;transition:color .2s}
+.fo-col a:hover{color:var(--blue);text-decoration:underline}
+
+.bt{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:1px solid #E2E6EF;margin-top:56px;padding-top:26px;font-size:13.5px;color:#6C7689}
+.bt-links{display:flex;gap:24px;flex-wrap:wrap}
+.bt-links a{color:#6C7689;text-decoration:none;transition:color .2s}
+.bt-links a:hover{color:var(--blue);text-decoration:underline}
+
+@media(max-width:1020px){
+  .fo{grid-template-columns:1fr 1fr;gap:44px 32px}
+  .fo-brand{grid-column:span 2;max-width:100%}
+}
+@media(max-width:560px){
+  footer{padding:60px 0 36px}
+  .fo{grid-template-columns:1fr;gap:32px}
+  .fo-brand{grid-column:span 1}
+  .bt{flex-direction:column;align-items:flex-start;gap:14px}
+  .bt-links{gap:16px}
+}
+
+
+/* capabilities minimal grid */
+#capabilities{padding:88px 0 108px;background:var(--bg)}
+.cap-hd{max-width:760px;margin-bottom:44px}
+.cap-hd .eyebrow{margin-bottom:14px}
+.cap-hd h2{font-size:clamp(34px,3.4vw,52px);line-height:1.15;letter-spacing:-.035em;margin-bottom:16px;color:var(--ink)}
+.cap-hd p{margin:0;font-size:18px;line-height:1.6;color:#4B5364;max-width:620px}
+
+.cap-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
+.cap-card{background:#fff;border:1px solid #E2E6EF;border-radius:14px;padding:32px 30px;transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.cap-card:nth-child(1),.cap-card:nth-child(2),.cap-card:nth-child(3){grid-column:span 2}
+.cap-card:nth-child(4),.cap-card:nth-child(5){grid-column:span 3}
+.cap-card::after{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.cap-card:hover{transform:translateY(-4px);border-color:#BACDFF;box-shadow:0 14px 32px -10px rgba(47,91,255,.12)}
+.cap-card:hover::after{transform:scaleX(1)}
+.cap-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.cap-icon{width:42px;height:42px;border-radius:10px;background:#F0F4FF;color:var(--blue);display:grid;place-items:center;transition:background .25s,color .25s}
+.cap-card:hover .cap-icon{background:var(--blue);color:#fff}
+.cap-icon svg{width:20px;height:20px}
+.cap-num{font:600 12.5px Inter;color:#8E98A8;letter-spacing:.04em;background:#F4F6F9;padding:4px 10px;border-radius:99px}
+.cap-card h3{font-size:21px;font-weight:600;line-height:1.3;letter-spacing:-.02em;color:var(--ink);margin-bottom:12px}
+.cap-card p{margin:0;font-size:15px;line-height:1.6;color:#555D6E}
+
+@media(max-width:1000px){
+  .cap-card:nth-child(1),.cap-card:nth-child(2),.cap-card:nth-child(3),.cap-card:nth-child(4){grid-column:span 3}
+  .cap-card:nth-child(5){grid-column:span 6}
+}
+@media(max-width:640px){
+  .cap-grid{grid-template-columns:1fr;gap:16px}
+  .cap-card:nth-child(n){grid-column:span 1;padding:24px 20px}
+}
+/* products interactive showcase */
+#products{padding:84px 0 112px}
+.prod-hd{max-width:760px;margin-bottom:44px}
+.prod-hd .eyebrow{margin-bottom:14px}
+.prod-hd h2{font-size:clamp(34px,3.4vw,52px);line-height:1.15;letter-spacing:-.035em;margin-bottom:16px;color:var(--ink)}
+.prod-hd p{margin:0;font-size:18px;line-height:1.6;color:#4B5364;max-width:620px}
+.prod-showcase{display:grid;grid-template-columns:350px 1fr;gap:32px;align-items:start}
+.prod-rail{display:flex;flex-direction:column;gap:6px;position:sticky;top:100px;background:#F8FAFD;border:1px solid #E2E8F0;border-radius:20px;padding:12px;box-shadow:0 4px 20px -8px rgba(11,16,32,.04)}
+.prod-rail-head{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 12px;border-bottom:1px solid #EBF0F7;margin-bottom:4px}
+.prod-rail-eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#64748B}
+.prod-rail-badge{font-size:11px;font-weight:600;color:var(--blue);background:#EEF2FF;padding:3px 9px;border-radius:99px}
+.prod-tab{display:flex;align-items:center;gap:12px;padding:11px 14px;background:transparent;border:1px solid transparent;border-radius:12px;text-align:left;cursor:pointer;transition:all .22s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden;font-family:inherit;color:var(--ink);width:100%;outline:none}
+.prod-tab:focus{outline:none}
+.prod-tab:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.prod-tab::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3.5px;background:linear-gradient(180deg,var(--blue) 0%,#4F46E5 100%);border-radius:0 4px 4px 0;opacity:0;transform:scaleY(0);transition:opacity .2s,transform .2s}
+.prod-tab:hover{background:#FFFFFF;border-color:#E2E8F0;transform:translateX(2px);box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.prod-tab.active{background:#FFFFFF;border-color:#D8E2F0;box-shadow:0 8px 22px -4px rgba(47,91,255,.14),0 2px 6px -1px rgba(0,0,0,.04);transform:translateX(4px)}
+.prod-tab.active::before{opacity:1;transform:scaleY(1)}
+.prod-tab-icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;transition:all .25s;position:relative}
+.prod-tab-icon svg{width:18px;height:18px}
+.prod-tab[data-prod="pay-ally"] .prod-tab-icon{background:#EFF6FF;color:#2563EB}
+.prod-tab[data-prod="comp-ally"] .prod-tab-icon{background:#ECFDF5;color:#059669}
+.prod-tab[data-prod="fam-ally"] .prod-tab-icon{background:#F5F3FF;color:#7C3AED}
+.prod-tab[data-prod="expense"] .prod-tab-icon{background:#FFFBEB;color:#D97706}
+.prod-tab[data-prod="vendor"] .prod-tab-icon{background:#EEF2FF;color:#4F46E5}
+.prod-tab[data-prod="ap"] .prod-tab-icon{background:#FFF1F2;color:#E11D48}
+.prod-tab.active .prod-tab-icon{box-shadow:0 0 0 3px rgba(47,91,255,.12);transform:scale(1.05)}
+.prod-tab-text{flex:1;min-width:0}
+.prod-tab-text strong{display:block;font-size:14.5px;font-weight:600;line-height:1.25;margin-bottom:2px;color:var(--ink);letter-spacing:-.01em}
+.prod-tab-text span{display:block;font-size:12px;color:#64748B;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod-tab.active .prod-tab-text strong{color:#0B1020;font-weight:700}
+.prod-tab.active .prod-tab-text span{color:#475569}
+.prod-tab-arrow{width:16px;height:16px;color:#94A3B8;opacity:0;transform:translateX(-6px);transition:all .22s;flex-shrink:0}
+.prod-tab:hover .prod-tab-arrow{opacity:.6;transform:translateX(0)}
+.prod-tab.active .prod-tab-arrow{opacity:1;transform:translateX(0);color:var(--blue)}
+
+.prod-viewport{position:relative;background:#fff;border:1px solid #E4E7EE;border-radius:18px;padding:40px 42px;box-shadow:0 20px 44px -22px rgba(11,16,32,.08);overflow:hidden;min-height:540px}
+.prod-panel{display:none;grid-template-columns:1fr 1.12fr;gap:40px;align-items:center}
+.prod-panel.active{display:grid;animation:panelIn .35s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.prod-info{display:flex;flex-direction:column}
+.prod-badge{display:inline-flex;align-items:center;gap:6px;font:600 12px Inter;letter-spacing:.04em;text-transform:uppercase;color:var(--blue);background:#EEF2FF;padding:5px 12px;border-radius:99px;width:fit-content;margin-bottom:16px}
+.prod-info h3{font-size:clamp(26px,2.4vw,38px);font-weight:600;line-height:1.16;letter-spacing:-.035em;color:var(--ink);margin-bottom:14px}
+.prod-desc{font-size:16px;line-height:1.6;color:#454C5C;margin:0 0 24px}
+.prod-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.prod-chip{display:inline-flex;align-items:center;gap:6px;font:500 13px Inter;color:#2D3748;background:#F6F8FA;border:1px solid #E2E6ED;padding:5px 11px;border-radius:6px}
+.prod-chip svg{width:14px;height:14px;color:var(--teal);flex-shrink:0}
+.prod-cta-row{display:flex;align-items:center;gap:16px}
+.prod-cta-row .btn{gap:8px}
+
+.prod-canvas{position:relative;background:linear-gradient(145deg,#F8FAFD 0%,#F0F4FA 100%);border:1px solid #DFE5F0;border-radius:14px;padding:34px 24px;min-height:430px;display:flex;flex-direction:column;justify-content:center;align-items:center;background-image:radial-gradient(rgba(47,91,255,.09) 1.5px,transparent 1.5px);background-size:20px 20px;overflow:hidden}
+.prod-canvas::before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(27,177,203,.16),rgba(47,91,255,.08) 60%,transparent 80%);top:12%;right:8%;pointer-events:none;filter:blur(24px)}
+
+.mockup-card{width:100%;max-width:390px;background:#fff;border:1px solid #E2E8F0;border-radius:12px;box-shadow:0 16px 36px -12px rgba(14,25,48,.12);position:relative;z-index:2;transition:transform .3s,box-shadow .3s}
+.mockup-card:hover{transform:translateY(-3px);box-shadow:0 22px 42px -12px rgba(14,25,48,.18)}
+.mockup-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid #EDF2F7;background:#FAFCFE;border-top-left-radius:12px;border-top-right-radius:12px}
+.mockup-dots{display:flex;gap:5px}
+.mockup-dots span{width:8px;height:8px;border-radius:50%;background:#CBD5E0}
+.mockup-dots span:nth-child(1){background:#FEB2B2}.mockup-dots span:nth-child(2){background:#FEEBC8}.mockup-dots span:nth-child(3){background:#C6F6D5}
+.mockup-title{font:600 11.5px Inter;color:#718096}
+.mockup-body{padding:16px 18px}
+.m-item-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #E2E8F0;font-size:13.5px}
+.m-item-row:last-child{border-bottom:none}
+.m-tag{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;font:600 11.5px Inter}
+.m-tag.success{background:#DEF7EC;color:#03543F}
+.m-tag.info{background:#E1EFFE;color:#1E429F}
+.m-tag.warn{background:#FEF08A;color:#713F12}
+.m-val{font-weight:600;color:var(--ink)}
+
+.float-tag{position:absolute;z-index:5;display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;font:600 12.5px Inter;box-shadow:0 10px 22px -6px rgba(10,18,38,.2),0 2px 6px rgba(0,0,0,.06);cursor:default;transition:transform .2s;pointer-events:auto}
+.float-tag:hover{transform:scale(1.06)!important}
+.float-tag.blue{background:var(--blue);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.float-tag.yellow{background:#D97706;color:#fff;border:1px solid rgba(255,255,255,.2)}
+.float-tag.teal{background:#0E7490;color:#fff;border:1px solid rgba(255,255,255,.2)}
+.float-tag.dark{background:#0A1226;color:#fff;border:1px solid #233054}
+.float-tag svg{width:13px;height:13px}
+
+.float-card{position:absolute;z-index:4;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:10px 14px;box-shadow:0 12px 28px -10px rgba(0,0,0,.12);display:flex;align-items:center;gap:10px;font:500 12.5px Inter;color:var(--ink);transition:transform .2s}
+.float-card:hover{transform:translateY(-3px)!important}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:#10B981;display:inline-block;animation:pulseDot 2s infinite}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.5)}50%{box-shadow:0 0 0 7px rgba(16,185,129,0)}}
+@keyframes floatA{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(-1deg)}}
+@keyframes floatB{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(7px) rotate(1deg)}}
+.anim-float-a{animation:floatA 4.8s ease-in-out infinite}
+.anim-float-b{animation:floatB 5.4s ease-in-out infinite}
+
+@media(max-width:1100px){
+  .prod-showcase{grid-template-columns:1fr;gap:20px}
+  .prod-rail{flex-direction:row;overflow-x:auto;padding:10px;position:static;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .prod-rail-head{display:none}
+  .prod-tab{flex:0 0 auto;width:240px;scroll-snap-align:start;padding:12px 14px}
+  .prod-tab.active{transform:none}
+  .prod-viewport{padding:30px 24px}
+  .prod-panel{grid-template-columns:1fr;gap:32px}
+}
+@media(max-width:600px){
+  .prod-tab{width:200px}
+  .prod-tab-text span{display:none}
+  .prod-canvas{padding:20px 14px;min-height:350px}
+}
+/* ========================================================
+   BUILT-IN AI ENGINES: INTERACTIVE SEMI-CIRCLE COCKPIT
+   ======================================================== */
+#implementation{background:#FFFFFF;border-block:1px solid var(--line);padding:42px 0 46px;position:relative;overflow:hidden}
+.ai-hd{max-width:780px;margin-bottom:20px}
+.ai-eyebrow-pill{display:inline-flex;align-items:center;gap:8px;font:600 11.5px Inter;letter-spacing:.05em;text-transform:uppercase;color:var(--blue);background:#EEF2FF;border:1px solid #DCE6FF;padding:4.5px 11px;border-radius:99px;margin-bottom:10px}
+.ai-spark-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px rgba(47,91,255,.6);animation:pulseDot 2s infinite}
+.ai-hd h2{font-size:clamp(26px,2.5vw,36px);line-height:1.18;letter-spacing:-.03em;margin-bottom:8px;color:var(--ink)}
+.ai-hd p{margin:0;font-size:14.5px;line-height:1.5;color:#4B5364;max-width:680px}
+
+/* Cockpit Grid (Left Semi-Circle Dial + Right Stage Card) */
+.ai-cockpit{display:grid;grid-template-columns:400px 1fr;gap:28px;align-items:stretch;min-height:410px}
+
+/* Left: Interactive Semi-Circle Dial */
+.ai-dial-col{position:relative;display:flex;align-items:center;justify-content:center}
+.ai-dial-wrapper{position:relative;width:400px;height:420px;display:flex;align-items:center;justify-content:center}
+.ai-dial-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.dial-laser{transition:all .32s cubic-bezier(.2,.8,.2,1)}
+#dialLaserHead,#dialLaserPulse{transition:all .32s cubic-bezier(.2,.8,.2,1)}
+
+/* Center AI Core Hub */
+.ai-core-hub{position:absolute;left:55px;top:210px;transform:translate(-50%,-50%);z-index:4;display:grid;place-items:center;cursor:default}
+.ai-core-ring{position:absolute;border-radius:50%;border:1px solid rgba(47,91,255,.2);animation:corePulse 3s ease-in-out infinite}
+.ai-core-ring.r1{width:72px;height:72px}
+.ai-core-ring.r2{width:92px;height:92px;animation-delay:.7s}
+.ai-core-center{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#FFFFFF 0%,#EEF4FF 100%);color:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 24px -4px rgba(47,91,255,.2),0 0 0 1.5px #DCE6FF;border:2px solid #FFFFFF}
+.ai-core-center svg{width:18px;height:18px;color:var(--blue);fill:var(--blue)}
+.ai-core-center span{font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--ink);margin-top:2px}
+
+/* 4 Interactive Nodes along the Semi-Circle Arc */
+.ai-arc-node{position:absolute;transform:translate(-21px,-21px);display:flex;align-items:center;gap:11px;background:none;border:none;cursor:pointer;outline:none;z-index:5;padding:0;transition:transform .25s cubic-bezier(.2,.8,.2,1);text-align:left;font-family:inherit}
+.ai-arc-bullet{width:42px;height:42px;border-radius:50%;background:#FFFFFF;border:2px solid #CBD5E1;color:var(--blue);display:grid;place-items:center;box-shadow:0 4px 14px rgba(15,23,42,.06);transition:all .25s cubic-bezier(.2,.8,.2,1);flex-shrink:0}
+.ai-arc-bullet svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.ai-arc-text{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:8px;padding:6px 12px;box-shadow:0 2px 8px rgba(15,23,42,.04);transition:all .25s cubic-bezier(.2,.8,.2,1);white-space:nowrap;pointer-events:auto}
+.ai-arc-text strong{display:block;font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.2}
+.ai-arc-text span{display:block;font-size:10.5px;color:#64748B;line-height:1.2}
+
+.ai-arc-node:hover .ai-arc-bullet,
+.ai-arc-node.active .ai-arc-bullet{background:var(--blue);border-color:var(--blue);color:#FFFFFF;box-shadow:0 0 0 6px rgba(47,91,255,.18),0 0 20px rgba(47,91,255,.45);transform:scale(1.12)}
+.ai-arc-node:hover .ai-arc-bullet svg,
+.ai-arc-node.active .ai-arc-bullet svg{stroke:#FFFFFF!important;color:#FFFFFF!important}
+.ai-arc-node:hover .ai-arc-text,
+.ai-arc-node.active .ai-arc-text{border-color:#BACDFF;background:#F6F8FF;box-shadow:0 4px 14px -2px rgba(47,91,255,.14);transform:translateX(3px)}
+.ai-arc-node.active .ai-arc-text strong{color:var(--blue)}
+
+/* Right: Concise Stage Card */
+.ai-stage{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px;padding:22px 26px;box-shadow:0 16px 36px -16px rgba(11,16,32,.08);min-height:410px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.ai-panel{display:none;grid-template-columns:1fr 1.05fr;gap:22px;align-items:center}
+.ai-panel.active{display:grid;animation:aiPanelIn .3s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes aiPanelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* AI Details (Left inside card) */
+.ai-info{display:flex;flex-direction:column}
+.ai-metric-pill{display:inline-flex;align-items:center;gap:6px;font:600 11px Inter;letter-spacing:.04em;text-transform:uppercase;color:var(--blue);background:#EEF2FF;padding:3.5px 9px;border-radius:99px;width:fit-content;margin-bottom:8px}
+.ai-info h3{font-size:clamp(18px,1.65vw,22px);font-weight:600;line-height:1.24;letter-spacing:-.025em;color:var(--ink);margin:0 0 8px}
+.ai-info p.ai-desc{font-size:13px;line-height:1.5;color:#4B5364;margin:0 0 12px}
+.ai-checklist{display:flex;flex-direction:column;gap:7px;margin-bottom:0}
+.ai-check-item{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:500;color:#2D3748}
+.ai-check-item svg{width:14px;height:14px;color:#059669;flex-shrink:0}
+
+/* Right Interactive Canvas (inside card) */
+.ai-canvas{position:relative;background:linear-gradient(145deg,#F8FAFC 0%,#EEF4FF 100%);border:1px solid #DFE6F2;border-radius:14px;padding:16px 14px;min-height:245px;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;background-image:radial-gradient(rgba(47,91,255,.08) 1.5px,transparent 1.5px);background-size:20px 20px}
+
+/* Canvas 1: OCR Scanner */
+.ocr-doc{background:#FFFFFF;border:1px solid #CBD5E1;border-radius:10px;padding:14px 12px;width:100%;max-width:300px;box-shadow:0 8px 20px -6px rgba(15,23,42,.1);position:relative;overflow:hidden}
+.ocr-beam{position:absolute;left:0;right:0;height:2.5px;background:linear-gradient(90deg,transparent,#2F5BFF 20%,#00E5FF 50%,#2F5BFF 80%,transparent);box-shadow:0 0 10px #2F5BFF,0 0 20px rgba(0,229,255,.6);top:0;animation:ocrLaser 3s ease-in-out infinite alternate;z-index:10}
+@keyframes ocrLaser{0%{top:4%}100%{top:94%}}
+.ocr-line{height:5px;background:#F1F5F9;border-radius:4px;margin-bottom:7px}
+.ocr-chip{display:inline-flex;align-items:center;gap:5px;padding:2.5px 6px;border-radius:5px;font-size:10.5px;font-weight:600;margin-bottom:5px}
+.ocr-chip.valid{background:#ECFDF5;color:#059669;border:1px solid #A7F3D0}
+.ocr-chip.blue{background:#EFF6FF;color:#2563EB;border:1px solid #BFDBFE}
+.ocr-badge-float{position:absolute;top:10px;right:10px;background:#0F172A;color:#FFFFFF;padding:3px 8px;border-radius:99px;font-size:10px;font-weight:600;display:flex;align-items:center;gap:4px;box-shadow:0 4px 10px rgba(0,0,0,.2);z-index:11}
+.ocr-badge-float .pulse-dot{width:5px;height:5px;border-radius:50%;background:#10B981;box-shadow:0 0 8px #10B981;animation:pulseDot 1.5s infinite}
+
+/* Canvas 2: 3-Way Triangulation */
+.tri-wrapper{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:300px;position:relative}
+.tri-node-row{display:flex;justify-content:space-between;width:100%;gap:8px}
+.tri-node{flex:1;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:8px;padding:7px 8px;box-shadow:0 2px 8px rgba(0,0,0,.04);text-align:center}
+.tri-node-title{font-size:9.5px;font-weight:700;text-transform:uppercase;color:#64748B;margin-bottom:2px}
+.tri-node-val{font-size:11px;font-weight:600;color:var(--ink)}
+.tri-core{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#2F5BFF,#4F46E5);color:#fff;display:grid;place-items:center;position:relative;box-shadow:0 0 20px rgba(47,91,255,.35);animation:corePulse 3s ease-in-out infinite}
+.tri-core svg{width:20px;height:20px}
+.tri-match-pill{background:#10B981;color:#fff;font-size:10px;font-weight:700;padding:4px 10px;border-radius:99px;box-shadow:0 4px 10px rgba(16,185,129,.25);letter-spacing:.02em;display:flex;align-items:center;gap:4px;text-align:center}
+
+/* Canvas 3: Risk Radar */
+.radar-box{position:relative;width:170px;height:170px;display:grid;place-items:center}
+.radar-circle{position:absolute;border-radius:50%;border:1px dashed rgba(47,91,255,.25)}
+.radar-circle.c1{width:50px;height:50px}
+.radar-circle.c2{width:100px;height:100px}
+.radar-circle.c3{width:150px;height:150px}
+.radar-sweep{position:absolute;width:75px;height:75px;top:10px;left:10px;border-radius:100% 0 0 0;background:linear-gradient(135deg,rgba(47,91,255,.35) 0%,transparent 70%);transform-origin:bottom right;animation:radarRotate 4s linear infinite}
+.radar-alert-card{background:#FFFFFF;border:1px solid #FECACA;border-left:3px solid #EF4444;border-radius:8px;padding:7px 10px;max-width:300px;font-size:11px;color:#991B1B;box-shadow:0 6px 16px rgba(239,68,68,.1);position:relative;z-index:5;margin-top:8px;line-height:1.35}
+
+/* Canvas 4: Conversational Terminal */
+.ai-chat-win{background:#0F172A;border:1px solid #334155;border-radius:11px;padding:14px;width:100%;max-width:320px;box-shadow:0 12px 28px rgba(0,0,0,.2);color:#F8FAFC}
+.ai-chat-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1E293B;padding-bottom:6px;margin-bottom:8px;font-size:10.5px;font-weight:600;color:#94A3B8}
+.ai-chat-bubble{padding:7px 10px;border-radius:7px;font-size:11.5px;line-height:1.35;margin-bottom:7px}
+.ai-chat-bubble.user{background:#1E293B;color:#E2E8F0;margin-left:14px}
+.ai-chat-bubble.bot{background:#1E1B4B;border:1px solid #3730A3;color:#E0E7FF;margin-right:14px;position:relative}
+.ai-chat-stat{background:rgba(255,255,255,.06);border-radius:5px;padding:5px 7px;margin-top:5px;font-size:10px;color:#CBD5E1;line-height:1.35}
+
+/* Integrated Cockpit Footer */
+.ai-stage-footer{display:flex;align-items:center;justify-content:space-between;padding-top:12px;margin-top:12px;border-top:1px solid #F1F5F9;font-size:11.5px;color:#64748B}
+.ai-stat-chip{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:var(--ink)}
+.ai-stat-chip span{color:var(--blue)}
+
+@media(max-width:1000px){
+  .ai-cockpit{grid-template-columns:1fr;gap:24px}
+  .ai-dial-col{display:flex;justify-content:center}
+  .ai-panel{grid-template-columns:1fr;gap:18px}
+}
+@media(max-width:600px){
+  .ai-dial-wrapper{transform:scale(0.85);transform-origin:center center;margin:-20px 0}
+  .ai-stage{padding:18px 14px}
+  .ai-stage-footer{flex-direction:column;gap:6px;align-items:flex-start}
+}
+/* industries & functions interactive blueprint */
+#industries{background:var(--bg);padding:96px 0 112px}
+.ind-hd{max-width:760px;margin-bottom:44px}
+.ind-hd .eyebrow{margin-bottom:14px}
+.ind-hd h2{font-size:clamp(34px,3.4vw,52px);line-height:1.15;letter-spacing:-.035em;margin-bottom:16px;color:var(--ink)}
+.ind-hd p{margin:0;font-size:18px;line-height:1.6;color:#4B5364;max-width:620px}
+
+.func-console{position:relative}
+.func-nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.func-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;background:#fff;border:1px solid #DCE2ED;border-radius:99px;font:600 14px Inter;color:#3E4657;cursor:pointer;transition:all .25s cubic-bezier(.2,.8,.2,1);outline:none}
+.func-btn:focus{outline:none}
+.func-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.func-btn:hover{background:#F0F4FF;border-color:#BACDFF;color:var(--blue);transform:translateY(-1px)}
+.func-btn.active{background:#F6F8FF;color:var(--blue);border-color:#BACDFF;box-shadow:0 4px 14px -4px rgba(47,91,255,.14)}
+.func-btn svg{width:16px;height:16px;color:#7A869E;transition:color .25s}
+.func-btn:hover svg{color:var(--blue)}
+.func-btn.active svg{color:var(--blue)}
+
+.func-stage{background:#fff;border:1px solid #E2E6EF;border-radius:18px;padding:42px 44px;box-shadow:0 18px 44px -20px rgba(11,16,32,.08);overflow:hidden}
+.func-panel{display:none;flex-direction:column;gap:34px}
+.func-panel.active{display:flex;animation:panelIn .35s cubic-bezier(.16,1,.3,1) forwards}
+
+.func-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;border-bottom:1px solid #EBF0F8;padding-bottom:30px}
+.func-text{flex:1;max-width:660px}
+.func-tag{font:600 12px Inter;letter-spacing:.05em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:10px}
+.func-text h3{font-size:clamp(24px,2.2vw,32px);font-weight:600;line-height:1.25;letter-spacing:-.025em;color:var(--ink);margin-bottom:12px}
+.func-text p{margin:0;font-size:16px;line-height:1.6;color:#525B6E}
+
+.func-stats-row{display:flex;gap:26px;flex-shrink:0}
+.f-stat{text-align:left}
+.f-stat b{display:block;font:600 clamp(24px,2.4vw,32px) Manrope;color:var(--blue);line-height:1.1;margin-bottom:6px;letter-spacing:-.02em}
+.f-stat span{display:block;font-size:13px;color:#647087;max-width:120px;line-height:1.35}
+
+.func-pipeline{display:grid;grid-template-columns:1fr 32px 1fr 32px 1fr;gap:16px;align-items:stretch}
+.p-step{background:#F6F8FF;border:1px solid #BACDFF;border-radius:14px;padding:24px 22px;transition:all .28s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:190px;outline:none;box-shadow:0 8px 24px -4px rgba(47,91,255,.12)}
+.p-step:focus{outline:none}
+.p-step:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.p-step::before{content:"";position:absolute;top:0;left:0;right:0;height:3.5px;background:var(--blue);opacity:1;transform:scaleX(1);transform-origin:left;transition:opacity .25s,transform .25s cubic-bezier(.2,.8,.2,1)}
+
+.p-step-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.p-num{font:700 11px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);transition:color .25s,background .25s;padding:3px 8px;border-radius:4px;background:#E6EDFF}
+.p-step-ico{width:32px;height:32px;border-radius:8px;background:#E6EDFF;color:var(--blue);display:grid;place-items:center;transition:all .25s;flex-shrink:0}
+.p-step-ico svg{width:16px;height:16px}
+
+.p-step h4{font-size:16.5px;font-weight:600;margin:0 0 8px;color:var(--ink);font-family:Manrope,Inter,sans-serif;line-height:1.3;transition:color .25s}
+.p-step p{margin:0 0 14px;font-size:13.5px;line-height:1.55;color:#555E70;flex:1}
+
+.p-status{display:inline-flex;align-items:center;gap:7px;font:600 12px Inter;color:var(--blue);transition:color .25s;padding-top:10px;border-top:1px solid #E2EAF8}
+.p-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(47,91,255,.2);transition:all .25s}
+
+/* hover / active elevated depth */
+.p-step:hover,
+.p-step.active{background:#EEF3FF;border-color:var(--blue);transform:translateY(-4px);box-shadow:0 16px 36px -6px rgba(47,91,255,.22)}
+.p-step:hover .p-dot,
+.p-step.active .p-dot{animation:pPulse 1.8s infinite}
+
+@keyframes pPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.75}}
+
+.p-arrow{display:flex;align-items:center;justify-content:center;color:#B4BECE;flex-shrink:0;transition:all .25s}
+.p-arrow svg{width:20px;height:20px;transition:transform .25s,color .25s}
+.p-arrow.lit{color:var(--blue)}
+.p-arrow.lit svg{transform:translateX(3px)}
+
+@media(max-width:1000px){
+  .func-meta{flex-direction:column;gap:24px}
+  .func-pipeline{grid-template-columns:1fr;gap:14px}
+  .p-arrow{transform:rotate(90deg);margin:4px auto}
+  .p-arrow.lit svg{transform:translateY(3px)}
+}
+@media(max-width:600px){
+  .func-nav{gap:8px}
+  .func-btn{padding:10px 16px;font-size:13px}
+  .func-stage{padding:26px 20px}
+  .func-stats-row{flex-wrap:wrap;gap:18px}
+}
+@media(max-width:560px){.tl{margin-bottom:40px}.st::after{display:none}}
+[data-r]{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--dl,0s)}[data-r].in{opacity:1;transform:none}
+
+@media(max-width:1000px){
+  .wrap,.nav{width:calc(100% - 40px)}section{padding:72px 0}
+  .nav{grid-template-columns:1fr auto}.nav ul{display:none}
+  .sg{grid-template-columns:1fr 1fr;row-gap:44px}.sg div{padding:0 22px}
+  .hd,.ab,.ct,.fg{grid-template-columns:1fr;gap:34px}.hd{margin-bottom:48px}.hd p{margin-top:0}
+  .pg{grid-template-columns:1fr 1fr;gap:48px 28px}.sp{grid-template-columns:1fr 1fr;row-gap:44px}.slot{justify-self:stretch}.cols{gap:44px}
+}
+@media(max-width:560px){.pg,.sp{grid-template-columns:1fr}.st::before{right:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-r]{opacity:1;transform:none}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></symbol>
+<symbol id="shieldf" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" fill="currentColor"/><path d="M12 3v18" stroke="#04070F"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+</defs></svg>
+
+<header><nav class="nav" aria-label="Main">
+  <a class="logo" href="#top" aria-label="The PV Hub home">
+    <img src="pvhub-logo.png" alt="The PV Hub" height="37">
+  </a>
+  <ul><li><a href="#top">Home</a></li><li><a href="#products">Products &amp; Solutions</a></li><li><a href="#capabilities">Capabilities</a></li><li><a href="#about">About Us</a></li><li><a href="https://thepvhub.com/career/">Careers</a></li><li><a href="#contact">Contact</a></li></ul>
+  <a class="btn pri" href="#contact">Let’s Talk</a>
+</nav></header>
+
+<main id="top">
+<section class="dk hero"><div class="wrap hero-in" id="heroIn">
+  <div class="hero-col-left">
+    <h1>Autonomous Enterprise AI.<br><span class="ai-gradient">Smarter business operations.</span></h1>
+    <p class="lead">Six AI-powered platforms connect procurement, accounts payable, compliance, and fixed assets into one unified audit-ready layer. Automate the routine, detect risk before payout, and let enterprise AI give every decision an immutable trail.</p>
+    <ul>
+      <li><svg class="i"><use href="#shield"/></svg>Autonomous AI audit-ready by design</li>
+      <li><svg class="i"><use href="#swap"/></svg>Live ERP and banking AI integration</li>
+      <li><svg class="i" style="fill:currentColor"><use href="#shieldf"/></svg>GDPR-aligned and ISO 27001 governed</li>
+    </ul>
+    <div class="cta">
+      <a class="btn wh" href="#products">Explore AI solutions</a>
+      <a class="btn out" href="#contact">Talk to our team</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="hero-tools-ecosystem.svg" alt="The PV Hub Connected Enterprise Tools Ecosystem" class="hero-img" width="580" height="453">
+  </div>
+</div></section>
+
+<section class="dk stats"><div class="wrap">
+  <h2 data-r>What the platform runs today</h2>
+  <div class="sg">
+    <div data-r><b><sup>₹</sup><span data-n="10" style="display:inline;font:inherit;max-width:none">10</span>M+</b><span>Spend managed on the platform</span></div>
+    <div data-r style="--dl:.08s"><b><span data-n="10" style="display:inline;font:inherit;max-width:none">10</span>k+</b><span>Suppliers registered</span></div>
+    <div data-r style="--dl:.16s"><b><span data-n="10" style="display:inline;font:inherit;max-width:none">10</span>+</b><span>Countries across Asia, the Middle East and Europe</span></div>
+    <div data-r style="--dl:.24s"><b><span data-n="20" style="display:inline;font:inherit;max-width:none">20</span>+</b><span>Years of finance transformation experience</span></div>
+  </div>
+</div></section>
+
+<section id="products"><div class="wrap">
+  <div class="prod-hd" data-r>
+    <span class="eyebrow">Products &amp; solutions</span>
+    <h2>Pick the workflow that powers your enterprise.</h2>
+    <p>Six AI-powered platforms connected through a single vendor master and unified audit trail. Easily scale as your enterprise operations expand.</p>
+  </div>
+
+  <div class="prod-showcase" data-r>
+    <!-- Left: Scalable Product Names Navigation -->
+    <nav class="prod-rail" role="tablist" aria-label="Enterprise Products">
+      <div class="prod-rail-head">
+        <span class="prod-rail-eyebrow">Enterprise Suite</span>
+        <span class="prod-rail-badge">6 Platforms</span>
+      </div>
+
+      <button class="prod-tab active" role="tab" aria-selected="true" data-prod="pay-ally" id="tab-pay-ally" aria-controls="panel-pay-ally">
+        <div class="prod-tab-icon"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M3 4h2.5l2.2 10.5h10.3L20 8H7M12 8.5v3M10.5 10h3"/></svg></div>
+        <div class="prod-tab-text">
+          <strong>Pay-Ally</strong>
+          <span>Procurement &amp; spend control</span>
+        </div>
+        <svg class="prod-tab-arrow" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <button class="prod-tab" role="tab" aria-selected="false" data-prod="comp-ally" id="tab-comp-ally" aria-controls="panel-comp-ally">
+        <div class="prod-tab-icon"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div class="prod-tab-text">
+          <strong>Comp-Ally</strong>
+          <span>Statutory compliance &amp; risk</span>
+        </div>
+        <svg class="prod-tab-arrow" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <button class="prod-tab" role="tab" aria-selected="false" data-prod="fam-ally" id="tab-fam-ally" aria-controls="panel-fam-ally">
+        <div class="prod-tab-icon"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/></svg></div>
+        <div class="prod-tab-text">
+          <strong>Fam-Ally</strong>
+          <span>Fixed asset lifecycle &amp; audit</span>
+        </div>
+        <svg class="prod-tab-arrow" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <button class="prod-tab" role="tab" aria-selected="false" data-prod="expense" id="tab-expense" aria-controls="panel-expense">
+        <div class="prod-tab-icon"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></div>
+        <div class="prod-tab-text">
+          <strong>Expense Reimbursement</strong>
+          <span>Automated policy &amp; claims</span>
+        </div>
+        <svg class="prod-tab-arrow" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <button class="prod-tab" role="tab" aria-selected="false" data-prod="vendor" id="tab-vendor" aria-controls="panel-vendor">
+        <div class="prod-tab-icon"><svg class="i" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9c0 2 3.5 2 4 0 .5 2 3.5 2 4 0 .5 2 3.5 2 4 0 .5 2 4 2 4 0"/><path d="M9 20v-5h6v5"/></svg></div>
+        <div class="prod-tab-text">
+          <strong>Vendor Portal</strong>
+          <span>Supplier onboarding &amp; self-serve</span>
+        </div>
+        <svg class="prod-tab-arrow" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <button class="prod-tab" role="tab" aria-selected="false" data-prod="ap" id="tab-ap" aria-controls="panel-ap">
+        <div class="prod-tab-icon"><svg class="i" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><rect x="8" y="7" width="8" height="10" rx="1"/><path d="M10 11h4M10 14h4"/></svg></div>
+        <div class="prod-tab-text">
+          <strong>AP Automation</strong>
+          <span>3-Way match &amp; bank payouts</span>
+        </div>
+        <svg class="prod-tab-arrow" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
+
+    <!-- Right: Active Product Description & Lively Animated UI Canvas -->
+    <div class="prod-viewport">
+      <!-- 1. Pay-Ally -->
+      <div class="prod-panel active" id="panel-pay-ally" role="tabpanel" aria-labelledby="tab-pay-ally">
+        <div class="prod-info">
+          <span class="prod-badge">Procurement &amp; Spend</span>
+          <h3>Requisitions, RFQs, approvals and payments controlled before the money leaves.</h3>
+          <p class="prod-desc">Eliminate rogue spending with configurable approval matrices, automatic budget validations, and live bank API integrations that enforce controls at the source.</p>
+          <div class="prod-chips">
+            <span class="prod-chip"><svg class="i"><use href="#shield"/></svg>3-Way Invoice &amp; PO Match</span>
+            <span class="prod-chip"><svg class="i"><use href="#swap"/></svg>SAP &amp; Oracle Live Sync</span>
+            <span class="prod-chip"><svg class="i"><use href="#shield"/></svg>Budget Threshold Rules</span>
+            <span class="prod-chip"><svg class="i"><use href="#swap"/></svg>Direct Bank Payout Rail</span>
+          </div>
+          <div class="prod-cta-row">
+            <a href="https://thepvhub.com/pay-ally/" class="btn pri">Explore Pay-Ally <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        <div class="prod-canvas">
+          <!-- Floating collaborator tag -->
+          <div class="float-tag blue anim-float-a" style="top:22px;left:20px">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg>
+            Veronica · VP Finance
+          </div>
+          <!-- Main Mockup Window -->
+          <div class="mockup-card">
+            <div class="mockup-header">
+              <div class="mockup-dots"><span></span><span></span><span></span></div>
+              <div class="mockup-title">PAY-ALLY · REQUISITION #PR-8490</div>
+            </div>
+            <div class="mockup-body">
+              <div class="m-item-row">
+                <span style="color:#64748B">Vendor</span>
+                <span class="m-val">Apex Logistics &amp; Infra</span>
+              </div>
+              <div class="m-item-row">
+                <span style="color:#64748B">Budget Check</span>
+                <span class="m-tag success">Within Annual Cap</span>
+              </div>
+              <div class="m-item-row">
+                <span style="color:#64748B">Approval Flow</span>
+                <span class="m-tag info">3/3 Approved</span>
+              </div>
+              <div class="m-item-row">
+                <span style="color:#64748B">Total Commitment</span>
+                <span class="m-val" style="color:var(--blue);font-size:15px">₹1,420,000</span>
+              </div>
+            </div>
+          </div>
+          <!-- Floating integration badge -->
+          <div class="float-card anim-float-b" style="bottom:22px;right:20px">
+            <span class="pulse-dot"></span>
+            <span>SAP S/4HANA · Auto-Synced</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Comp-Ally -->
+      <div class="prod-panel" id="panel-comp-ally" role="tabpanel" aria-labelledby="tab-comp-ally">
+        <div class="prod-info">
+          <span class="prod-badge">Governance &amp; Risk</span>
+          <h3>Every obligation, owner and deadline tracked, with escalation before a date slips.</h3>
+          <p class="prod-desc">Centralize all statutory, regulatory, and contractual obligations in one immutable ledger with proactive escalations and full audit evidence packs.</p>
+          <div class="prod-chips">
+            <span class="prod-chip"><svg class="i"><use href="#shield"/></svg>Automated Filing Calendar</span>
+            <span class="prod-chip"><svg class="i"><use href="#swap"/></svg>Proactive Escalation Matrix</span>
+            <span class="prod-chip"><svg class="i"><use href="#shield"/></svg>Digital Evidence Vault</span>
+            <span class="prod-chip"><svg class="i"><use href="#shieldf"/></svg>ISO 27001 &amp; GDPR Aligned</span>
+          </div>
+          <div class="prod-cta-row">
+            <a href="https://thepvhub.com/comp-ally/" class="btn pri">Explore Comp-Ally <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        <div class="prod-canvas">
+          <div class="float-tag yellow anim-float-a" style="top:22px;left:20px">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg>
+            Imani · Chief Compliance
+          </div>
+          <div class="mockup-card">
+            <div class="mockup-header">
+              <div class="mockup-dots"><span></span><span></span><span></span></div>
+              <div class="mockup-title">COMP-ALLY · STATUTORY TRACKER</div>
+            </div>
+            <div class="mockup-body">
+              <div class="m-item-row">
+                <span style="color:#64748B">Obligation</span>
+                <span class="m-val">Corporate Tax &amp; GST Q3</span>
+              </div>
+              <div class="m-item-row">
+                <span style="color:#64748B">Deadline</span>
+                <span class="m-tag warn">Due in 48 Hours</span>
+              </div>
+              <div class="m-item-row">
+                <span style="color:#64748B">Evidence Vault</span>
+                <span class="m-tag success">14 Documents Verified</span>
+              </div>
+              <div class="m-item-row">
+                <span style="color:#64748B">Audit Readiness</span>
+                <span class="m-val" style="color:#059669;font-size:15px">100% Audit Ready</span>
+              </div>
+            </div>
+          </div>
+          <div class="float-card anim-float-b" style="bottom:22px;right:20px">
+            <span class="pulse-dot"></span>
+            <span>Evidence Pack Generated · PDF</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Fam-Ally -->
+      <div class="prod-panel" id="panel-fam-ally" role="tabpanel" aria-labelledby="tab-fam-ally">
+        <div class="prod-info">
+          <span class="prod-badge">Asset Intelligence</span>
+          <h3>The full asset lifecycle, from tagging and custodians to mobile verification and disposal.</h3>
+          <p class="prod-desc">Maintain an unbroken chain of custody with QR/RFID tagging, scheduled physical verification runs, automated depreciation calculation, and controlled asset transfers.</p>
+          <div class="prod-chips">
+            <span class="prod-chip"><svg class="i"><use href="#shield"/></svg>QR &amp; RFID Mobile Scanning</span>
+            <span class="prod-chip"><svg class="i"><use href="#swap"/></svg>Custodian Chain of Custody</span>
+            <span class="prod-chip"><svg class="i"><use href="#shield"/></svg>Automated WDV Depreciation</span>
+            <span class="prod-chip"><svg class="i"><use href="#swap"/></svg>Disposal &amp; Scrap Approvals</span>
+          </div>
+          <div class="prod-cta-row">
+            <a href="https://thepvhub.com/fam-ally/" class="btn pri">Explore Fam-Ally <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        <div class="prod-canvas">
+          <div class="float-tag teal anim-float-a" style="top:22px;left:20px">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg>
+            Gabe · Infrastructure Lead
+          </div>
+          <div class="mockup-card">
+            <div class="mockup-header">
+              <div class="mockup-dots"><span></span><span></span><span></span></div>
+              <div class="mockup-title">FAM-ALLY · ASSET #AST-9021</div>
+            </div>
+            <div class="mockup-body">
+              <div class="m-item-row">
+                <span style="color:#64748B">Asset Item</span>
+                <span class="m-val">Dell PowerEdge Blade R750</span>
+              </div>
+              <div class="m-item-row">
+                <span style="color:#64748B">Location</span>
+                <span class="m-val">Mumbai DC · Rack B-14</span>
+              </div>
+              <div class="m-item-row">
+                <span style="color:#64748B">Physical Audit</span>
+                <span class="m-tag success">Verified via Mobile RFID</span>
+              </div>
+              <div class="m-item-row">
+                <span style="color:#64748B">Depreciation</span>
+                <span class="m-val" style="color:var(--blue);font-size:15px">WDV Auto-Calculated</span>
+              </div>
+            </div>
+          </div>
+          <div class="float-card anim-float-b" style="bottom:22px;right:20px">
+            <span class="pulse-dot"></span>
+            <span>Custodian Transferred · Verified</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Expense Reimbursement -->
+      <div class="prod-panel" id="panel-expense" role="tabpanel" aria-labelledby="tab-expense">
+        <div class="prod-info">
+          <span class="prod-badge">Employee Spend</span>
+          <h3>Policy checks at the point of claim, so finance reviews exceptions instead of paperwork.</h3>
+          <p class="prod-desc">Accelerate employee reimbursement cycles from weeks to hours while ensuring strict compliance with enterprise travel and expense limits.</p>
+          <div class="prod-chips">
+            <span class="prod-chip"><svg class="i"><use href="#shield"/></svg>AI Optical Receipt OCR</span>
+            <span class="prod-chip"><svg class="i"><use href="#swap"/></svg>Real-time Policy Validations</span>
+            <span class="prod-chip"><svg class="i"><use href="#shield"/></svg>Direct Bank Disbursement</span>
+            <span class="prod-chip"><svg class="i"><use href="#swap"/></svg>Exception-Only Routing</span>
+          </div>
+          <div class="prod-cta-row">
+            <a href="https://thepvhub.com/pay-ally/" class="btn pri">Explore Expense Reimbursement <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        <div class="prod-canvas">
+          <div class="float-tag blue anim-float-a" style="top:22px;left:20px">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg>
+            Neha · Finance Approver
+          </div>
+          <div class="mockup-card">
+            <div class="mockup-header">
+              <div class="mockup-dots"><span></span><span></span><span></span></div>
+              <div class="mockup-title">EXPENSE · CLAIM #EXP-4029</div>
+            </div>
+            <div class="mockup-body">
+              <div class="m-item-row">
+                <span style="color:#64748B">Claim Type</span>
+                <span class="m-val">Travel &amp; Client Lodging</span>
+              </div>
+              <div class="m-item-row">
+                <span style="color:#64748B">OCR Extraction</span>
+                <span class="m-tag success">3 Receipts Auto-Read</span>
+              </div>
+              <div class="m-item-row">
+                <span style="color:#64748B">Policy Compliance</span>
+                <span class="m-tag info">100% Policy Match</span>
+              </div>
+              <div class="m-item-row">
+                <span style="color:#64748B">Payout Amount</span>
+                <span class="m-val" style="color:var(--blue);font-size:15px">₹34,250 Auto-Approved</span>
+              </div>
+            </div>
+          </div>
+          <div class="float-card anim-float-b" style="bottom:22px;right:20px">
+            <span class="pulse-dot"></span>
+            <span>Bank Payout Triggered</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Vendor Portal -->
+      <div class="prod-panel" id="panel-vendor" role="tabpanel" aria-labelledby="tab-vendor">
+        <div class="prod-info">
+          <span class="prod-badge">Supplier Ecosystem</span>
+          <h3>Self-serve supplier onboarding with compliance status visible before a purchase order.</h3>
+          <p class="prod-desc">Empower your suppliers to register, verify tax credentials, track POs, and submit digital invoices directly, removing the back-and-forth email bottleneck.</p>
+          <div class="prod-chips">
+            <span class="prod-chip"><svg class="i"><use href="#shield"/></svg>Automated GSTIN Validation</span>
+            <span class="prod-chip"><svg class="i"><use href="#swap"/></svg>Real-time PO Tracking</span>
+            <span class="prod-chip"><svg class="i"><use href="#shield"/></svg>Digital Invoice Submission</span>
+            <span class="prod-chip"><svg class="i"><use href="#swap"/></svg>Vendor Rating &amp; MSME Check</span>
+          </div>
+          <div class="prod-cta-row">
+            <a href="https://thepvhub.com/pay-ally/" class="btn pri">Explore Vendor Portal <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        <div class="prod-canvas">
+          <div class="float-tag dark anim-float-a" style="top:22px;left:20px">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg>
+            Supplier · Tier-1 Verified
+          </div>
+          <div class="mockup-card">
+            <div class="mockup-header">
+              <div class="mockup-dots"><span></span><span></span><span></span></div>
+              <div class="mockup-title">VENDOR PORTAL · APEX SOLUTIONS</div>
+            </div>
+            <div class="mockup-body">
+              <div class="m-item-row">
+                <span style="color:#64748B">Verification Status</span>
+                <span class="m-tag success">GSTIN &amp; PAN Active</span>
+              </div>
+              <div class="m-item-row">
+                <span style="color:#64748B">Active Orders</span>
+                <span class="m-val">4 POs in Fulfillment</span>
+              </div>
+              <div class="m-item-row">
+                <span style="color:#64748B">Invoice Submissions</span>
+                <span class="m-tag info">Digital 2-Way Sync</span>
+              </div>
+              <div class="m-item-row">
+                <span style="color:#64748B">Annual Spend Volume</span>
+                <span class="m-val" style="color:var(--blue);font-size:15px">₹3,840,000</span>
+              </div>
+            </div>
+          </div>
+          <div class="float-card anim-float-b" style="bottom:22px;right:20px">
+            <span class="pulse-dot"></span>
+            <span>Digital Invoice #INV-882 Uploaded</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. AP Automation -->
+      <div class="prod-panel" id="panel-ap" role="tabpanel" aria-labelledby="tab-ap">
+        <div class="prod-info">
+          <span class="prod-badge">Accounts Payable</span>
+          <h3>Invoice capture, matching and bank payout without paper or duplicate payments.</h3>
+          <p class="prod-desc">Automatically ingest invoices from email or portal, match against purchase orders and goods receipts, flag variances, and execute scheduled bank settlements.</p>
+          <div class="prod-chips">
+            <span class="prod-chip"><svg class="i"><use href="#shield"/></svg>Automated 3-Way Line Match</span>
+            <span class="prod-chip"><svg class="i"><use href="#swap"/></svg>Duplicate Invoice Prevention</span>
+            <span class="prod-chip"><svg class="i"><use href="#shield"/></svg>Host-to-Host Banking Rail</span>
+            <span class="prod-chip"><svg class="i"><use href="#swap"/></svg>Zero-Paper Processing</span>
+          </div>
+          <div class="prod-cta-row">
+            <a href="https://thepvhub.com/pay-ally/" class="btn pri">Explore AP Automation <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        <div class="prod-canvas">
+          <div class="float-tag blue anim-float-a" style="top:22px;left:20px">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.2 0 4-1.8 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            Rohan · AP Specialist
+          </div>
+          <div class="mockup-card">
+            <div class="mockup-header">
+              <div class="mockup-dots"><span></span><span></span><span></span></div>
+              <div class="mockup-title">AP AUTOMATION · 3-WAY MATCH</div>
+            </div>
+            <div class="mockup-body">
+              <div class="m-item-row">
+                <span style="color:#64748B">Reconciliation</span>
+                <span class="m-val">PO #8821 + GRN #4019</span>
+              </div>
+              <div class="m-item-row">
+                <span style="color:#64748B">Line Items</span>
+                <span class="m-tag success">18/18 Matched (0 Variance)</span>
+              </div>
+              <div class="m-item-row">
+                <span style="color:#64748B">Duplicate Check</span>
+                <span class="m-tag info">0 Duplicates Found</span>
+              </div>
+              <div class="m-item-row">
+                <span style="color:#64748B">Bank Payout Batch</span>
+                <span class="m-val" style="color:var(--teal);font-size:15px">Queued for NEFT/RTGS</span>
+              </div>
+            </div>
+          </div>
+          <div class="float-card anim-float-b" style="bottom:22px;right:20px">
+            <span class="pulse-dot"></span>
+            <span>Batch Payment Scheduled</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="capabilities"><div class="wrap">
+  <div class="cap-hd" data-r>
+    <span class="eyebrow">Capabilities</span>
+    <h2>Five capabilities. One operating layer.</h2>
+    <p>We work where finance, procurement and operations meet: mapping the process, automating the routine steps, and handing you controls an auditor can inspect.</p>
+  </div>
+  <div class="cap-grid">
+    <div class="cap-card" data-r style="--dl:0.00s">
+      <div class="cap-top">
+        <div class="cap-icon">
+          <svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="15" y="15" width="6" height="5" rx="1"/><path d="M9 6.5h6M18 9v6M6 9v6.5h9"/></svg>
+        </div>
+        <span class="cap-num">01</span>
+      </div>
+      <h3>Business process automation</h3>
+      <p>Map and automate the approvals, hand-offs and checks that currently live in email and spreadsheets.</p>
+    </div>
+
+    <div class="cap-card" data-r style="--dl:0.08s">
+      <div class="cap-top">
+        <div class="cap-icon">
+          <svg class="i" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg>
+        </div>
+        <span class="cap-num">02</span>
+      </div>
+      <h3>Financial operations</h3>
+      <p>Run payables, reconciliations, closing and reporting from one controlled ledger instead of nine files.</p>
+    </div>
+
+    <div class="cap-card" data-r style="--dl:0.16s">
+      <div class="cap-top">
+        <div class="cap-icon">
+          <svg class="i" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg>
+        </div>
+        <span class="cap-num">03</span>
+      </div>
+      <h3>Enterprise software</h3>
+      <p>Platforms configured around your entities, approval matrix and tax rules, not a template you must bend to.</p>
+    </div>
+
+    <div class="cap-card" data-r style="--dl:0.08s">
+      <div class="cap-top">
+        <div class="cap-icon">
+          <svg class="i" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>
+        </div>
+        <span class="cap-num">04</span>
+      </div>
+      <h3>AI-powered workflows</h3>
+      <p>Document extraction, anomaly detection and an assistant that answers questions from your own data.</p>
+    </div>
+
+    <div class="cap-card" data-r style="--dl:0.16s">
+      <div class="cap-top">
+        <div class="cap-icon">
+          <svg class="i" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>
+        </div>
+        <span class="cap-num">05</span>
+      </div>
+      <h3>Digital transformation</h3>
+      <p>A phased programme from process design to go-live, with adoption support so the change actually sticks.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="implementation"><div class="wrap">
+  <div class="ai-hd" data-r>
+    <span class="ai-eyebrow-pill"><span class="ai-spark-dot"></span> Built-in AI Intelligence</span>
+    <h2>Autonomous AI that audits, matches &amp; protects in real time.</h2>
+    <p>Hover over any AI core along the semi-circle dial to preview neural OCR extraction, automated 3-way matching, fraud prevention, and conversational querying.</p>
+  </div>
+
+  <div class="ai-cockpit" data-r>
+    <!-- Left: Interactive Semi-Circle Dial -->
+    <div class="ai-dial-col">
+      <div class="ai-dial-wrapper" id="aiDialWrapper">
+        <svg class="ai-dial-svg" viewBox="0 0 400 420">
+          <defs>
+            <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2F5BFF" stop-opacity="0.3"/>
+              <stop offset="50%" stop-color="#2F5BFF" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#4F46E5" stop-opacity="0.3"/>
+            </linearGradient>
+            <filter id="dialGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+            </filter>
+          </defs>
+          <!-- Concentric Orbit Guides -->
+          <circle cx="55" cy="210" r="160" fill="none" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="4 6"/>
+          <circle cx="55" cy="210" r="115" fill="none" stroke="#EEF2F6" stroke-width="1"/>
+          <circle cx="55" cy="210" r="70" fill="none" stroke="#F1F5F9" stroke-width="1"/>
+          <!-- The Glowing Semi-Circle Arc -->
+          <path d="M 123 65 A 160 160 0 0 1 123 355" fill="none" stroke="url(#arcGrad)" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Dynamic Laser Needle Ray -->
+          <line id="dialLaser" class="dial-laser" x1="55" y1="210" x2="154" y2="84" stroke="#2F5BFF" stroke-width="2" stroke-dasharray="3 3"/>
+          <circle id="dialLaserHead" cx="154" cy="84" r="5" fill="#2F5BFF" filter="url(#dialGlow)"/>
+          <circle id="dialLaserPulse" cx="154" cy="84" r="9" fill="none" stroke="#2F5BFF" stroke-width="1.5" opacity="0.6"/>
+        </svg>
+
+        <!-- Center AI Core Hub -->
+        <div class="ai-core-hub">
+          <div class="ai-core-ring r1"></div>
+          <div class="ai-core-ring r2"></div>
+          <div class="ai-core-center">
+            <svg class="i" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L21.6 12l-7.2 2.8L12 22l-2.4-7.2L2.4 12l7.2-2.8L12 2z"/></svg>
+            <span>AI CORE</span>
+          </div>
+        </div>
+
+        <!-- 4 Interactive Node Anchors placed along the curve -->
+        <button class="ai-arc-node active" data-ai="ocr" data-cx="154" data-cy="84" id="dnode-ocr" style="left:154px;top:84px" aria-label="Neural AI OCR" role="tab" aria-selected="true" aria-controls="aipanel-ocr">
+          <div class="ai-arc-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h3M17 4h3v3M4 17v3h3M17 20h3v-3"/><rect x="8" y="7" width="8" height="10" rx="1.5"/><line x1="10" y1="11" x2="14" y2="11"/><line x1="10" y1="14" x2="14" y2="14"/></svg></div>
+          <div class="ai-arc-text">
+            <strong>Neural AI OCR</strong>
+            <span>99%+ Precision</span>
+          </div>
+        </button>
+
+        <button class="ai-arc-node" data-ai="match" data-cx="207" data-cy="161" id="dnode-match" style="left:207px;top:161px" aria-label="Automated 3-Way Match" role="tab" aria-selected="false" aria-controls="aipanel-match">
+          <div class="ai-arc-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          <div class="ai-arc-text">
+            <strong>3-Way Match</strong>
+            <span>Sub-second PO-GRN</span>
+          </div>
+        </button>
+
+        <button class="ai-arc-node" data-ai="risk" data-cx="207" data-cy="259" id="dnode-risk" style="left:207px;top:259px" aria-label="Risk &amp; Anomaly Guard" role="tab" aria-selected="false" aria-controls="aipanel-risk">
+          <div class="ai-arc-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+          <div class="ai-arc-text">
+            <strong>Risk &amp; Fraud Guard</strong>
+            <span>Dynamic Anomaly Scoring</span>
+          </div>
+        </button>
+
+        <button class="ai-arc-node" data-ai="copilot" data-cx="154" data-cy="336" id="dnode-copilot" style="left:154px;top:336px" aria-label="AI Procurement Co-Pilot" role="tab" aria-selected="false" aria-controls="aipanel-copilot">
+          <div class="ai-arc-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="13" y2="14"/></svg></div>
+          <div class="ai-arc-text">
+            <strong>AI Co-Pilot</strong>
+            <span>Natural Language Queries</span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Right: Concise Description & Animated Visual Card -->
+    <div class="ai-stage-col">
+      <div class="ai-stage">
+        <!-- 1. Neural AI OCR -->
+        <div class="ai-panel active" id="aipanel-ocr" role="tabpanel">
+          <div class="ai-info">
+            <span class="ai-metric-pill"><svg class="i" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> 99.2% Line-Item Accuracy</span>
+            <h3>Neural OCR that reads complex invoices in sub-seconds.</h3>
+            <p class="ai-desc">Eliminates manual keying. Deep learning document models parse PDFs, mobile scans, and skewed receipts — extracting line items, GSTIN, PAN, and IFSC with zero errors.</p>
+            <div class="ai-checklist">
+              <div class="ai-check-item"><svg class="i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Multi-page PDF, photo &amp; mobile receipt parsing</div>
+              <div class="ai-check-item"><svg class="i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Multi-slab GST (CGST/SGST/IGST) &amp; TDS auto-check</div>
+              <div class="ai-check-item"><svg class="i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Automatic skew and low-resolution noise correction</div>
+            </div>
+          </div>
+          <div class="ai-canvas">
+            <div class="ocr-doc">
+              <div class="ocr-beam"></div>
+              <div class="ocr-badge-float"><span class="pulse-dot"></span> SCANNING · 99.8%</div>
+              <div style="font-size:10px;font-weight:700;color:#64748B;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px">TAX INVOICE · APEX SOLUTIONS</div>
+              <div class="ocr-chip valid"><svg class="i" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M20 6L9 17l-5-5"/></svg> Vendor: Apex Solutions Pvt Ltd</div>
+              <div class="ocr-chip blue"><svg class="i" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg> GSTIN: 07AAACA1234M1Z2 (Active)</div>
+              <div class="ocr-line" style="width:90%"></div>
+              <div class="ocr-line" style="width:75%"></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px dashed #E2E8F0">
+                <span style="font-size:11px;color:#64748B">Line Items: 14 Extracted</span>
+                <span style="font-size:13.5px;font-weight:700;color:var(--ink)">₹3,84,200.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 3-Way Match -->
+        <div class="ai-panel" id="aipanel-match" role="tabpanel">
+          <div class="ai-info">
+            <span class="ai-metric-pill"><svg class="i" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Sub-Second Triangulation</span>
+            <h3>Automated 3-way match before POs turn into payouts.</h3>
+            <p class="ai-desc">Continuous algorithmic correlation across POs, Goods Receipts (GRN), and Invoices. Identifies rate creep, quantity variances, and automatically deducts unsettled advance payments.</p>
+            <div class="ai-checklist">
+              <div class="ai-check-item"><svg class="i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Line-by-line rate, quantity &amp; tax code reconciliation</div>
+              <div class="ai-check-item"><svg class="i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Automated deduction of supplier advances with audit log</div>
+              <div class="ai-check-item"><svg class="i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Exception routing only when tolerances are breached</div>
+            </div>
+          </div>
+          <div class="ai-canvas">
+            <div class="tri-wrapper">
+              <div class="tri-node-row">
+                <div class="tri-node">
+                  <div class="tri-node-title">Purchase Order</div>
+                  <div class="tri-node-val">PO #8841 · 100 Qty</div>
+                </div>
+                <div class="tri-node">
+                  <div class="tri-node-title">Goods Receipt</div>
+                  <div class="tri-node-val">GRN #4012 · 100 Recd</div>
+                </div>
+              </div>
+              <div class="tri-core">
+                <svg class="i" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L21.6 12l-7.2 2.8L12 22l-2.4-7.2L2.4 12l7.2-2.8L12 2z"/></svg>
+              </div>
+              <div class="tri-node" style="width:100%">
+                <div class="tri-node-title">Supplier Tax Invoice</div>
+                <div class="tri-node-val">INV-9921 · ₹3,84,200 (Matches PO Rates 100%)</div>
+              </div>
+              <div class="tri-match-pill">
+                <svg class="i" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M20 6L9 17l-5-5"/></svg> MATCH VERIFIED · ADVANCE OFFSET APPLIED
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Risk & Anomaly -->
+        <div class="ai-panel" id="aipanel-risk" role="tabpanel">
+          <div class="ai-info">
+            <span class="ai-metric-pill" style="color:#DC2626;background:#FEE2E2"><svg class="i" viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg> Proactive Fraud Guard</span>
+            <h3>Dynamic vendor risk scoring that catches fraud pre-audit.</h3>
+            <p class="ai-desc">Continuous background surveillance across your vendor master. Flags duplicate invoices, shared bank accounts between entities, and unverified MSME claims before payment leaves.</p>
+            <div class="ai-checklist">
+              <div class="ai-check-item"><svg class="i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Duplicate invoice &amp; reference number cross-check</div>
+              <div class="ai-check-item"><svg class="i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Cross-entity bank account match &amp; conflict alert</div>
+              <div class="ai-check-item"><svg class="i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Live MSME Udyam status &amp; statutory 45-day tracking</div>
+            </div>
+          </div>
+          <div class="ai-canvas">
+            <div class="radar-box">
+              <div class="radar-circle c1"></div>
+              <div class="radar-circle c2"></div>
+              <div class="radar-circle c3"></div>
+              <div class="radar-sweep"></div>
+              <div style="z-index:2;text-align:center">
+                <div style="font-size:24px;font-weight:700;color:var(--ink);letter-spacing:-.03em">96<span style="font-size:14px;color:#059669">/100</span></div>
+                <div style="font-size:10px;font-weight:700;color:#059669;letter-spacing:.05em;text-transform:uppercase">LOW RISK SCORE</div>
+              </div>
+            </div>
+            <div class="radar-alert-card">
+              <strong>⚠️ AI Alert:</strong> Vendor 'Om Global' shares bank details with 'Om Enterprise' — flagged duplicate entity.
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Co-Pilot -->
+        <div class="ai-panel" id="aipanel-copilot" role="tabpanel">
+          <div class="ai-info">
+            <span class="ai-metric-pill"><svg class="i" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Conversational Intelligence</span>
+            <h3>Ask questions. Get instant answers from your live ERP data.</h3>
+            <p class="ai-desc">Skip waiting for finance reports. Query vendor status, pending non-PO approvals, and cash outflow trends in plain English with immediate natural language answers.</p>
+            <div class="ai-checklist">
+              <div class="ai-check-item"><svg class="i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Query pending non-PO approvals &amp; aging invoices naturally</div>
+              <div class="ai-check-item"><svg class="i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Instant cash flow &amp; unsettled vendor advance breakdown</div>
+              <div class="ai-check-item"><svg class="i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Role-gated answers aligned with enterprise ERP data</div>
+            </div>
+          </div>
+          <div class="ai-canvas">
+            <div class="ai-chat-win">
+              <div class="ai-chat-head">
+                <span>✨ PAY-ALLY AI ASSISTANT</span>
+                <span style="color:#10B981;display:flex;align-items:center;gap:4px"><span class="pulse-dot"></span> LIVE</span>
+              </div>
+              <div class="ai-chat-bubble user">
+                List all pending Non-PO invoices above ₹10,000.
+              </div>
+              <div class="ai-chat-bubble bot">
+                Found <strong>6 pending non-PO invoices</strong> above ₹10,000, totaling <strong>₹3,84,200</strong>.
+                <div class="ai-chat-stat">
+                  • Largest: ₹1,42,000 (Apex Corp) — Overdue by 2d<br>
+                  • 2 invoices pending VP Finance approval
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Integrated Cockpit Footer -->
+        <div class="ai-stage-footer">
+          <div class="ai-stat-chip"><span>⚡</span> 99.2% Line-Item Accuracy</div>
+          <div class="ai-stat-chip"><span>⏱️</span> &lt; 2.5s Triangulation Speed</div>
+          <div class="ai-stat-chip"><span>🛡️</span> 100% Audit-Ready Compliance</div>
+          <div class="ai-stat-chip"><span>🔒</span> Zero Duplicate Payments</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="industries"><div class="wrap">
+  <div class="ind-hd" data-r>
+    <span class="eyebrow">Industries &amp; Functions</span>
+    <h2>Functions we run every day.</h2>
+    <p>Each platform is configured around your operational workflows and regulatory rules — drawing on a single unified vendor master and audit trail.</p>
+  </div>
+
+  <div class="func-console" data-r>
+    <!-- Department Selector Bar -->
+    <div class="func-nav" role="tablist" aria-label="Functional Departments">
+      <button class="func-btn active" data-func="finance" role="tab" aria-selected="true" id="fbtn-finance" aria-controls="fpanel-finance">
+        <svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>
+        Finance &amp; Accounting
+      </button>
+      <button class="func-btn" data-func="procurement" role="tab" aria-selected="false" id="fbtn-procurement" aria-controls="fpanel-procurement">
+        <svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M3 4h2.5l2.2 10.5h10.3L20 8H7"/></svg>
+        Procurement
+      </button>
+      <button class="func-btn" data-func="ap" role="tab" aria-selected="false" id="fbtn-ap" aria-controls="fpanel-ap">
+        <svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>
+        Accounts Payable
+      </button>
+      <button class="func-btn" data-func="compliance" role="tab" aria-selected="false" id="fbtn-compliance" aria-controls="fpanel-compliance">
+        <svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        Compliance &amp; Audit
+      </button>
+      <button class="func-btn" data-func="hr" role="tab" aria-selected="false" id="fbtn-hr" aria-controls="fpanel-hr">
+        <svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5a3 3 0 0 1 0 6M21 20c0-2.5-1.5-4.5-4-5.5"/></svg>
+        HR &amp; Expenses
+      </button>
+      <button class="func-btn" data-func="assets" role="tab" aria-selected="false" id="fbtn-assets" aria-controls="fpanel-assets">
+        <svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/></svg>
+        Fixed Assets &amp; Ops
+      </button>
+    </div>
+
+    <!-- Live Workflow Blueprint Stage -->
+    <div class="func-stage">
+      <!-- 1. Finance & Accounting -->
+      <div class="func-panel active" id="fpanel-finance" role="tabpanel" aria-labelledby="fbtn-finance">
+        <div class="func-meta">
+          <div class="func-text">
+            <span class="func-tag">CORE FINANCIAL CONTROL</span>
+            <h3>Close books faster with a single controlled ledger.</h3>
+            <p>Payables, reconciliations, closing, and statutory reporting operated from one immutable audit-ready layer instead of disconnected spreadsheets.</p>
+          </div>
+          <div class="func-stats-row">
+            <div class="f-stat"><b>5-Day</b><span>Month-end close</span></div>
+            <div class="f-stat"><b>100%</b><span>Automated reconciliations</span></div>
+            <div class="f-stat"><b>Dual</b><span>Multi-currency ledgers</span></div>
+          </div>
+        </div>
+        <div class="func-pipeline">
+          <div class="p-step" tabindex="0" role="button" aria-label="Step 1: Ingestion">
+            <div class="p-step-head">
+              <span class="p-num">01 / INGESTION</span>
+              <div class="p-step-ico">
+                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <h4>Multi-Entity Records</h4>
+            <p>Bank feeds, ERP sub-ledgers, and transactional records consolidated automatically.</p>
+            <div class="p-status"><span class="p-dot"></span><span>Real-time feeds</span></div>
+          </div>
+          <div class="p-arrow" data-arrow="1" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="p-step" tabindex="0" role="button" aria-label="Step 2: Automation Engine">
+            <div class="p-step-head">
+              <span class="p-num">02 / AUTOMATION ENGINE</span>
+              <div class="p-step-ico">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <h4>Intelligent Reconciliation</h4>
+            <p>Auto-reconciles bank statements against GL entries and flags discrepancies instantly.</p>
+            <div class="p-status"><span class="p-dot"></span><span>Rule-based matching</span></div>
+          </div>
+          <div class="p-arrow" data-arrow="2" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="p-step" tabindex="0" role="button" aria-label="Step 3: Audit Result">
+            <div class="p-step-head">
+              <span class="p-num">03 / AUDIT RESULT</span>
+              <div class="p-step-ico">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <h4>Instant Financial Close</h4>
+            <p>Audit-certified balance sheets, P&amp;L reports, and tax packs ready for executive review.</p>
+            <div class="p-status"><span class="p-dot"></span><span>Audit-ready pack</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Procurement -->
+      <div class="func-panel" id="fpanel-procurement" role="tabpanel" aria-labelledby="fbtn-procurement">
+        <div class="func-meta">
+          <div class="func-text">
+            <span class="func-tag">PURCHASE-TO-PAY INTEGRITY</span>
+            <h3>Control commitments before spending leaves the building.</h3>
+            <p>Requisition to purchase order orchestration with automated RFQs, dynamic multi-tier approval thresholds, and locked supplier contracts.</p>
+          </div>
+          <div class="func-stats-row">
+            <div class="f-stat"><b>4x</b><span>Faster PO issuance</span></div>
+            <div class="f-stat"><b>100%</b><span>Budget compliance</span></div>
+            <div class="f-stat"><b>Zero</b><span>Rogue commitments</span></div>
+          </div>
+        </div>
+        <div class="func-pipeline">
+          <div class="p-step" tabindex="0" role="button" aria-label="Step 1: Ingestion">
+            <div class="p-step-head">
+              <span class="p-num">01 / INGESTION</span>
+              <div class="p-step-ico">
+                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <h4>Requisitions &amp; Budgets</h4>
+            <p>Teams raise purchase requests with real-time budget threshold checks against cost centers.</p>
+            <div class="p-status"><span class="p-dot"></span><span>Budget validated</span></div>
+          </div>
+          <div class="p-arrow" data-arrow="1" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="p-step" tabindex="0" role="button" aria-label="Step 2: Automation Engine">
+            <div class="p-step-head">
+              <span class="p-num">02 / AUTOMATION ENGINE</span>
+              <div class="p-step-ico">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <h4>Dynamic Approval Matrix</h4>
+            <p>Routes requisitions based on role, value, and entity approval matrices automatically.</p>
+            <div class="p-status"><span class="p-dot"></span><span>Multi-tier workflow</span></div>
+          </div>
+          <div class="p-arrow" data-arrow="2" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="p-step" tabindex="0" role="button" aria-label="Step 3: Audit Result">
+            <div class="p-step-head">
+              <span class="p-num">03 / AUDIT RESULT</span>
+              <div class="p-step-ico">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <h4>Dispatched Vendor PO</h4>
+            <p>Generates binding purchase order and syncs directly into your ERP and vendor portal.</p>
+            <div class="p-status"><span class="p-dot"></span><span>Dispatched to vendor</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Accounts Payable -->
+      <div class="func-panel" id="fpanel-ap" role="tabpanel" aria-labelledby="fbtn-ap">
+        <div class="func-meta">
+          <div class="func-text">
+            <span class="func-tag">TOUCHLESS INVOICE SETTLEMENT</span>
+            <h3>Touchless invoice matching without paper or duplicate payouts.</h3>
+            <p>Capture invoices from email or portal, OCR-extract line items, validate against POs and receipts, and release payments securely.</p>
+          </div>
+          <div class="func-stats-row">
+            <div class="f-stat"><b>94%</b><span>Touchless match rate</span></div>
+            <div class="f-stat"><b>0</b><span>Duplicate payments</span></div>
+            <div class="f-stat"><b>Real-Time</b><span>Cash visibility</span></div>
+          </div>
+        </div>
+        <div class="func-pipeline">
+          <div class="p-step" tabindex="0" role="button" aria-label="Step 1: Ingestion">
+            <div class="p-step-head">
+              <span class="p-num">01 / INGESTION</span>
+              <div class="p-step-ico">
+                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <h4>Multi-Channel Invoices</h4>
+            <p>PDF, scanned paper, and EDI invoices ingested and extracted via OCR algorithms.</p>
+            <div class="p-status"><span class="p-dot"></span><span>OCR line capture</span></div>
+          </div>
+          <div class="p-arrow" data-arrow="1" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="p-step" tabindex="0" role="button" aria-label="Step 2: Automation Engine">
+            <div class="p-step-head">
+              <span class="p-num">02 / AUTOMATION ENGINE</span>
+              <div class="p-step-ico">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <h4>3-Way Match &amp; Fraud Screen</h4>
+            <p>Reconciles line items across PO, GRN, and invoice with duplicate invoice detection.</p>
+            <div class="p-status"><span class="p-dot"></span><span>94% touchless match</span></div>
+          </div>
+          <div class="p-arrow" data-arrow="2" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="p-step" tabindex="0" role="button" aria-label="Step 3: Audit Result">
+            <div class="p-step-head">
+              <span class="p-num">03 / AUDIT RESULT</span>
+              <div class="p-step-ico">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <h4>Bank API Release</h4>
+            <p>Batched payouts executed via host-to-host banking rails with an immutable audit trail.</p>
+            <div class="p-status"><span class="p-dot"></span><span>Zero duplicate payouts</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Compliance & Audit -->
+      <div class="func-panel" id="fpanel-compliance" role="tabpanel" aria-labelledby="fbtn-compliance">
+        <div class="func-meta">
+          <div class="func-text">
+            <span class="func-tag">GOVERNANCE &amp; STATUTORY RISK</span>
+            <h3>Track every obligation with proactive escalations before dates slip.</h3>
+            <p>A single central calendar for corporate tax, GST, labor filings, and vendor certifications with automated evidence collection.</p>
+          </div>
+          <div class="func-stats-row">
+            <div class="f-stat"><b>Zero</b><span>Missed deadlines</span></div>
+            <div class="f-stat"><b>ISO 27001</b><span>Governance standard</span></div>
+            <div class="f-stat"><b>100%</b><span>Evidence trail</span></div>
+          </div>
+        </div>
+        <div class="func-pipeline">
+          <div class="p-step" tabindex="0" role="button" aria-label="Step 1: Ingestion">
+            <div class="p-step-head">
+              <span class="p-num">01 / INGESTION</span>
+              <div class="p-step-ico">
+                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <h4>Statutory Obligations</h4>
+            <p>Consolidates federal, state, and contractual filing dates across all group entities.</p>
+            <div class="p-status"><span class="p-dot"></span><span>Filing dates synced</span></div>
+          </div>
+          <div class="p-arrow" data-arrow="1" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="p-step" tabindex="0" role="button" aria-label="Step 2: Automation Engine">
+            <div class="p-step-head">
+              <span class="p-num">02 / AUTOMATION ENGINE</span>
+              <div class="p-step-ico">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <h4>Escalation &amp; Evidence Engine</h4>
+            <p>Alerts task owners and triggers multi-tier management escalation as deadlines near.</p>
+            <div class="p-status"><span class="p-dot"></span><span>Proactive SLA alerts</span></div>
+          </div>
+          <div class="p-arrow" data-arrow="2" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="p-step" tabindex="0" role="button" aria-label="Step 3: Audit Result">
+            <div class="p-step-head">
+              <span class="p-num">03 / AUDIT RESULT</span>
+              <div class="p-step-ico">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <h4>Inspection-Ready Packs</h4>
+            <p>Assembles complete verification evidence dossiers that auditors can inspect immediately.</p>
+            <div class="p-status"><span class="p-dot"></span><span>ISO 27001 verified</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. HR & Employee Expenses -->
+      <div class="func-panel" id="fpanel-hr" role="tabpanel" aria-labelledby="fbtn-hr">
+        <div class="func-meta">
+          <div class="func-text">
+            <span class="func-tag">EMPLOYEE CLAIMS &amp; REIMBURSEMENTS</span>
+            <h3>Enforce spending policies at submission, not during month-end audit.</h3>
+            <p>Empower employees to scan receipts and submit claims in seconds while AI checks meal per diems, travel caps, and tax GSTINs on the fly.</p>
+          </div>
+          <div class="func-stats-row">
+            <div class="f-stat"><b>24-Hour</b><span>Reimbursement turnaround</span></div>
+            <div class="f-stat"><b>100%</b><span>Policy validation</span></div>
+            <div class="f-stat"><b>0</b><span>Paper receipts</span></div>
+          </div>
+        </div>
+        <div class="func-pipeline">
+          <div class="p-step" tabindex="0" role="button" aria-label="Step 1: Ingestion">
+            <div class="p-step-head">
+              <span class="p-num">01 / INGESTION</span>
+              <div class="p-step-ico">
+                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <h4>Mobile Receipt Scan</h4>
+            <p>Employees snap receipts on mobile; OCR extracts date, amount, vendor, and tax lines.</p>
+            <div class="p-status"><span class="p-dot"></span><span>Instant OCR extraction</span></div>
+          </div>
+          <div class="p-arrow" data-arrow="1" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="p-step" tabindex="0" role="button" aria-label="Step 2: Automation Engine">
+            <div class="p-step-head">
+              <span class="p-num">02 / AUTOMATION ENGINE</span>
+              <div class="p-step-ico">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <h4>Instant Policy Verification</h4>
+            <p>Validates against company per-diems, category limits, and duplicate claim checks.</p>
+            <div class="p-status"><span class="p-dot"></span><span>100% policy compliance</span></div>
+          </div>
+          <div class="p-arrow" data-arrow="2" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="p-step" tabindex="0" role="button" aria-label="Step 3: Audit Result">
+            <div class="p-step-head">
+              <span class="p-num">03 / AUDIT RESULT</span>
+              <div class="p-step-ico">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <h4>Direct Salary Disbursement</h4>
+            <p>Approved claims flow into payroll or batch bank transfer with zero manual data entry.</p>
+            <div class="p-status"><span class="p-dot"></span><span>24-hr turnaround</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Fixed Assets & Operations -->
+      <div class="func-panel" id="fpanel-assets" role="tabpanel" aria-labelledby="fbtn-assets">
+        <div class="func-meta">
+          <div class="func-text">
+            <span class="func-tag">PHYSICAL ASSET INTELLIGENCE</span>
+            <h3>Maintain unbroken custody from mobile tagging to final disposal.</h3>
+            <p>Track physical asset movement, assign custodians, run mobile RFID/QR verification audits, and automate WDV depreciation schedules.</p>
+          </div>
+          <div class="func-stats-row">
+            <div class="f-stat"><b>100%</b><span>Asset visibility</span></div>
+            <div class="f-stat"><b>Audit-Ready</b><span>Depreciation books</span></div>
+            <div class="f-stat"><b>Zero</b><span>Ghost assets</span></div>
+          </div>
+        </div>
+        <div class="func-pipeline">
+          <div class="p-step" tabindex="0" role="button" aria-label="Step 1: Ingestion">
+            <div class="p-step-head">
+              <span class="p-num">01 / INGESTION</span>
+              <div class="p-step-ico">
+                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <h4>Barcode / RFID Tagging</h4>
+            <p>Tag assets upon receipt with serials, GPS coordinates, department, and custodian assigned.</p>
+            <div class="p-status"><span class="p-dot"></span><span>Custodian &amp; GPS mapped</span></div>
+          </div>
+          <div class="p-arrow" data-arrow="1" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="p-step" tabindex="0" role="button" aria-label="Step 2: Automation Engine">
+            <div class="p-step-head">
+              <span class="p-num">02 / AUTOMATION ENGINE</span>
+              <div class="p-step-ico">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <h4>Physical Mobile Audits</h4>
+            <p>Field auditors verify assets on handheld devices, updating status live to central ledger.</p>
+            <div class="p-status"><span class="p-dot"></span><span>Live handheld sync</span></div>
+          </div>
+          <div class="p-arrow" data-arrow="2" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="p-step" tabindex="0" role="button" aria-label="Step 3: Audit Result">
+            <div class="p-step-head">
+              <span class="p-num">03 / AUDIT RESULT</span>
+              <div class="p-step-ico">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <h4>Automated Depreciation</h4>
+            <p>WDV and SLM schedules calculated automatically for statutory balance sheet reporting.</p>
+            <div class="p-status"><span class="p-dot"></span><span>Zero ghost assets</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="about" style="padding-top:40px"><div class="wrap ab">
+  <div data-r><span class="eyebrow">About us</span><h2>Two decades inside finance, now building the tools.</h2>
+    <p>The PV Hub is the technology arm of Panchavaktra Advisory LLP. Our team has led finance transformation inside Big 4 practices and large enterprises, and we built these platforms for the work we used to do by hand.</p>
+    <ul>
+      <li><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><circle cx="5" cy="10" r="2"/><circle cx="19" cy="10" r="2"/><path d="M6 20c0-3.5 2.5-6 6-6s6 2.5 6 6"/></svg>Leadership drawn from Big 4 finance and technology practices</li>
+      <li><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6M15 17l2 2 4-4"/></svg>Implementation owned end to end, not subcontracted</li>
+      <li><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Operating across Asia, the Middle East and Europe</li>
+    </ul>
+    <a class="btn lt" href="https://thepvhub.com/about/">More about us</a></div>
+  <div class="slot" id="about-image" data-r style="--dl:.15s">
+    <img src="about-team.png" alt="The PV Hub finance and technology leadership team collaborating" loading="lazy">
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:40px"><div class="wrap">
+  <div class="hd" data-r style="margin-bottom:60px"><div><span class="eyebrow">Frequently Asked Questions</span><h2>What buyers ask before the first call.</h2></div></div>
+  <div class="fq" data-r>
+    <details><summary>Will it integrate with our ERP?<svg class="i"><use href="#chev"/></svg></summary><div class="ans"><div><p>Yes. The platforms connect to your ERP and your banks, so data flows both ways without re-keying.</p></div></div></details>
+    <details><summary>How long does implementation take?<svg class="i"><use href="#chev"/></svg></summary><div class="ans"><div><p>Most rollouts go live in six to ten weeks, depending on how many processes and entities are in scope.</p></div></div></details>
+    <details><summary>How is our data protected?<svg class="i"><use href="#chev"/></svg></summary><div class="ans"><div><p>We are GDPR-aligned and work under ISO 27001 governance. Access is role-based and every action is recorded in the audit trail.</p></div></div></details>
+    <details><summary>Do we have to replace our existing systems?<svg class="i"><use href="#chev"/></svg></summary><div class="ans"><div><p>No. The platforms sit alongside your ERP and existing tools and automate the work around them.</p></div></div></details>
+    <details><summary>Who supports us after go-live?<svg class="i"><use href="#chev"/></svg></summary><div class="ans"><div><p>The same team that implemented it. We stay through the first cycles, clear early issues and tune the setup as volumes settle.</p></div></div></details>
+  </div>
+</div></section>
+
+<section id="contact" class="dk"><div class="wrap ct">
+  <div data-r><span class="eyebrow">Talk to our team</span><h2>Let’s map your first workflow.</h2>
+    <p class="p">Tell us where the manual work is. We will show you what the platform would change, what implementation takes and what it costs, in a 30-minute call.</p>
+    <ul>
+      <li><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>A reply within one business day</li>
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>One call with a solutions lead, not a sales sequence</li>
+      <li><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>NDA available on request</li>
+    </ul></div>
+  <form id="f" data-r style="--dl:.12s">
+    <div><label for="n">Name *</label><input id="n" required placeholder="Your full name" autocomplete="name"></div>
+    <div><label for="e">Work email *</label><input id="e" type="email" required placeholder="you@company.com" autocomplete="email"></div>
+    <div><label for="c">Company</label><input id="c" placeholder="Company name" autocomplete="organization"></div>
+    <div><label for="m">What would you like to automate? *</label><textarea id="m" required placeholder="e.g. invoice processing across three entities"></textarea></div>
+    <div><button class="btn wh" type="submit">Request a call</button></div>
+    <div class="ok" id="ok" role="status">Thanks. We will reply within one business day.</div>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fo">
+    <div class="fo-brand">
+      <a class="logo" href="#top" aria-label="The PV Hub">
+        <img src="pvhub-logo.png" alt="The PV Hub" height="32">
+      </a>
+      <p class="fo-tagline">AI-powered enterprise process automation connecting finance, procurement, and operations into an unbroken audit trail.</p>
+      <div class="fo-contact">
+        <a class="mail" href="mailto:info@pvadvisory.in">
+          <svg class="i"><use href="#mail"/></svg>
+          <div><b>Talk to us</b><span>info@pvadvisory.in</span></div>
+        </a>
+        <a class="mail" href="mailto:careers@pvadvisory.in">
+          <svg class="i"><use href="#mail"/></svg>
+          <div><b>Careers</b><span>careers@pvadvisory.in</span></div>
+        </a>
+      </div>
+    </div>
+    <div class="fo-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="https://thepvhub.com/pay-ally/">Pay-Ally</a></li>
+        <li><a href="https://thepvhub.com/comp-ally/">Comp-Ally</a></li>
+        <li><a href="https://thepvhub.com/fam-ally/">Fam-Ally</a></li>
+        <li><a href="https://thepvhub.com/pay-ally/">Expense Reimbursement</a></li>
+        <li><a href="https://thepvhub.com/pay-ally/">Vendor Portal</a></li>
+        <li><a href="https://thepvhub.com/pay-ally/">AP Automation</a></li>
+      </ul>
+    </div>
+    <div class="fo-col">
+      <h4>Solutions</h4>
+      <ul>
+        <li><a href="#industries">Finance &amp; Accounting</a></li>
+        <li><a href="#industries">Procurement Orchestration</a></li>
+        <li><a href="#industries">Accounts Payable (AP)</a></li>
+        <li><a href="#industries">Compliance &amp; Risk</a></li>
+        <li><a href="#industries">HR &amp; Expense Claims</a></li>
+        <li><a href="#industries">Fixed Asset Lifecycle</a></li>
+      </ul>
+    </div>
+    <div class="fo-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="https://thepvhub.com/about/">About Us</a></li>
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#implementation">AI Intelligence</a></li>
+        <li><a href="https://thepvhub.com/career/">Careers</a></li>
+        <li><a href="#contact">Contact Team</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="bt">
+    <span>© 2026 The PV Hub · A Panchavaktra Advisory technology platform. All rights reserved.</span>
+    <div class="bt-links">
+      <a href="https://thepvhub.com/privacy-policy/">Privacy Policy</a>
+      <a href="https://thepvhub.com/terms-conditions/">Terms &amp; Conditions</a>
+      <a href="https://thepvhub.com/refund-policy/">Refund Policy</a>
+    </div>
+  </div>
+</div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+/* reveals + count-up */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+ e.target.querySelectorAll('[data-n]').forEach(b=>{const n=+b.dataset.n,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1400);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)});
+ io.unobserve(e.target)}),{threshold:.15});
+document.querySelectorAll('[data-r]').forEach(el=>io.observe(el));
+
+/* interactive product showcase switching */
+const prodTabs = document.querySelectorAll('.prod-tab');
+const prodPanels = document.querySelectorAll('.prod-panel');
+
+function switchProd(targetId) {
+  prodTabs.forEach(t => {
+    const isTarget = t.dataset.prod === targetId;
+    t.classList.toggle('active', isTarget);
+    t.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+  });
+  prodPanels.forEach(p => {
+    p.classList.toggle('active', p.id === 'panel-' + targetId);
+  });
+}
+
+prodTabs.forEach((tab, idx) => {
+  tab.addEventListener('click', () => switchProd(tab.dataset.prod));
+  tab.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      const next = prodTabs[(idx + 1) % prodTabs.length];
+      next.focus();
+      switchProd(next.dataset.prod);
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const prev = prodTabs[(idx - 1 + prodTabs.length) % prodTabs.length];
+      prev.focus();
+      switchProd(prev.dataset.prod);
+    }
+  });
+});
+
+/* interactive AI semi-circle dial & showcase switching */
+const aiNodes = document.querySelectorAll('.ai-arc-node');
+const aiPanels = document.querySelectorAll('.ai-panel');
+const dialLaser = document.getElementById('dialLaser');
+const dialLaserHead = document.getElementById('dialLaserHead');
+const dialLaserPulse = document.getElementById('dialLaserPulse');
+let aiAutoTimer = null;
+let currentAiIdx = 0;
+let isAiHovered = false;
+
+function switchAi(targetId) {
+  aiNodes.forEach((node, idx) => {
+    const isTarget = node.dataset.ai === targetId;
+    node.classList.toggle('active', isTarget);
+    node.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+    if (isTarget) {
+      currentAiIdx = idx;
+      const cx = node.dataset.cx || '154';
+      const cy = node.dataset.cy || '84';
+      if (dialLaser) {
+        dialLaser.setAttribute('x2', cx);
+        dialLaser.setAttribute('y2', cy);
+      }
+      if (dialLaserHead) {
+        dialLaserHead.setAttribute('cx', cx);
+        dialLaserHead.setAttribute('cy', cy);
+      }
+      if (dialLaserPulse) {
+        dialLaserPulse.setAttribute('cx', cx);
+        dialLaserPulse.setAttribute('cy', cy);
+      }
+    }
+  });
+
+  aiPanels.forEach(panel => {
+    panel.classList.toggle('active', panel.id === 'aipanel-' + targetId);
+  });
+}
+
+aiNodes.forEach((node, idx) => {
+  // Instant switch on hover
+  node.addEventListener('mouseenter', () => {
+    switchAi(node.dataset.ai);
+  });
+  // Also switch on click
+  node.addEventListener('click', () => {
+    switchAi(node.dataset.ai);
+  });
+  // Keyboard navigation
+  node.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      const next = aiNodes[(idx + 1) % aiNodes.length];
+      next.focus();
+      switchAi(next.dataset.ai);
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const prev = aiNodes[(idx - 1 + aiNodes.length) % aiNodes.length];
+      prev.focus();
+      switchAi(prev.dataset.ai);
+    }
+  });
+});
+
+const aiSection = document.getElementById('implementation');
+if (aiSection) {
+  aiSection.addEventListener('mouseenter', () => { isAiHovered = true; });
+  aiSection.addEventListener('mouseleave', () => { isAiHovered = false; });
+}
+
+// Auto-advance through the 4 AI engines every 5 seconds when not hovered
+function startAiCycle() {
+  if (aiAutoTimer) clearInterval(aiAutoTimer);
+  aiAutoTimer = setInterval(() => {
+    if (!isAiHovered && aiNodes.length > 0) {
+      currentAiIdx = (currentAiIdx + 1) % aiNodes.length;
+      switchAi(aiNodes[currentAiIdx].dataset.ai);
+    }
+  }, 5000);
+}
+startAiCycle();
+
+/* interactive industries/functional blueprint switcher */
+const funcBtns = document.querySelectorAll('.func-btn');
+const funcPanels = document.querySelectorAll('.func-panel');
+
+function switchFunc(funcKey) {
+  funcBtns.forEach(b => {
+    const isTarget = b.dataset.func === funcKey;
+    b.classList.toggle('active', isTarget);
+    b.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+  });
+  funcPanels.forEach(p => {
+    p.classList.toggle('active', p.id === 'fpanel-' + funcKey);
+  });
+}
+
+funcBtns.forEach(btn => {
+  btn.addEventListener('click', () => switchFunc(btn.dataset.func));
+  btn.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      const next = btn.nextElementSibling || funcBtns[0];
+      next.focus();
+      switchFunc(next.dataset.func);
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const prev = btn.previousElementSibling || funcBtns[funcBtns.length - 1];
+      prev.focus();
+      switchFunc(prev.dataset.func);
+    }
+  });
+});
+
+/* interactive pipeline step cards & connecting arrows */
+document.querySelectorAll('.func-pipeline').forEach(pipe => {
+  const steps = pipe.querySelectorAll('.p-step');
+  const arrow1 = pipe.querySelector('[data-arrow="1"]');
+  const arrow2 = pipe.querySelector('[data-arrow="2"]');
+
+  steps.forEach((step, idx) => {
+    function highlight(isEnter) {
+      if (arrow1) arrow1.classList.toggle('lit', isEnter && (idx === 0 || idx === 1));
+      if (arrow2) arrow2.classList.toggle('lit', isEnter && (idx === 1 || idx === 2));
+    }
+    step.addEventListener('mouseenter', () => highlight(true));
+    step.addEventListener('focus', () => highlight(true));
+    step.addEventListener('mouseleave', () => highlight(false));
+    step.addEventListener('blur', () => highlight(false));
+    step.addEventListener('click', () => {
+      steps.forEach(s => s.classList.remove('active'));
+      step.classList.add('active');
+    });
+  });
+});
+
+/* contact form: shows confirmation only; connect to your own endpoint to receive messages */
+$('#f').addEventListener('submit',e=>{e.preventDefault();$('#ok').style.display='block';e.target.querySelector('button').disabled=true});
+</script>
+</body></html>
