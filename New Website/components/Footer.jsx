@@ -63,58 +63,48 @@ export default function Footer() {
             </h4>
             <ul className="flex flex-col gap-2.5 p-0 m-0 list-none text-[14.5px]">
               <li>
-                <a
-                  href="https://thepvhub.com/pay-ally/"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/pay-ally"
                   className="text-[#555E70] hover:text-[#2F5BFF] hover:underline transition-colors"
                 >
                   Pay-Ally
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://thepvhub.com/pay-ally/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#555E70] hover:text-[#2F5BFF] hover:underline transition-colors"
-                >
-                  Expense
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://thepvhub.com/comp-ally/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#555E70] hover:text-[#2F5BFF] hover:underline transition-colors"
-                >
-                  Comp-Ally
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://thepvhub.com/pay-ally/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#555E70] hover:text-[#2F5BFF] hover:underline transition-colors"
-                >
-                  AP automation
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://thepvhub.com/fam-ally/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#555E70] hover:text-[#2F5BFF] hover:underline transition-colors"
-                >
-                  Fam-Ally
-                </a>
+                </Link>
               </li>
               <li>
                 <Link
-                  href="#products"
+                  href="/expense"
+                  className="text-[#555E70] hover:text-[#2F5BFF] hover:underline transition-colors"
+                >
+                  Expense
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/comp-ally"
+                  className="text-[#555E70] hover:text-[#2F5BFF] hover:underline transition-colors"
+                >
+                  Comp-Ally
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/ap-automation"
+                  className="text-[#555E70] hover:text-[#2F5BFF] hover:underline transition-colors"
+                >
+                  AP automation
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/fam-ally"
+                  className="text-[#555E70] hover:text-[#2F5BFF] hover:underline transition-colors"
+                >
+                  Fam-Ally
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/task"
                   className="text-[#555E70] hover:text-[#2F5BFF] hover:underline transition-colors"
                 >
                   Task
@@ -122,21 +112,19 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="#products"
+                  href="/crm"
                   className="text-[#555E70] hover:text-[#2F5BFF] hover:underline transition-colors"
                 >
                   CRM
                 </Link>
               </li>
               <li>
-                <a
-                  href="https://thepvhub.com/pay-ally/"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/vendor-portal"
                   className="text-[#555E70] hover:text-[#2F5BFF] hover:underline transition-colors"
                 >
                   Vendor portal
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -149,7 +137,7 @@ export default function Footer() {
             <ul className="flex flex-col gap-2.5 p-0 m-0 list-none text-[14.5px]">
               <li>
                 <Link
-                  href="#ai-automation"
+                  href="/#ai-automation"
                   className="text-[#555E70] hover:text-[#2F5BFF] hover:underline transition-colors"
                 >
                   AI &amp; Automation
@@ -157,7 +145,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="#custom-technology"
+                  href="/#custom-technology"
                   className="text-[#555E70] hover:text-[#2F5BFF] hover:underline transition-colors"
                 >
                   Custom Solutions
@@ -165,7 +153,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="#selected-work"
+                  href="/case-studies"
                   className="text-[#555E70] hover:text-[#2F5BFF] hover:underline transition-colors"
                 >
                   Case Studies
@@ -182,7 +170,7 @@ export default function Footer() {
             <ul className="flex flex-col gap-2.5 p-0 m-0 list-none text-[14.5px]">
               <li>
                 <Link
-                  href="#about"
+                  href="/about"
                   className="text-[#555E70] hover:text-[#2F5BFF] hover:underline transition-colors"
                 >
                   About Us
@@ -190,7 +178,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="#implementation"
+                  href="/#implementation"
                   className="text-[#555E70] hover:text-[#2F5BFF] hover:underline transition-colors"
                 >
                   Implementation
@@ -208,7 +196,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="#contact"
+                  href="/contact"
                   className="text-[#555E70] hover:text-[#2F5BFF] hover:underline transition-colors"
                 >
                   Contact

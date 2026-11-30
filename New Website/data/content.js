@@ -38,8 +38,8 @@ export const productsData = [
     name: "Pay-Ally",
     group: "Procure-to-pay",
     subtitle: "Procurement & spend control",
-    badge: "Procure-to-Pay",
-    title: "Pay-Ally | AI-powered, Real-time Assurance for Procure-to-Pay!",
+    badge: "Pay-Ally",
+    title: "AI-powered, Real-time Assurance for Procure-to-Pay!",
     description:
       "Complete operational spend control, from purchase requisition and vendor ordering to receipt verification, invoice matching, and disbursement. Configurable approval matrices and automatic budget checks help enforce controls before money leaves.",
     chips: [
@@ -50,7 +50,7 @@ export const productsData = [
       "Bank integration",
     ],
     ctaText: "Explore Pay-Ally",
-    ctaLink: "https://thepvhub.com/pay-ally/",
+    ctaLink: "/pay-ally",
     mockup: {
       collaborator: "Veronica · VP Finance",
       collaboratorRole: "blue",
@@ -69,8 +69,8 @@ export const productsData = [
     name: "Vendor portal",
     group: "Procure-to-pay",
     subtitle: "Supplier onboarding & self-serve",
-    badge: "Supplier Portal",
-    title: "Vendor portal | Seamless Vendor Management, Smarter Collaboration!",
+    badge: "Vendor portal",
+    title: "Seamless Vendor Management, Smarter Collaboration!",
     description:
       "A single, secure interface for supplier onboarding, communication, and query resolution.",
     chips: [
@@ -80,7 +80,7 @@ export const productsData = [
       "GSTIN & Bank Verification",
     ],
     ctaText: "Explore Vendor Portal",
-    ctaLink: "https://thepvhub.com/pay-ally/",
+    ctaLink: "/vendor-portal",
     mockup: {
       collaborator: "Apex Infra · Tier-1 Supplier",
       collaboratorRole: "dark",
@@ -99,8 +99,8 @@ export const productsData = [
     name: "AP automation",
     group: "Procure-to-pay",
     subtitle: "3-Way match & bank payouts",
-    badge: "Accounts Payable",
-    title: "AP automation | Effortless Accounts Payable, enabled with AI.",
+    badge: "AP automation",
+    title: "Effortless Accounts Payable, enabled with AI.",
     description:
       "A fast-deploying invoice processing module for finance teams that manage purchasing elsewhere. It reads invoice details automatically with OCR, runs a 3-way match and supports payment processing.",
     chips: [
@@ -110,7 +110,7 @@ export const productsData = [
       "Payment processing",
     ],
     ctaText: "Explore AP Automation",
-    ctaLink: "https://thepvhub.com/pay-ally/",
+    ctaLink: "/ap-automation",
     mockup: {
       collaborator: "Rohan · AP Specialist",
       collaboratorRole: "blue",
@@ -129,8 +129,8 @@ export const productsData = [
     name: "Expense",
     group: "Procure-to-pay",
     subtitle: "Automated policy & claims",
-    badge: "Expense Management",
-    title: "Expense | Intelligent Expense Claims. Maximum Efficiency.",
+    badge: "Expense",
+    title: "Intelligent Expense Claims. Maximum Efficiency.",
     description:
       "Digital reimbursement and corporate spend tracking with automated policy enforcement.",
     chips: [
@@ -140,7 +140,7 @@ export const productsData = [
       "Automated policy checks",
     ],
     ctaText: "Explore Expense",
-    ctaLink: "https://thepvhub.com/pay-ally/",
+    ctaLink: "/expense",
     mockup: {
       collaborator: "Neha · Expense Approver",
       collaboratorRole: "blue",
@@ -161,8 +161,8 @@ export const productsData = [
     name: "Comp-Ally",
     group: "Governance and control",
     subtitle: "Statutory compliance & risk",
-    badge: "Governance & Risk",
-    title: "Comp-Ally | A Simple, Cloud-Based Tracking Software.",
+    badge: "Comp-Ally",
+    title: "A Simple, Cloud-Based Tracking Software.",
     description:
       "Centralised portal to track internal deadlines with automated escalation paths. Keeps compliance documentation in one place, sends alerts and generates reports for leadership.",
     chips: [
@@ -172,7 +172,7 @@ export const productsData = [
       "Reports for leadership",
     ],
     ctaText: "Explore Comp-Ally",
-    ctaLink: "https://thepvhub.com/comp-ally/",
+    ctaLink: "/comp-ally",
     mockup: {
       collaborator: "Arjun · Compliance Officer",
       collaboratorRole: "yellow",
@@ -191,8 +191,8 @@ export const productsData = [
     name: "Fam-Ally",
     group: "Governance and control",
     subtitle: "Fixed asset lifecycle & audit",
-    badge: "Asset Management",
-    title: "Fam-Ally | Fixed Asset Management, Simplified!",
+    badge: "Fam-Ally",
+    title: "Fixed Asset Management, Simplified!",
     description:
       "For end-to-end asset lifecycle tracking and physical verification management.",
     chips: [
@@ -202,7 +202,7 @@ export const productsData = [
       "Automated WDV Depreciation",
     ],
     ctaText: "Explore Fam-Ally",
-    ctaLink: "https://thepvhub.com/fam-ally/",
+    ctaLink: "/fam-ally",
     mockup: {
       collaborator: "Gabe · Asset Manager",
       collaboratorRole: "teal",
@@ -223,8 +223,8 @@ export const productsData = [
     name: "Task",
     group: "Productivity and sales",
     subtitle: "Workflow & project execution",
-    badge: "Productivity & Ops",
-    title: "Task | Organise Work. Keep Things Moving.",
+    badge: "Task",
+    title: "Organise Work. Keep Things Moving.",
     description:
       "Real-time visibility into activities, ownership and pending sign-offs.",
     chips: [
@@ -233,7 +233,7 @@ export const productsData = [
       "Pending sign-offs",
     ],
     ctaText: "Explore Task",
-    ctaLink: "https://thepvhub.com/",
+    ctaLink: "/task",
     mockup: {
       collaborator: "Priya · Operations Lead",
       collaboratorRole: "teal",
@@ -252,8 +252,8 @@ export const productsData = [
     name: "CRM",
     group: "Productivity and sales",
     subtitle: "Pipeline & account tracking",
-    badge: "Sales & Client Management",
-    title: "CRM | Every Customer Interaction, Connected.",
+    badge: "CRM",
+    title: "Every Customer Interaction, Connected.",
     description:
       "A streamlined commercial CRM to track the sales pipeline and client lifecycle.",
     chips: [
@@ -262,7 +262,7 @@ export const productsData = [
       "Customer interactions",
     ],
     ctaText: "Explore CRM",
-    ctaLink: "https://thepvhub.com/",
+    ctaLink: "/crm",
     mockup: {
       collaborator: "Vikram · VP Client Solutions",
       collaboratorRole: "blue",

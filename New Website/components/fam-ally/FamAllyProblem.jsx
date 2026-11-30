@@ -1,0 +1,127 @@
+"use client";
+
+import React from "react";
+import { XCircle, CheckCircle, X, Check } from "lucide-react";
+import { motion } from "framer-motion";
+
+export default function FamAllyProblem() {
+  return (
+    <section id="problem" className="py-20 md:py-28 bg-[#FFFFFF] border-b border-[#E2E8F0]">
+      <div className="wrap">
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <span className="eyebrow text-[#2F5BFF]">The Operational Problem</span>
+          <h2 className="text-[32px] sm:text-[42px] lg:text-[48px] font-heading font-medium tracking-tight text-[#0B1020] mb-4">
+            Fixed asset registers break when audits and transfers stay manual.
+          </h2>
+          <p className="text-[16px] sm:text-[17px] leading-[1.65] text-[#555E70]">
+            Spreadsheets lose track of custodians, inter-unit transfers, and supporting invoices. Fam-Ally digitizes the entire lifecycle with continuous physical audit readiness.
+          </p>
+        </div>
+
+        {/* Side by Side Comparison Grid */}
+        <div className="grid md:grid-cols-2 gap-8 lg:gap-10 max-w-5xl mx-auto">
+          {/* Traditional Fixed Asset Tracking Card */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6 }}
+            className="bg-[#FAFAFA] rounded-3xl p-7 sm:p-9 border border-[#E2E8F0] shadow-sm flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex items-center gap-3.5 pb-5 border-b border-[#E2E8F0]">
+                <div className="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center font-bold shrink-0">
+                  <XCircle className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-[20px] sm:text-[22px] font-bold text-[#0B1020]">Traditional Asset Tracking</h3>
+                  <p className="text-[13px] text-[#64748B]">Static registers, lost custodians, slow audits</p>
+                </div>
+              </div>
+
+              <ul className="mt-6 space-y-3.5 list-none p-0 m-0">
+                <li className="flex items-start gap-3 text-[#4B5364] text-[14.5px]">
+                  <X className="w-4.5 h-4.5 text-red-500 mt-0.5 shrink-0" />
+                  <span>Asset records, invoices &amp; approvals scattered across emails and folders</span>
+                </li>
+                <li className="flex items-start gap-3 text-[#4B5364] text-[14.5px]">
+                  <X className="w-4.5 h-4.5 text-red-500 mt-0.5 shrink-0" />
+                  <span>No clear visibility into current custodian or asset movement history</span>
+                </li>
+                <li className="flex items-start gap-3 text-[#4B5364] text-[14.5px]">
+                  <X className="w-4.5 h-4.5 text-red-500 mt-0.5 shrink-0" />
+                  <span>Manual tagging without consistent barcode, QR, or RFID numbering logic</span>
+                </li>
+                <li className="flex items-start gap-3 text-[#4B5364] text-[14.5px]">
+                  <X className="w-4.5 h-4.5 text-red-500 mt-0.5 shrink-0" />
+                  <span>Physical verification conducted on paper checklists with slow reconciliation</span>
+                </li>
+                <li className="flex items-start gap-3 text-[#4B5364] text-[14.5px]">
+                  <X className="w-4.5 h-4.5 text-red-500 mt-0.5 shrink-0" />
+                  <span>Unrecorded transfers across group companies, locations &amp; departments</span>
+                </li>
+                <li className="flex items-start gap-3 text-[#4B5364] text-[14.5px]">
+                  <X className="w-4.5 h-4.5 text-red-500 mt-0.5 shrink-0" />
+                  <span>Informal asset disposals with missing retirement &amp; audit documentation</span>
+                </li>
+              </ul>
+            </div>
+          </motion.div>
+
+          {/* With Fam-Ally Card */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6 }}
+            className="bg-[#FFFFFF] rounded-3xl p-7 sm:p-9 border-2 border-[#2F5BFF] shadow-[0_20px_50px_-15px_rgba(47,91,255,0.15)] flex flex-col justify-between relative overflow-hidden"
+          >
+            {/* Top decorative badge */}
+            <div className="absolute top-0 right-0 bg-[#2F5BFF] text-white text-[10.5px] font-bold uppercase tracking-wider px-4 py-1 rounded-bl-xl">
+              Audit-Ready Standard
+            </div>
+
+            <div>
+              <div className="flex items-center gap-3.5 pb-5 border-b border-[#F1F5F9]">
+                <div className="w-10 h-10 rounded-xl bg-[#2F5BFF] text-white flex items-center justify-center font-bold shrink-0 shadow-sm">
+                  <CheckCircle className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-[20px] sm:text-[22px] font-bold text-[#0B1020]">With Fam-Ally</h3>
+                  <p className="text-[13px] text-[#2F5BFF] font-semibold">Digitized lifecycle, live tracking, mobile audits</p>
+                </div>
+              </div>
+
+              <ul className="mt-6 space-y-3.5 list-none p-0 m-0">
+                <li className="flex items-start gap-3 text-[#0B1020] text-[14.5px] font-medium">
+                  <Check className="w-4.5 h-4.5 text-[#2F5BFF] mt-0.5 shrink-0" />
+                  <span>Digitizes all asset records, supporting documents, processes &amp; approvals</span>
+                </li>
+                <li className="flex items-start gap-3 text-[#0B1020] text-[14.5px] font-medium">
+                  <Check className="w-4.5 h-4.5 text-[#2F5BFF] mt-0.5 shrink-0" />
+                  <span>Full custodian and movement tracking from commission to retirement</span>
+                </li>
+                <li className="flex items-start gap-3 text-[#0B1020] text-[14.5px] font-medium">
+                  <Check className="w-4.5 h-4.5 text-[#2F5BFF] mt-0.5 shrink-0" />
+                  <span>Generates barcodes, QR Codes &amp; RFIDs using customizable business logics</span>
+                </li>
+                <li className="flex items-start gap-3 text-[#0B1020] text-[14.5px] font-medium">
+                  <Check className="w-4.5 h-4.5 text-[#2F5BFF] mt-0.5 shrink-0" />
+                  <span>Mobile app scanning exports instant audit reconciliation reports</span>
+                </li>
+                <li className="flex items-start gap-3 text-[#0B1020] text-[14.5px] font-medium">
+                  <Check className="w-4.5 h-4.5 text-[#2F5BFF] mt-0.5 shrink-0" />
+                  <span>Approved movement workflows across group companies, locations &amp; units</span>
+                </li>
+                <li className="flex items-start gap-3 text-[#0B1020] text-[14.5px] font-medium">
+                  <Check className="w-4.5 h-4.5 text-[#2F5BFF] mt-0.5 shrink-0" />
+                  <span>Governed asset disposal workflows &amp; automated WDV depreciation</span>
+                </li>
+              </ul>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -445,17 +445,19 @@ export default function Products() {
 
                   {/* CTA Row */}
                   <div>
-                    <motion.a
-                      href={currentProduct.ctaLink}
-                      target="_blank"
-                      rel="noreferrer"
+                    <motion.div
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
-                      className="btn pri inline-flex items-center gap-2 py-2.5 px-5 rounded-md text-[14px]"
+                      className="inline-block"
                     >
-                      <span>{currentProduct.ctaText}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </motion.a>
+                      <Link
+                        href={currentProduct.ctaLink}
+                        className="btn pri inline-flex items-center gap-2 py-2.5 px-5 rounded-md text-[14px]"
+                      >
+                        <span>{currentProduct.ctaText}</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </motion.div>
                   </div>
                 </div>
 

@@ -174,8 +174,8 @@ export default function Hero() {
             <Image
               src="/hero-tools-ecosystem.svg"
               alt="The PV Hub Connected Enterprise Tools Ecosystem"
-              width={680}
-              height={540}
+              width={760}
+              height={600}
               className="w-full h-auto block"
               priority
             />

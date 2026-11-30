@@ -55,14 +55,12 @@ export default function About() {
           </ul>
 
           <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }} className="inline-block">
-            <a
-              href="https://thepvhub.com/about/"
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              href="/about"
               className="btn lt inline-block"
             >
               More about us
-            </a>
+            </Link>
           </motion.div>
         </motion.div>
 
