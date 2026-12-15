@@ -50,6 +50,18 @@ export default function ProductHero({ data }) {
           {data.subtitle}
         </motion.p>
 
+        {data.uatNotice && (
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.25 }}
+            className="inline-flex items-center gap-2 text-[13px] font-medium text-amber-200 bg-amber-500/10 border border-amber-400/30 px-4 py-2 rounded-full mb-8"
+          >
+            <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0" />
+            <span>{data.uatNotice}</span>
+          </motion.div>
+        )}
+
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -61,7 +73,7 @@ export default function ProductHero({ data }) {
               href="#demo"
               className="btn wh font-semibold text-[15px] px-8 py-3.5 rounded-xl shadow-[0_10px_30px_rgba(255,255,255,0.2)] inline-flex items-center gap-2"
             >
-              <span>Request Demo</span>
+              <span>Book a Demo</span>
               <ArrowRight className="w-4 h-4 text-[#0B1020]" />
             </a>
           </motion.div>
@@ -249,6 +261,12 @@ export default function ProductHero({ data }) {
                     </div>
                   </div>
                 </div>
+
+                {data.cockpitFootnote && (
+                  <p className="text-[11.5px] text-[#94A3B8] text-left pt-1 border-t border-[#1E293B]/70">
+                    {data.cockpitFootnote}
+                  </p>
+                )}
               </div>
             )}
           </div>

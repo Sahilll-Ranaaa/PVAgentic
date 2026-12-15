@@ -3,29 +3,25 @@
 import React, { useState } from "react";
 import {
   Layers,
-  Navigation,
   Tag,
   ClipboardCheck,
   ArrowLeftRight,
-  Trash2,
   CheckCircle2,
   FileText,
-  MapPin,
   QrCode,
   Smartphone,
   Building2,
-  UserCheck,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const features = [
   {
     id: "digitize",
-    title: "Digitize Asset Management",
+    title: "Asset Data Upload & Digital Register",
     tag: "Centralized Cloud Repository",
     icon: Layers,
     color: "text-[#2F5BFF]",
-    desc: "Digitize all the records, documents, and processes and approvals across your entire fixed asset register from commissioning through retirement.",
+    desc: "Bulk-upload existing asset schedules and digitize all records, documents, processes, and approvals across your entire fixed asset register from commissioning through retirement.",
     bullets: [
       "Unified repository for asset invoices, warranty deeds, AMC contracts & installation certificates",
       "Digitized commissioning, capitalization, and multi-tier approval records",
@@ -69,39 +65,37 @@ const features = [
     ),
   },
   {
-    id: "tracking",
-    title: "Tracking",
-    tag: "Custodian & Movement Visibility",
-    icon: Navigation,
-    color: "text-[#06B6D4]",
-    desc: "Track the movement and custodian of the asset throughout the lifecycle of an asset so ownership, location, and accountability are never lost.",
+    id: "reconciliation",
+    title: "Automated Reconciliation & Exception/Gap Analysis",
+    tag: "FAR vs Physical Verification",
+    icon: ClipboardCheck,
+    color: "text-[#10B981]",
+    desc: "Automatically reconcile scanned physical assets against your Fixed Asset Register (FAR) and isolate missing, excess, damaged, or relocated assets immediately.",
     bullets: [
-      "Real-time assignment of primary custodian by employee, department, or cost center",
-      "Full chronological history of location updates and custodian handovers",
-      "Instant filtering across entities, asset groups, and operational statuses",
+      "Automated FAR-to-physical reconciliation with zero manual spreadsheet matching",
+      "Exception and gap analysis highlighting missing, damaged, or unrecorded items",
+      "Actionable discrepancy queues assigned directly to location custodians",
     ],
     preview: (
       <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 text-left space-y-3">
         <div className="flex items-center justify-between text-[12px] pb-2 border-b border-slate-200">
-          <span className="font-bold text-slate-800">Lifecycle &amp; Custodian Trail</span>
-          <span className="text-[#0284C7] font-semibold bg-cyan-50 border border-cyan-200 px-2 py-0.5 rounded">
-            In Use
+          <span className="font-bold text-slate-800">FAR Gap &amp; Exception Summary</span>
+          <span className="text-emerald-700 font-semibold bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
+            Reconciled
           </span>
         </div>
-        <div className="space-y-2.5 text-[12px]">
-          <div className="flex items-start gap-2.5 bg-white p-2.5 rounded-lg border border-slate-200">
-            <UserCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-            <div>
-              <span className="font-bold text-slate-900 block">Current Custodian: IT Infrastructure Lead</span>
-              <span className="text-slate-500">Emerald Plaza · Floor 4 · Verified Today</span>
-            </div>
+        <div className="space-y-2 text-[12px]">
+          <div className="flex items-center justify-between bg-white p-2.5 rounded-lg border border-slate-200">
+            <span className="font-medium text-slate-700">Matched to Register</span>
+            <span className="font-bold text-emerald-600">415 Assets</span>
           </div>
-          <div className="flex items-start gap-2.5 bg-white p-2.5 rounded-lg border border-slate-200">
-            <MapPin className="w-4 h-4 text-[#2F5BFF] shrink-0 mt-0.5" />
-            <div>
-              <span className="font-bold text-slate-900 block">Commissioned at PV Advisory LLP</span>
-              <span className="text-slate-500">Asset Group: Computers &amp; Peripherals</span>
-            </div>
+          <div className="flex items-center justify-between bg-white p-2.5 rounded-lg border border-slate-200">
+            <span className="font-medium text-slate-700">Relocated (Location Gap)</span>
+            <span className="font-bold text-amber-600">3 Assets</span>
+          </div>
+          <div className="flex items-center justify-between bg-white p-2.5 rounded-lg border border-slate-200">
+            <span className="font-medium text-slate-700">Missing / Unverified</span>
+            <span className="font-bold text-rose-600">2 Assets</span>
           </div>
         </div>
       </div>
@@ -109,11 +103,11 @@ const features = [
   },
   {
     id: "tagging",
-    title: "Tagging",
+    title: "Smart Asset Tagging (Barcode, QR & RFID)",
     tag: "Barcode, QR & RFID Generation",
     icon: Tag,
     color: "text-[#8B5CF6]",
-    desc: "Create barcodes, QR Codes, and RFIDs through the system based on predefined logics to suit your needs across multi-location asset portfolios.",
+    desc: "Generate unique barcodes, QR codes, and UHF RFID tags automatically using configurable entity, group, and location numbering logic.",
     bullets: [
       "Automated Barcode, QR Code, and RFID label creation upon asset capitalization",
       "Configurable prefix and numbering logic mapped to legal entity, group, and location",
@@ -147,15 +141,15 @@ const features = [
   },
   {
     id: "audit",
-    title: "Audit",
-    tag: "Mobile Scanning & Reconciliation",
-    icon: ClipboardCheck,
-    color: "text-[#10B981]",
-    desc: "Conduct the audits by scanning the barcode, QR Code and RFID affixed on fixed assets through a mobile application and export the reconciliation report.",
+    title: "Mobile App Physical Verification (with Photo & Geo-Tagging)",
+    tag: "Geo-Tagged Field Scanning",
+    icon: Smartphone,
+    color: "text-[#06B6D4]",
+    desc: "Run physical verification cycles via mobile app by scanning Barcode, QR, or RFID tags—capturing live asset photos, GPS geo-tags, and condition notes on site.",
     bullets: [
       "Mobile app physical verification using Barcode, QR Code, or RFID scanning",
-      "Instant variance detection flagging missing, damaged, or relocated assets",
-      "One-click exportable audit reconciliation reports ready for statutory auditors",
+      "Mandatory live photo capture and GPS geo-tagging for tamper-proof proof",
+      "Real-time custodian verification across offices, plants, and warehouses",
     ],
     preview: (
       <div className="bg-[#0F172A] rounded-xl border border-[#334155] p-4 text-left text-white space-y-3">
@@ -190,15 +184,15 @@ const features = [
   },
   {
     id: "movement",
-    title: "Movement Management",
-    tag: "Cross-Entity Asset Transfers",
+    title: "Movement Management & Governed Disposals",
+    tag: "Cross-Entity Transfers & Retirements",
     icon: ArrowLeftRight,
     color: "text-[#F59E0B]",
-    desc: "Facilitates the process of movement of assets between group companies, locations, and departments through comprehensive documentation and approval process.",
+    desc: "Govern inter-entity asset transfers, custodian handovers, and formal disposals with digital gate-passes, approval workflows, and permanent FAR archival.",
     bullets: [
-      "Structured transfer requests between group companies, offices, and departments",
-      "Automated digital gate-passes, transfer memos, and supporting compliance docs",
-      "Mandatory multi-level approval and acknowledgement before register updates",
+      "Structured transfer requests and digital gate-passes across offices and entities",
+      "Formal disposal workflows for scrapped, sold, obsolete, or damaged assets",
+      "Mandatory multi-level approvals before updating register balances",
     ],
     preview: (
       <div className="bg-white rounded-xl p-4 border border-slate-200 text-left space-y-3">
@@ -231,37 +225,37 @@ const features = [
     ),
   },
   {
-    id: "disposition",
-    title: "Disposition",
-    tag: "Controlled Asset Retirement",
-    icon: Trash2,
-    color: "text-[#F43F5E]",
-    desc: "Manage asset disposals through the system with structured approvals, residual value capture, and complete audit trail archival.",
+    id: "reports",
+    title: "Real-Time Dashboards & Audit-Ready Reports",
+    tag: "Consolidated Leadership View",
+    icon: FileText,
+    color: "text-[#2F5BFF]",
+    desc: "Monitor country, state, entity, and department asset distribution live, and export audit-ready reconciliation, depreciation, and disposal reports in one click.",
     bullets: [
-      "Formal disposal workflows for scrapped, sold, obsolete, or damaged assets",
-      "Captures sale realization, write-off approvals, and WDV depreciation closure",
-      "Maintains permanent historical records for past statutory inspections",
+      "Live asset dashboards segmented by entity, country, state, and status",
+      "Audit-ready Excel and PDF packs with linked photo & geo-tag evidence",
+      "Complete historical register trails for statutory and internal auditors",
     ],
     preview: (
       <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 text-left space-y-2.5">
         <div className="flex items-center justify-between text-[12px] pb-2 border-b border-slate-200">
-          <span className="font-bold text-slate-800">DISPOSAL #DSP-089</span>
-          <span className="text-rose-700 font-semibold bg-rose-50 border border-rose-200 px-2 py-0.5 rounded">
-            Retired from FAR
+          <span className="font-bold text-slate-800">Audit-Ready Export Pack</span>
+          <span className="text-[#2F5BFF] font-semibold bg-blue-50 border border-blue-200 px-2 py-0.5 rounded">
+            Live Synced
           </span>
         </div>
         <div className="space-y-1.5 text-[12px] text-slate-700">
           <div className="flex justify-between">
-            <span>Asset:</span>
-            <strong className="text-slate-900">Carrier Split AC 1 Ton (#PV-4)</strong>
+            <span>Gross Block Tracked:</span>
+            <strong className="text-slate-900">₹8,40,04,200</strong>
           </div>
           <div className="flex justify-between">
-            <span>Disposal Mode:</span>
-            <strong className="text-slate-900">Scrap / Authorized Sale</strong>
+            <span>Physical Verification Coverage:</span>
+            <strong className="text-emerald-600">100% Geo-Tagged</strong>
           </div>
           <div className="flex justify-between">
-            <span>Audit Evidence:</span>
-            <strong className="text-emerald-600">Approval &amp; Buyer Memo Archived</strong>
+            <span>Report Formats:</span>
+            <strong className="text-slate-900">Excel, PDF &amp; Evidence ZIP</strong>
           </div>
         </div>
       </div>

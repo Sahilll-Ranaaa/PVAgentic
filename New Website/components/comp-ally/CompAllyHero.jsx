@@ -56,7 +56,7 @@ export default function CompAllyHero() {
           className="inline-flex items-center gap-2 text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.08em] text-[#38BDF8] bg-[#38BDF8]/10 border border-[#38BDF8]/25 px-4 py-1.5 rounded-full mb-6"
         >
           <Sparkles className="w-3.5 h-3.5 text-[#38BDF8]" />
-          <span>A Simple, Cloud-Based Compliance Tracking Software</span>
+          <span>Cloud-Based Compliance Tracking Software</span>
         </motion.div>
 
         {/* Hero Main Headline */}
@@ -66,8 +66,8 @@ export default function CompAllyHero() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-[34px] sm:text-[48px] lg:text-[60px] font-heading font-medium tracking-[-0.03em] leading-[1.12] text-white max-w-5xl mx-auto mb-6"
         >
-          Track internal deadlines, automate escalations &amp;{" "}
-          <span className="ai-gradient">centralize compliance proof</span>
+          Never miss a statutory deadline—automate alerts,{" "}
+          <span className="ai-gradient">escalations &amp; proof storage</span>
         </motion.h1>
 
         {/* Hero Subtitle (Picked from Current Website Comp-Ally Page) */}
@@ -77,7 +77,7 @@ export default function CompAllyHero() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-[16px] sm:text-[18px] lg:text-[19px] leading-[1.65] text-[#CBD5E1] max-w-3xl mx-auto mb-9 font-normal"
         >
-          Comp-Ally is a simple cloud-based compliance tracking software which tracks multiple compliance tasks, sends automatic alerts when the due date is approaching, sends escalation emails to reviewers, stores all compliance documentary proofs and reports the consolidated status to leadership.
+          Track compliance tasks across entities and states, send automatic due-date alerts and reviewer escalations, store all documentary proofs in one vault, and share consolidated status reports with leadership.
         </motion.p>
 
         {/* Action CTAs */}
@@ -92,7 +92,7 @@ export default function CompAllyHero() {
               href="#demo"
               className="btn wh font-semibold text-[15px] px-8 py-3.5 rounded-xl shadow-[0_10px_30px_rgba(255,255,255,0.2)] inline-flex items-center gap-2"
             >
-              <span>Request Demo</span>
+              <span>Book a Demo</span>
               <ArrowRight className="w-4 h-4 text-[#0B1020]" />
             </a>
           </motion.div>

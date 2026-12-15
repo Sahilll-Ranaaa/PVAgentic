@@ -225,7 +225,7 @@ export default function Navbar() {
                       onClick={() => setProductsOpen(false)}
                       className="inline-flex items-center justify-center px-3 py-1.5 text-[12.5px] font-medium text-white bg-[#0B1020] hover:bg-[#2F5BFF] rounded-[4px] transition-colors"
                     >
-                      Book a demo
+                      Book a Demo
                     </Link>
                   </div>
                 </motion.div>

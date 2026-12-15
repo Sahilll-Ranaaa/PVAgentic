@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { ShieldCheck, Lock, KeyRound, FileLock2 } from "lucide-react";
+import Image from "next/image";
+import { KeyRound, FileLock2 } from "lucide-react";
 
 /**
  * 4-pillar security, GDPR, ISO 27001, RBAC, and audit trail section.
@@ -25,8 +26,15 @@ export default function ProductSecurity({ data }) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
           <div className="bg-white rounded-2xl p-6 border border-[#E2E8F0] shadow-xs text-left">
-            <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#2F5BFF] flex items-center justify-center mb-4 border border-blue-100">
-              <ShieldCheck className="w-6 h-6" />
+            <div className="w-14 h-12 rounded-xl overflow-hidden bg-[#003399] flex items-center justify-center mb-4 border border-[#E2E8F0] shadow-xs">
+              <Image
+                src="/Logo/GDPR Logo.png"
+                alt="GDPR Compliant"
+                width={56}
+                height={48}
+                className="w-full h-full object-contain"
+                unoptimized
+              />
             </div>
             <h3 className="font-bold text-[16px] text-[#0B1020] mb-1.5">
               GDPR Compliant
@@ -37,8 +45,15 @@ export default function ProductSecurity({ data }) {
           </div>
 
           <div className="bg-white rounded-2xl p-6 border border-[#E2E8F0] shadow-xs text-left">
-            <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4 border border-emerald-100">
-              <Lock className="w-6 h-6" />
+            <div className="w-12 h-12 rounded-xl overflow-hidden bg-white flex items-center justify-center p-1 mb-4 border border-[#E2E8F0] shadow-xs">
+              <Image
+                src="/Logo/ISO Logo.png"
+                alt="ISO 27001 Certified"
+                width={44}
+                height={44}
+                className="w-full h-full object-contain"
+                unoptimized
+              />
             </div>
             <h3 className="font-bold text-[16px] text-[#0B1020] mb-1.5">
               ISO 27001 Certified

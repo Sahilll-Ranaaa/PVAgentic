@@ -66,7 +66,7 @@ export default function FamAllyHero() {
               href="#demo"
               className="btn wh font-semibold text-[15px] px-8 py-3.5 rounded-xl shadow-[0_10px_30px_rgba(255,255,255,0.2)] inline-flex items-center gap-2"
             >
-              <span>Request Demo</span>
+              <span>Book a Demo</span>
               <ArrowRight className="w-4 h-4 text-[#0B1020]" />
             </a>
           </motion.div>

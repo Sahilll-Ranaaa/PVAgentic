@@ -13,6 +13,7 @@ export default function PayAllyDemo() {
     company: "",
     phone: "",
     message: "",
+    consent: false,
   });
 
   const handleSubmit = async (e) => {
@@ -26,11 +27,10 @@ export default function PayAllyDemo() {
         body: JSON.stringify({
           ...formData,
           interest: "Pay-Ally Procure-to-Pay Demo",
-          consent: true,
         }),
       });
       setSubmitted(true);
-      setFormData({ name: "", email: "", company: "", phone: "", message: "" });
+      setFormData({ name: "", email: "", company: "", phone: "", message: "", consent: false });
     } catch (err) {
       console.warn("Demo submission error/fallback:", err);
       setSubmitted(true);
@@ -149,6 +149,33 @@ export default function PayAllyDemo() {
               />
             </div>
 
+            {/* Consent checkbox */}
+            <div className="flex items-start gap-2.5 pt-0.5">
+              <input
+                id="pay-demo-consent"
+                type="checkbox"
+                required
+                checked={formData.consent}
+                onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
+                className="w-4 h-4 mt-0.5 rounded border-[#2A2F3B] bg-[#040816] text-[#2F5BFF] focus:ring-0 cursor-pointer accent-[#2F5BFF] shrink-0"
+              />
+              <label
+                htmlFor="pay-demo-consent"
+                className="text-[12.5px] sm:text-[13px] text-[#A6AFC2] leading-snug cursor-pointer select-none"
+              >
+                I agree to receive communications regarding my enquiry and acknowledge the{" "}
+                <a
+                  href="https://thepvhub.com/privacy-policy/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#1BB1CB] hover:underline"
+                >
+                  Privacy Policy
+                </a>
+                . *
+              </label>
+            </div>
+
             <div className="pt-2">
               <motion.button
                 type="submit"
@@ -161,7 +188,7 @@ export default function PayAllyDemo() {
                   <span>Scheduling Walkthrough...</span>
                 ) : (
                   <>
-                    <span>Book Your Pay-Ally Walkthrough</span>
+                    <span>Book a Demo</span>
                     <ArrowRight className="w-4 h-4 text-[#0B1020]" />
                   </>
                 )}

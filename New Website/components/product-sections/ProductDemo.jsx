@@ -21,6 +21,7 @@ export default function ProductDemo({ data }) {
     company: "",
     phone: "",
     message: "",
+    consent: false,
   });
 
   const handleSubmit = async (e) => {
@@ -33,11 +34,10 @@ export default function ProductDemo({ data }) {
         body: JSON.stringify({
           ...formData,
           interest: data.interestLabel,
-          consent: true,
         }),
       });
       setSubmitted(true);
-      setFormData({ name: "", email: "", company: "", phone: "", message: "" });
+      setFormData({ name: "", email: "", company: "", phone: "", message: "", consent: false });
     } catch (err) {
       console.warn("Demo submission error/fallback:", err);
       setSubmitted(true);
@@ -80,6 +80,13 @@ export default function ProductDemo({ data }) {
               <span>NDA available on request</span>
             </li>
           </ul>
+
+          {data.uatNotice && (
+            <div className="mt-6 inline-flex items-center gap-2 text-[13px] font-medium text-amber-200 bg-amber-500/10 border border-amber-400/30 px-4 py-2 rounded-full">
+              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0" />
+              <span>{data.uatNotice}</span>
+            </div>
+          )}
         </div>
 
         <div className="w-full max-w-[560px] lg:ml-auto">
@@ -187,14 +194,41 @@ export default function ProductDemo({ data }) {
               />
             </div>
 
+            {/* Consent checkbox */}
+            <div className="flex items-start gap-2.5 pt-0.5">
+              <input
+                id={`${data.slug}-consent`}
+                type="checkbox"
+                required
+                checked={formData.consent}
+                onChange={(e) =>
+                  setFormData({ ...formData, consent: e.target.checked })
+                }
+                className="w-4 h-4 mt-0.5 rounded border-[#2A2F3B] bg-[#040816] text-[#2F5BFF] focus:ring-0 cursor-pointer accent-[#2F5BFF] shrink-0"
+              />
+              <label
+                htmlFor={`${data.slug}-consent`}
+                className="text-[12.5px] sm:text-[13px] text-[#A6AFC2] leading-snug cursor-pointer select-none"
+              >
+                I agree to receive communications regarding my enquiry and acknowledge the{" "}
+                <a
+                  href="https://thepvhub.com/privacy-policy/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#1BB1CB] hover:underline"
+                >
+                  Privacy Policy
+                </a>
+                . *
+              </label>
+            </div>
+
             <button
               type="submit"
               disabled={loading}
               className="btn wh w-full py-3.5 text-[15px] font-bold rounded-[6px] shadow-md hover:shadow-lg transition-all cursor-pointer mt-1"
             >
-              {loading
-                ? "Submitting Request..."
-                : `Request a ${data.name} Demo`}
+              {loading ? "Submitting Request..." : "Book a Demo"}
               {!loading && <ArrowRight className="w-4 h-4 ml-1" />}
             </button>
 

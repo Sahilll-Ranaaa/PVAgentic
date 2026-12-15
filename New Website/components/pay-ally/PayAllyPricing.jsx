@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, Sparkles, ArrowRight } from "lucide-react";
+import { Check, X, Sparkles, ChevronDown } from "lucide-react";
 import { motion } from "framer-motion";
 
 const plans = [
@@ -12,12 +12,12 @@ const plans = [
     priceAnnual: "₹1,499",
     desc: "Ideal for small businesses digitizing core PO and invoice workflows.",
     features: [
-      "Supports up to 3 users and 1 GSTIN entity",
+      "Supports up to 3 users",
       "Basic invoice processing and PO generation",
       "Core 3-Way Matching automated engine",
       "Standard email support and knowledge base",
     ],
-    buttonText: "Request Walkthrough",
+    buttonText: "Start My Free Trial",
     isPopular: false,
   },
   {
@@ -27,13 +27,13 @@ const plans = [
     priceAnnual: "₹2,999",
     desc: "For multi-entity businesses requiring RFQ comparison and risk detection.",
     features: [
-      "Supports up to 5 users and 3 GSTINs",
+      "Supports up to 5 users",
       "Purchase requisition, RFQ and vendor quotes",
       "AI anomaly and duplicate bank risk alerts",
-      "Tally Prime & Zoho Books ready integration",
+      "Works with Tally Prime and Zoho Books",
       "Priority business-day response support",
     ],
-    buttonText: "Request Walkthrough",
+    buttonText: "Start My Free Trial",
     isPopular: true,
   },
   {
@@ -43,13 +43,13 @@ const plans = [
     priceAnnual: "₹5,999",
     desc: "Comprehensive procurement control with full AI copilot and bank rails.",
     features: [
-      "Supports up to 10 users and 5 GSTINs",
-      "Full AI Smart Insights & Conversational Assistant",
+      "Supports up to 10 users",
+      "Smart Alerts and AI Assistant",
       "Self-serve Vendor Portal & Advance Reconciliation",
-      "SAP & direct corporate bank rails connectors",
+      "SAP and direct bank payment connections",
       "Dedicated implementation lead for rollout",
     ],
-    buttonText: "Request Walkthrough",
+    buttonText: "Start My Free Trial",
     isPopular: false,
   },
   {
@@ -59,19 +59,60 @@ const plans = [
     priceAnnual: "Custom",
     desc: "Tailored multi-country architectures with bespoke ERP pipelines.",
     features: [
-      "Unlimited users, entities, and multi-currency rules",
+      "Unlimited users and multi-currency rules",
       "Bespoke ERP connectors (SAP S/4HANA, Oracle)",
       "Custom audit governance and approval matrices",
       "24/7 dedicated enterprise SLA support",
       "On-premise or dedicated private cloud deployment",
     ],
-    buttonText: "Contact Enterprise Sales",
+    buttonText: "Talk to Sales",
     isPopular: false,
+  },
+];
+
+const comparisonSections = [
+  {
+    title: "Core Features",
+    rows: [
+      { name: "3-Way Invoice Matching Engine", values: [true, true, true, true] },
+      { name: "PO & Invoice Automated Ingestion", values: [true, true, true, true] },
+      { name: "Duplicate Claims Prevention", values: [true, true, true, true] },
+      { name: "Supported User Seats", values: ["3 Users", "5 Users", "10 Users", "Unlimited"] },
+    ],
+  },
+  {
+    title: "Advance Features",
+    rows: [
+      { name: "AI OCR Smart Scanner", values: [false, true, true, true] },
+      { name: "Purchase Requisition & RFQ Engine", values: [false, true, true, true] },
+      { name: "AI Risk & Anomaly Score", values: [false, false, true, true] },
+      { name: "Vendor Advance Reconciliations", values: [false, false, true, true] },
+      { name: "Self-Serve Supplier Portal", values: [false, false, true, true] },
+    ],
+  },
+  {
+    title: "Integrations",
+    rows: [
+      { name: "Tally & Zoho Books Sync", values: [false, true, true, true] },
+      { name: "SAP & Custom ERP Connectors", values: [false, false, true, true] },
+      { name: "ICICI Bank Payout Direct Link", values: [false, false, true, true] },
+    ],
+  },
+  {
+    title: "Support",
+    rows: [
+      {
+        name: "Support SLAs",
+        values: ["Standard Email", "Priority Email", "Dedicated Lead", "24/7 White-Glove"],
+      },
+      { name: "Dedicated Onboarding Manager", values: [false, false, true, true] },
+    ],
   },
 ];
 
 export default function PayAllyPricing() {
   const [billingCycle, setBillingCycle] = useState("annual");
+  const [showCompare, setShowCompare] = useState(true);
 
   return (
     <section id="pricing" className="py-20 md:py-28 bg-[#F8FAFC] border-b border-[#E2E8F0]">
@@ -166,7 +207,7 @@ export default function PayAllyPricing() {
                         plan.isPopular ? "text-[#94A3B8]" : "text-[#64748B]"
                       }`}
                     >
-                      / month
+                      / month / entity
                     </span>
                   )}
                 </div>
@@ -199,6 +240,117 @@ export default function PayAllyPricing() {
               </div>
             </motion.div>
           ))}
+        </div>
+
+        {/* Compare Plans Breakdown */}
+        <div className="max-w-7xl mx-auto mt-14 space-y-4">
+          <div
+            role="button"
+            tabIndex={0}
+            onClick={() => setShowCompare((prev) => !prev)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setShowCompare((prev) => !prev);
+              }
+            }}
+            className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-[#CBD5E1] border-l-4 border-l-[#0A1226] hover:border-[#1b2540] rounded-2xl px-6 py-5 shadow-sm hover:shadow-md transition-all cursor-pointer"
+          >
+            <div>
+              <h3 className="text-[20px] sm:text-[24px] font-heading font-semibold text-[#0B1020]">
+                Compare Plans Breakdown
+              </h3>
+              <p className="text-[14px] text-[#64748B] mt-1">
+                Detailed feature, integration, and support comparison across all Pay-Ally editions.
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-2 self-start sm:self-auto px-5 py-2.5 rounded-full bg-[#0A1226] group-hover:bg-[#1b2540] text-white text-[13.5px] font-semibold shadow-xs transition-colors shrink-0">
+              <span>{showCompare ? "Hide Comparison" : "Show Comparison"}</span>
+              <ChevronDown
+                className={`w-4 h-4 text-white transition-transform duration-200 ${
+                  showCompare ? "rotate-180" : ""
+                }`}
+              />
+            </span>
+          </div>
+
+          {showCompare && (
+            <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[780px] text-left border-collapse">
+                  <thead>
+                    <tr className="bg-[#0B1020] text-white">
+                      <th className="py-4 px-5 text-[13px] font-semibold uppercase tracking-wider w-[32%]">
+                        Plan Features
+                      </th>
+                      {plans.map((plan) => (
+                        <th
+                          key={plan.name}
+                          className="py-4 px-4 text-center w-[17%]"
+                        >
+                          <div className="text-[15px] font-bold text-white">
+                            {plan.name}
+                          </div>
+                          <div className="text-[12px] font-medium text-[#94A3B8] mt-0.5">
+                            {billingCycle === "annual"
+                              ? plan.priceAnnual
+                              : plan.priceMonthly}
+                            {plan.priceMonthly !== "Custom" && "/ month / entity"}
+                          </div>
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {comparisonSections.map((section) => (
+                      <React.Fragment key={section.title}>
+                        <tr className="bg-[#F8FAFC] border-y border-[#E2E8F0]">
+                          <td
+                            colSpan={5}
+                            className="py-3 px-5 text-[12px] font-bold uppercase tracking-wider text-[#2F5BFF]"
+                          >
+                            {section.title}
+                          </td>
+                        </tr>
+                        {section.rows.map((row, rIdx) => (
+                          <tr
+                            key={row.name}
+                            className={`border-b border-[#F1F5F9] last:border-b-0 ${
+                              rIdx % 2 === 1 ? "bg-[#FAFAFA]" : "bg-white"
+                            }`}
+                          >
+                            <td className="py-3.5 px-5 text-[13.5px] font-medium text-[#0B1020]">
+                              {row.name}
+                            </td>
+                            {row.values.map((val, pIdx) => (
+                              <td
+                                key={pIdx}
+                                className="py-3.5 px-4 text-center text-[13px] font-medium text-[#334155]"
+                              >
+                                {typeof val === "boolean" ? (
+                                  val ? (
+                                    <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600">
+                                      <Check className="w-3.5 h-3.5" />
+                                    </span>
+                                  ) : (
+                                    <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-red-50/70 border border-red-200/70 text-red-400">
+                                      <X className="w-3.5 h-3.5" />
+                                    </span>
+                                  )
+                                ) : (
+                                  <span>{val}</span>
+                                )}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </React.Fragment>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

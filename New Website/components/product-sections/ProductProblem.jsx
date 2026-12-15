@@ -68,10 +68,6 @@ export default function ProductProblem({ data }) {
             transition={{ duration: 0.6 }}
             className="bg-[#FFFFFF] rounded-3xl p-7 sm:p-9 border-2 border-[#2F5BFF] shadow-[0_20px_50px_-15px_rgba(47,91,255,0.15)] flex flex-col justify-between relative overflow-hidden"
           >
-            <div className="absolute top-0 right-0 bg-[#2F5BFF] text-white text-[10.5px] font-bold uppercase tracking-wider px-4 py-1 rounded-bl-xl">
-              Audit-Ready Standard
-            </div>
-
             <div>
               <div className="flex items-center gap-3.5 pb-5 border-b border-[#F1F5F9]">
                 <div className="w-10 h-10 rounded-xl bg-[#2F5BFF] text-white flex items-center justify-center font-bold shrink-0 shadow-sm">

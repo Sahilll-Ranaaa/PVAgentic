@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { XCircle, CheckCircle, X, Check } from "lucide-react";
+import Image from "next/image";
+import { XCircle, X, Check } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function FamAllyProblem() {
@@ -29,12 +30,12 @@ export default function FamAllyProblem() {
             className="bg-[#FAFAFA] rounded-3xl p-7 sm:p-9 border border-[#E2E8F0] shadow-sm flex flex-col justify-between"
           >
             <div>
-              <div className="flex items-center gap-3.5 pb-5 border-b border-[#E2E8F0]">
+              <div className="flex items-center gap-3.5 pb-5 min-h-[68px] border-b border-[#E2E8F0]">
                 <div className="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center font-bold shrink-0">
                   <XCircle className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-[20px] sm:text-[22px] font-bold text-[#0B1020]">Traditional Asset Tracking</h3>
+                  <h3 className="text-[20px] sm:text-[22px] font-bold text-[#0B1020]">Manual process today</h3>
                   <p className="text-[13px] text-[#64748B]">Static registers, lost custodians, slow audits</p>
                 </div>
               </div>
@@ -76,19 +77,21 @@ export default function FamAllyProblem() {
             transition={{ duration: 0.6 }}
             className="bg-[#FFFFFF] rounded-3xl p-7 sm:p-9 border-2 border-[#2F5BFF] shadow-[0_20px_50px_-15px_rgba(47,91,255,0.15)] flex flex-col justify-between relative overflow-hidden"
           >
-            {/* Top decorative badge */}
-            <div className="absolute top-0 right-0 bg-[#2F5BFF] text-white text-[10.5px] font-bold uppercase tracking-wider px-4 py-1 rounded-bl-xl">
-              Audit-Ready Standard
-            </div>
-
             <div>
-              <div className="flex items-center gap-3.5 pb-5 border-b border-[#F1F5F9]">
-                <div className="w-10 h-10 rounded-xl bg-[#2F5BFF] text-white flex items-center justify-center font-bold shrink-0 shadow-sm">
-                  <CheckCircle className="w-5 h-5" />
-                </div>
+              <div className="flex items-center gap-3.5 pb-5 min-h-[68px] border-b border-[#F1F5F9]">
                 <div>
-                  <h3 className="text-[20px] sm:text-[22px] font-bold text-[#0B1020]">With Fam-Ally</h3>
-                  <p className="text-[13px] text-[#2F5BFF] font-semibold">Digitized lifecycle, live tracking, mobile audits</p>
+                  <div className="flex items-center gap-1.5 leading-none">
+                    <h3 className="text-[20px] sm:text-[22px] font-bold text-[#0B1020] leading-none m-0">With</h3>
+                    <Image
+                      src="/Logo/Fam-Ally Logo.png"
+                      alt="Fam-Ally"
+                      width={120}
+                      height={32}
+                      className="h-[19px] sm:h-[21px] w-auto object-contain translate-y-[1px]"
+                      unoptimized
+                    />
+                  </div>
+                  <p className="text-[13px] text-[#2F5BFF] font-semibold mt-1">Digitized lifecycle, live tracking, mobile audits</p>
                 </div>
               </div>
 

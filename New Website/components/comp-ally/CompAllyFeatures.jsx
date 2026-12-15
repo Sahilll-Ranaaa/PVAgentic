@@ -3,31 +3,27 @@
 import React, { useState } from "react";
 import {
   Settings,
-  MousePointerClick,
   Layers,
-  Newspaper,
-  Send,
   BellRing,
-  CloudCog,
   Users,
   CheckCircle2,
   FileCheck2,
-  MailWarning,
   Headphones,
+  ShieldCheck,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const features = [
   {
     id: "setup",
-    title: "Simple one-time setup",
+    title: "Simple One-Time Setup & Task Delegation",
     tag: "Automated Cloud Onboarding",
     icon: Settings,
     color: "text-[#2F5BFF]",
-    desc: "Execute a cloud hosted, stress-free, automated set up for your tasks.",
+    desc: "Execute a cloud-hosted, automated setup once and delegate compliance tasks cleanly to owners and reviewers across entities and states.",
     bullets: [
-      "Pre-mapped compliance applicability across Direct Tax, Indirect Tax, Company Law, FEMA & Labour Laws",
-      "Cloud-hosted workspace configured once with zero heavy IT infrastructure",
+      "Pre-mapped applicability across Direct Tax, Indirect Tax, Company Law, FEMA & Labour Laws",
+      "Seamless task allocation and temporary delegation when team members are away",
       "Automated recurring task generation for monthly, quarterly, and annual filings",
     ],
     preview: (
@@ -56,16 +52,16 @@ const features = [
     ),
   },
   {
-    id: "easy",
-    title: "Easy to use",
-    tag: "Bulk Upload & Approval",
-    icon: MousePointerClick,
+    id: "vault",
+    title: "Centralized Documentary Proof Vault",
+    tag: "Bulk Upload & Archival",
+    icon: FileCheck2,
     color: "text-[#10B981]",
-    desc: "Now upload, update, and approve compliances in bulk within clicks.",
+    desc: "Upload, update, and approve compliances in bulk while storing every filing receipt, challan, and return in one audit-ready vault.",
     bullets: [
-      "Bulk upload documentary proofs, returns, and payment challans at once",
+      "Bulk upload documentary proofs, returns, and payment challans in clicks",
       "One-click batch status updates and reviewer sign-offs across multiple filings",
-      "Zero steep learning curve for finance, legal, and regional compliance teams",
+      "Tamper-evident proof repository ready for statutory and internal audits",
     ],
     preview: (
       <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 text-left space-y-3">
@@ -94,15 +90,15 @@ const features = [
   },
   {
     id: "dashboards",
-    title: "Interactive dashboards",
-    tag: "Real-Time Data Insights",
+    title: "Interactive Dashboards & Automatic Weekly Reporting",
+    tag: "Live Insights & Weekly Digests",
     icon: Layers,
     color: "text-[#6366F1]",
-    desc: "Easily monitor your compliance objectives! Leverage real time, data-driven insights for a simplified overview.",
+    desc: "Monitor compliance health live by state, category, and entity while delivering automated weekly status reports directly to leadership.",
     bullets: [
-      "Visual compliance breakdown by State, Compliance Category, Entity, and Department",
+      "Visual compliance breakdown by State, Category, Legal Entity, and Department",
+      "Automated weekly summary digests consolidated across entities every Monday",
       "Instant status counters for Complied, Pending Approval, Upcoming, and Overdue",
-      "Drill down directly from executive charts into individual compliance records",
     ],
     preview: (
       <div className="bg-white rounded-xl p-4 border border-slate-200 text-left space-y-3">
@@ -135,79 +131,54 @@ const features = [
     ),
   },
   {
-    id: "reporting",
-    title: "Automatic reporting",
-    tag: "Executive Weekly Digests",
-    icon: Newspaper,
-    color: "text-[#06B6D4]",
-    desc: "Receive weekly updates on the status of the assigned compliance tasks directly to leadership.",
-    bullets: [
-      "Automated weekly summary reports consolidated across entities and departments",
-      "Leadership visibility without manually compiling status sheets from task owners",
-      "Highlights completed filings, pending reviewer sign-offs, and overdue risks",
-    ],
-    preview: (
-      <div className="bg-[#0F172A] rounded-xl border border-[#334155] p-4 text-left text-white space-y-3">
-        <div className="flex items-center justify-between pb-2 border-b border-[#334155] text-[12px]">
-          <span className="font-semibold text-slate-200">Weekly Leadership Digest</span>
-          <span className="text-[10.5px] font-semibold text-[#38BDF8] bg-[#38BDF8]/15 px-2 py-0.5 rounded">
-            Every Monday 9:00 AM
-          </span>
-        </div>
-        <div className="bg-[#1E293B] p-3 rounded-lg space-y-1.5 text-[12px]">
-          <p className="font-bold text-white">Consolidated Status Report</p>
-          <p className="text-slate-300">• 94% on-time completion across 12 entities</p>
-          <p className="text-slate-300">• 6 documentary proofs pending reviewer sign-off</p>
-          <p className="text-emerald-400 font-semibold">• Audit trail PDF &amp; Excel snapshot attached</p>
-        </div>
-      </div>
-    ),
-  },
-  {
-    id: "delegation",
-    title: "Task allocation & delegation",
-    tag: "Clear Ownership & Review",
-    icon: Send,
+    id: "matrix",
+    title: "Role-Based Responsibility Matrix (Admin, Reviewer, Owner, Leadership)",
+    tag: "Clear Governance Tiers",
+    icon: ShieldCheck,
     color: "text-[#8B5CF6]",
-    desc: "Allocate and delegate compliances to task owners and reviewers and track your progress.",
+    desc: "Define unmistakable compliance ownership across four distinct roles—Admin, Reviewer, Owner, and Leadership—with tailored views and permissions.",
     bullets: [
-      "Assign dedicated preparers (task owners) and reviewers per compliance obligation",
-      "Seamless re-allocation or temporary delegation when team members are away",
-      "Full visibility into task progress across internal finance and external consultants",
+      "Admins configure entities, laws, and calendars; Owners upload filings & proofs",
+      "Reviewers verify documentary evidence before marking obligations complied",
+      "Leadership accesses consolidated entity-wide dashboards without chasing teams",
     ],
     preview: (
       <div className="bg-white rounded-xl p-4 border border-slate-200 text-left space-y-2.5">
         <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
-          Responsibility Matrix
+          Responsibility Matrix (4 Roles)
         </span>
-        <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-between text-[12px]">
-          <div>
-            <strong className="text-slate-900 block">MSME Form-1 Filing</strong>
-            <span className="text-slate-500">Owner: Finance Executive</span>
+        <div className="grid grid-cols-2 gap-2 text-[11.5px]">
+          <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+            <strong className="text-slate-900 block">Admin</strong>
+            <span className="text-slate-500">Calendar &amp; entity setup</span>
           </div>
-          <span className="text-[#2F5BFF] font-bold">Reviewer: CS Lead</span>
-        </div>
-        <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-between text-[12px]">
-          <div>
-            <strong className="text-slate-900 block">PF &amp; ESIC Monthly Remittance</strong>
-            <span className="text-slate-500">Owner: HR Payroll Lead</span>
+          <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+            <strong className="text-slate-900 block">Owner</strong>
+            <span className="text-slate-500">Filing &amp; proof upload</span>
           </div>
-          <span className="text-emerald-600 font-bold">Reviewer: VP Finance</span>
+          <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+            <strong className="text-[#2F5BFF] block">Reviewer</strong>
+            <span className="text-slate-500">Sign-off &amp; verification</span>
+          </div>
+          <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+            <strong className="text-emerald-600 block">Leadership</strong>
+            <span className="text-slate-500">Weekly executive view</span>
+          </div>
         </div>
       </div>
     ),
   },
   {
     id: "alerts",
-    title: "Task Alerts",
-    tag: "Proactive Due-Date Reminders",
+    title: "Automated Due-Date Alerts & Escalations",
+    tag: "Zero-Miss Governance",
     icon: BellRing,
     color: "text-[#F59E0B]",
-    desc: "Get real-time notifications and take necessary actions whenever a task is upcoming or overdue.",
+    desc: "Send proactive due-date reminders ahead of statutory deadlines and trigger multi-tier escalation emails automatically if tasks pass cut-off dates.",
     bullets: [
       "Automated pre-due-date reminders sent ahead of statutory filing deadlines",
-      "Instant notifications when new compliances are assigned or returned for proof",
-      "Prevents last-minute scrambles, interest charges, and non-compliance penalties",
+      "Multi-tier escalation emails notify reviewers and leadership if dates slip",
+      "Timestamped alert and escalation logs prevent missed filings and penalties",
     ],
     preview: (
       <div className="space-y-2.5 text-left">
@@ -233,38 +204,8 @@ const features = [
     ),
   },
   {
-    id: "escalations",
-    title: "Automatic escalations",
-    tag: "Zero-Miss Governance",
-    icon: CloudCog,
-    color: "text-[#F43F5E]",
-    desc: "Receive escalation mails if the task has not been actioned in the tool beyond a specific date.",
-    bullets: [
-      "Configurable escalation thresholds trigger alerts automatically when due dates slip",
-      "Multi-tier escalation notifies reviewers and department leadership promptly",
-      "Creates full accountability so critical statutory filings never fall through the cracks",
-    ],
-    preview: (
-      <div className="space-y-2.5 text-left">
-        <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 flex items-start gap-3">
-          <MailWarning className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
-          <div>
-            <span className="font-bold text-[13px] text-red-950 block">Level-2 Escalation Triggered</span>
-            <p className="text-[12px] text-red-800 leading-snug mt-0.5">
-              FEMA FLA Return passed T-0 action threshold without proof upload. Escalation email sent to Reviewer &amp; CFO.
-            </p>
-          </div>
-        </div>
-        <div className="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between text-[12px]">
-          <span className="text-slate-600 font-medium">Escalation Audit Log</span>
-          <span className="text-slate-900 font-bold">Timestamped &amp; Recorded</span>
-        </div>
-      </div>
-    ),
-  },
-  {
     id: "rm",
-    title: "Dedicated Relationship manager",
+    title: "Dedicated Relationship Manager Support",
     tag: "Guided Onboarding & Support",
     icon: Users,
     color: "text-[#0EA5E9]",

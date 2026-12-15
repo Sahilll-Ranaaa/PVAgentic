@@ -28,7 +28,7 @@ export default function PayAllyHero() {
           className="inline-flex items-center gap-2 text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.08em] text-[#38BDF8] bg-[#38BDF8]/10 border border-[#38BDF8]/25 px-4 py-1.5 rounded-full mb-6"
         >
           <Sparkles className="w-3.5 h-3.5 text-[#38BDF8]" />
-          <span>India&apos;s First Realtime Audit-Ready Procure-to-Pay Platform</span>
+          <span>Built for Indian GST and MSME rules Procure-to-Pay Platform</span>
         </motion.div>
 
         {/* Hero Main Headline */}
@@ -38,8 +38,8 @@ export default function PayAllyHero() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-[34px] sm:text-[48px] lg:text-[60px] font-heading font-medium tracking-[-0.03em] leading-[1.12] text-white max-w-5xl mx-auto mb-6"
         >
-          Track, control, and audit purchases across{" "}
-          <span className="ai-gradient">projects, entities, and vendors</span>
+          Track, control and check{" "}
+          <span className="ai-gradient">every purchase before you pay</span>
         </motion.h1>
 
         {/* Hero Subtitle */}
@@ -49,7 +49,7 @@ export default function PayAllyHero() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-[16px] sm:text-[18px] lg:text-[19px] leading-[1.65] text-[#CBD5E1] max-w-3xl mx-auto mb-9 font-normal"
         >
-          Built by ex-Big 4 professionals and powered by AI to bring sub-second 3-way matching, automated vendor risk detection, and unbroken audit assurance to every transaction before disbursement.
+          Pay-Ally matches every PO, delivery and invoice automatically and flags duplicate or risky vendors before money goes out. Built by ex-Big 4 professionals.
         </motion.p>
 
         {/* Action CTAs */}
@@ -64,7 +64,7 @@ export default function PayAllyHero() {
               href="#demo"
               className="btn wh font-semibold text-[15px] px-8 py-3.5 rounded-xl shadow-[0_10px_30px_rgba(255,255,255,0.2)] inline-flex items-center gap-2"
             >
-              <span>Book a Live Demo</span>
+              <span>Book a Demo</span>
               <ArrowRight className="w-4 h-4 text-[#0B1020]" />
             </a>
           </motion.div>
@@ -88,19 +88,19 @@ export default function PayAllyHero() {
         >
           <span className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-[#10B981]" />
-            GDPR &amp; ISO 27001 Governed
+            GDPR &amp; ISO 27001 Compliant
           </span>
           <span className="flex items-center gap-2">
             <Zap className="w-4 h-4 text-[#38BDF8]" />
-            Sub-Second PO-GRN-Invoice Match
+            Automatic 3-way matching in seconds
           </span>
           <span className="flex items-center gap-2">
             <Building className="w-4 h-4 text-[#818CF8]" />
-            SAP, Oracle, Tally &amp; Zoho Sync
+            Real-Time ERP and Banking Integrations
           </span>
           <span className="flex items-center gap-2">
             <Lock className="w-4 h-4 text-[#F59E0B]" />
-            Pre-Disbursement Anomaly Shield
+            Risk Checks Before Payment
           </span>
         </motion.div>
 
@@ -139,7 +139,7 @@ export default function PayAllyHero() {
             {/* Actual Pay-Ally Application Screenshot */}
             <div className="relative bg-[#070B14]">
               <Image
-                src="/assets/pay-ally-dashboard.jpg"
+                src="/assets/pay-ally-dashboard.png"
                 alt="Pay-Ally Enterprise Spend Analytics and Procure-to-Pay Dashboard"
                 width={1024}
                 height={437}
