@@ -28,7 +28,7 @@ export default function PayAllyHero() {
           className="inline-flex items-center gap-2 text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.08em] text-[#38BDF8] bg-[#38BDF8]/10 border border-[#38BDF8]/25 px-4 py-1.5 rounded-full mb-6"
         >
           <Sparkles className="w-3.5 h-3.5 text-[#38BDF8]" />
-          <span>Built for Indian GST and MSME rules Procure-to-Pay Platform</span>
+          <span>Procure-to-Pay Platform Built for Indian GST and MSME rules</span>
         </motion.div>
 
         {/* Hero Main Headline */}
@@ -71,10 +71,10 @@ export default function PayAllyHero() {
 
           <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
             <a
-              href="#features"
+              href="#pricing"
               className="btn out font-semibold text-[15px] px-8 py-3.5 rounded-xl border-[#334155] text-white hover:border-white transition-colors"
             >
-              Explore Capabilities
+              Explore Pricing
             </a>
           </motion.div>
         </motion.div>
@@ -109,15 +109,15 @@ export default function PayAllyHero() {
           initial={{ opacity: 0, y: 35 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="relative max-w-6xl mx-auto"
+          className="relative max-w-6xl mx-auto group"
         >
           {/* Subtle Ambient Glow Behind Showcase Frame */}
           <div
-            className="absolute -inset-4 bg-gradient-to-r from-[#2F5BFF]/20 via-[#00E5FF]/15 to-[#2F5BFF]/20 rounded-3xl blur-2xl pointer-events-none opacity-75"
+            className="absolute -inset-4 bg-gradient-to-r from-[#2F5BFF]/20 via-[#00E5FF]/15 to-[#2F5BFF]/20 rounded-3xl blur-2xl pointer-events-none opacity-75 transition-all duration-500 ease-out group-hover:opacity-100 group-hover:scale-[1.01]"
             aria-hidden="true"
           />
 
-          <div className="relative rounded-2xl bg-[#070B14] border border-white/10 shadow-[0_32px_90px_-15px_rgba(4,8,22,0.65)] overflow-hidden text-left">
+          <div className="relative rounded-2xl bg-[#070B14] border border-white/10 shadow-[0_32px_90px_-15px_rgba(4,8,22,0.65)] overflow-hidden text-left transition-all duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.01] group-hover:border-[#38BDF8]/30 group-hover:shadow-[0_42px_110px_-15px_rgba(47,91,255,0.35)]">
             {/* Top Window Chrome */}
             <div className="bg-[#070D1A] px-4 py-3 border-b border-white/10 flex items-center justify-between">
               <div className="flex items-center gap-2">

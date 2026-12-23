@@ -85,9 +85,9 @@ export default function FamAllyProblem() {
                     <Image
                       src="/Logo/Fam-Ally Logo.png"
                       alt="Fam-Ally"
-                      width={120}
-                      height={32}
-                      className="h-[19px] sm:h-[21px] w-auto object-contain translate-y-[1px]"
+                      width={140}
+                      height={36}
+                      className="h-[24px] sm:h-[26px] w-auto object-contain translate-y-[2px] -ml-2.5"
                       unoptimized
                     />
                   </div>

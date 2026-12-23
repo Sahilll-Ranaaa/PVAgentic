@@ -1,7 +1,7 @@
 export const taskData = {
   slug: "task",
   name: "Task",
-  interestLabel: "Task Automation Demo",
+  interestLabel: "Tasks Demo",
   eyebrow: "Organise Work. Keep Things Moving.",
   headlineLead: "Plan, assign and track team work",
   headlineAccent: "in one place",
@@ -19,7 +19,7 @@ export const taskData = {
   dashboardWidth: 1012,
   dashboardHeight: 816,
   dashboardAlt:
-    "PV Task Automation Dashboard showing Open Tasks, Overdue Queue, Tasks by Status, Last 14 Days Activity, and Workload by Space",
+    "PV Tasks Dashboard showing Open Tasks, Overdue Queue, Tasks by Status, Last 14 Days Activity, and Workload by Space",
   cockpitTitle: "Enterprise Operations & Close Tracker",
   cockpitSubtitle: "Live Ownership & Sign-Off Queue",
   cockpitMetrics: [

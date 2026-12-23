@@ -10,7 +10,7 @@ import {
   Smartphone,
   FolderCheck,
   Lock,
-  RefreshCw,
+  ClipboardCheck,
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -51,7 +51,7 @@ export default function FamAllyHero() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-[16px] sm:text-[18px] lg:text-[19px] leading-[1.65] text-[#CBD5E1] max-w-3xl mx-auto mb-9 font-normal"
         >
-          A cloud based all-inclusive Fixed Assets Management Solution that automates the entire life cycle of a fixed asset from commission to retirement and provides complete visibility to the users. The system digitizes end-to-end lifecycle of the assets and acts as a repository for all the documents.
+          A cloud based all-inclusive Fixed Assets Management Solution that automates the entire life cycle of a fixed asset from commission to retirement and provides complete visibility to the users.
         </motion.p>
 
         {/* Action CTAs */}
@@ -113,15 +113,15 @@ export default function FamAllyHero() {
           initial={{ opacity: 0, y: 35 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="relative max-w-6xl mx-auto"
+          className="relative max-w-6xl mx-auto group"
         >
           {/* Subtle Ambient Glow Behind Showcase Frame */}
           <div
-            className="absolute -inset-4 bg-gradient-to-r from-[#2F5BFF]/20 via-[#00E5FF]/15 to-[#2F5BFF]/20 rounded-3xl blur-2xl pointer-events-none opacity-75"
+            className="absolute -inset-4 bg-gradient-to-r from-[#2F5BFF]/20 via-[#00E5FF]/15 to-[#2F5BFF]/20 rounded-3xl blur-2xl pointer-events-none opacity-75 transition-all duration-500 ease-out group-hover:opacity-100 group-hover:scale-[1.01]"
             aria-hidden="true"
           />
 
-          <div className="relative rounded-2xl bg-[#070B14] border border-white/10 shadow-[0_32px_90px_-15px_rgba(4,8,22,0.65)] overflow-hidden text-left">
+          <div className="relative rounded-2xl bg-[#070B14] border border-white/10 shadow-[0_32px_90px_-15px_rgba(4,8,22,0.65)] overflow-hidden text-left transition-all duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.01] group-hover:border-[#38BDF8]/30 group-hover:shadow-[0_42px_110px_-15px_rgba(47,91,255,0.35)]">
             {/* Top Window Chrome */}
             <div className="bg-[#070D1A] px-4 py-3 border-b border-white/10 flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -141,13 +141,13 @@ export default function FamAllyHero() {
             </div>
 
             {/* Actual Fam-Ally Dashboard Screenshot */}
-            <div className="relative bg-white">
+            <div className="relative bg-white aspect-[16/9] overflow-hidden">
               <Image
                 src="/assets/fam-ally-dashboard.png"
                 alt="Fam-Ally Fixed Asset Management Dashboard showing Total Assets, Gross Block, Country Map, and State Wise Assets"
                 width={1024}
                 height={766}
-                className="w-full h-auto block"
+                className="w-full h-full object-cover object-top block"
                 priority
                 unoptimized
               />
@@ -159,13 +159,13 @@ export default function FamAllyHero() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-5xl mx-auto pt-14 text-slate-800">
           <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 text-center flex flex-col items-center">
             <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#2F5BFF] border border-blue-100 flex items-center justify-center mb-3.5">
-              <RefreshCw className="w-5 h-5" />
+              <ClipboardCheck className="w-5 h-5" />
             </div>
             <span className="text-xl sm:text-2xl font-extrabold text-[#0B1020] block font-heading">
-              End-to-End
+              FAR Reconciliation
             </span>
             <span className="text-sm text-[#64748B] font-medium mt-1.5 block">
-              Commissioning to Retirement Lifecycle
+              Automated Gap &amp; Exception Analysis
             </span>
           </div>
 

@@ -48,21 +48,27 @@ export default function Navbar() {
       items: [
         {
           name: "Pay-Ally",
-          tagline: "Procure-to-Pay workflows",
+          tagline: "AI-Powered P2P Assurance",
           href: "/pay-ally",
           icon: CreditCard,
         },
         {
           name: "AP Automation",
-          tagline: "Invoice OCR & matching",
+          tagline: "AI-Enabled Accounts Payable",
           href: "/ap-automation",
           icon: FileText,
         },
         {
-          name: "Expense Hub",
-          tagline: "Claims & policy controls",
+          name: "Expense",
+          tagline: "Intelligent Expense Claims",
           href: "/expense",
           icon: Receipt,
+        },
+        {
+          name: "Vendor Portal",
+          tagline: "Seamless Vendor Collaboration",
+          href: "/vendor-portal",
+          icon: Building2,
         },
       ],
     },
@@ -71,13 +77,13 @@ export default function Navbar() {
       items: [
         {
           name: "Fam-Ally",
-          tagline: "Fixed asset lifecycle",
+          tagline: "Fixed Asset Management",
           href: "/fam-ally",
           icon: Box,
         },
         {
           name: "Comp-Ally",
-          tagline: "Statutory compliance register",
+          tagline: "Cloud Compliance Tracking",
           href: "/comp-ally",
           icon: ShieldCheck,
         },
@@ -87,20 +93,14 @@ export default function Navbar() {
       category: "Operations",
       items: [
         {
-          name: "Vendor Portal",
-          tagline: "Supplier onboarding & bills",
-          href: "/vendor-portal",
-          icon: Building2,
-        },
-        {
-          name: "Task Automation",
-          tagline: "Cross-team SLA workflows",
+          name: "Tasks",
+          tagline: "Organise & Track Work",
           href: "/task",
           icon: CheckSquare,
         },
         {
           name: "CRM",
-          tagline: "Pipeline & client tracking",
+          tagline: "Connected Customer Interactions",
           href: "/crm",
           icon: Users,
         },
@@ -152,17 +152,15 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setProductsOpen(!productsOpen)}
-              className={`inline-flex items-center gap-1.5 transition-colors whitespace-nowrap focus:outline-none ${
-                productsOpen ? "text-[#2F5BFF]" : "text-[#0B1020] hover:text-[#2F5BFF]"
-              }`}
+              className={`inline-flex items-center gap-1.5 transition-colors whitespace-nowrap focus:outline-none ${productsOpen ? "text-[#2F5BFF]" : "text-[#0B1020] hover:text-[#2F5BFF]"
+                }`}
               aria-expanded={productsOpen}
               aria-haspopup="true"
             >
               <span>Products</span>
               <ChevronDown
-                className={`w-4 h-4 transition-transform duration-200 ${
-                  productsOpen ? "rotate-180 text-[#2F5BFF]" : "text-[#64748B]"
-                }`}
+                className={`w-4 h-4 transition-transform duration-200 ${productsOpen ? "rotate-180 text-[#2F5BFF]" : "text-[#64748B]"
+                  }`}
               />
             </button>
 
@@ -223,7 +221,7 @@ export default function Navbar() {
                     <Link
                       href="/contact"
                       onClick={() => setProductsOpen(false)}
-                      className="inline-flex items-center justify-center px-3 py-1.5 text-[12.5px] font-medium text-white bg-[#0B1020] hover:bg-[#2F5BFF] rounded-[4px] transition-colors"
+                      className="inline-flex items-center justify-center px-3 py-1.5 text-[12.5px] font-medium text-white bg-[#0B1020] hover:bg-[#1b2540] active:bg-[#1b2540] rounded-[4px] transition-colors"
                     >
                       Book a Demo
                     </Link>
@@ -320,9 +318,8 @@ export default function Navbar() {
                 >
                   <span>Products</span>
                   <ChevronDown
-                    className={`w-4 h-4 transition-transform duration-200 ${
-                      mobileProductsOpen ? "rotate-180 text-[#2F5BFF]" : "text-[#64748B]"
-                    }`}
+                    className={`w-4 h-4 transition-transform duration-200 ${mobileProductsOpen ? "rotate-180 text-[#2F5BFF]" : "text-[#64748B]"
+                      }`}
                   />
                 </button>
 

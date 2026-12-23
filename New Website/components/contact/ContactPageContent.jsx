@@ -175,8 +175,9 @@ export default function ContactPageContent() {
             className="w-full max-w-[640px] lg:ml-auto"
           >
             <form
+              id="contact-form"
               onSubmit={handleSubmit}
-              className="flex flex-col gap-3.5 bg-[#0A101D] p-6 sm:p-8 rounded-2xl border border-[#2A2F3B] shadow-2xl"
+              className="scroll-mt-28 flex flex-col gap-3.5 bg-[#0A101D] p-6 sm:p-8 rounded-2xl border border-[#2A2F3B] shadow-2xl"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>

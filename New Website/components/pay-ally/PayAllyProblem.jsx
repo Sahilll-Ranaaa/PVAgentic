@@ -11,12 +11,9 @@ export default function PayAllyProblem() {
       <div className="wrap">
         <div className="text-center max-w-3xl mx-auto mb-14">
           <span className="eyebrow text-[#2F5BFF]">The Operational Problem</span>
-          <h2 className="text-[32px] sm:text-[42px] lg:text-[48px] font-heading font-medium tracking-tight text-[#0B1020] mb-4">
+          <h2 className="text-[32px] sm:text-[42px] lg:text-[48px] font-heading font-medium tracking-tight text-[#0B1020]">
             Delayed visibility leaves room for financial leakage
           </h2>
-          <p className="text-[16px] sm:text-[17px] leading-[1.65] text-[#555E70]">
-            Traditional procure-to-pay relies on backward-looking sample checks and manual spreadsheets. Pay-Ally turns verification into a pre-payment gate.
-          </p>
         </div>
 
         {/* Side by Side Comparison Grid */}
@@ -85,9 +82,9 @@ export default function PayAllyProblem() {
                     <Image
                       src="/Logo/Pay-Ally Logo.png"
                       alt="Pay-Ally"
-                      width={120}
-                      height={32}
-                      className="h-[19px] sm:h-[21px] w-auto object-contain translate-y-[1px]"
+                      width={140}
+                      height={36}
+                      className="h-[24px] sm:h-[26px] w-auto object-contain translate-y-[2px]"
                       unoptimized
                     />
                   </div>

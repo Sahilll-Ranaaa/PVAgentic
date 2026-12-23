@@ -109,14 +109,14 @@ export default function ProductHero({ data }) {
           initial={{ opacity: 0, y: 35 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="relative max-w-6xl mx-auto"
+          className="relative max-w-6xl mx-auto group"
         >
           <div
-            className="absolute -inset-4 bg-gradient-to-r from-[#2F5BFF]/20 via-[#00E5FF]/15 to-[#2F5BFF]/20 rounded-3xl blur-2xl pointer-events-none opacity-75"
+            className="absolute -inset-4 bg-gradient-to-r from-[#2F5BFF]/20 via-[#00E5FF]/15 to-[#2F5BFF]/20 rounded-3xl blur-2xl pointer-events-none opacity-75 transition-all duration-500 ease-out group-hover:opacity-100 group-hover:scale-[1.01]"
             aria-hidden="true"
           />
 
-          <div className="relative rounded-2xl bg-[#0B1120] border border-[#1E293B] shadow-[0_32px_90px_-15px_rgba(4,8,22,0.65)] overflow-hidden text-left">
+          <div className="relative rounded-2xl bg-[#0B1120] border border-[#1E293B] shadow-[0_32px_90px_-15px_rgba(4,8,22,0.65)] overflow-hidden text-left transition-all duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.01] group-hover:border-[#38BDF8]/30 group-hover:shadow-[0_42px_110px_-15px_rgba(47,91,255,0.35)]">
             <div className="bg-[#070D1A] px-4 py-3 border-b border-[#1E293B] flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="w-3 h-3 rounded-full bg-[#EF4444]" />
@@ -133,13 +133,13 @@ export default function ProductHero({ data }) {
             </div>
 
             {data.dashboardImage ? (
-              <div className="relative bg-white">
+              <div className="relative bg-white aspect-[16/9] overflow-hidden">
                 <Image
                   src={data.dashboardImage}
                   alt={data.dashboardAlt || `${data.name} dashboard preview`}
                   width={data.dashboardWidth || 1012}
                   height={data.dashboardHeight || 526}
-                  className="w-full h-auto block"
+                  className="w-full h-full object-cover object-top block"
                   priority
                   unoptimized
                 />

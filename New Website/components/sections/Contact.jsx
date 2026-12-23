@@ -206,8 +206,8 @@ export default function Contact() {
                 <option value="Fam-Ally" className="bg-[#0A101D] text-white">
                   Fam-Ally
                 </option>
-                <option value="Task Automation" className="bg-[#0A101D] text-white">
-                  Task Automation
+                <option value="Tasks" className="bg-[#0A101D] text-white">
+                  Tasks
                 </option>
                 <option value="CRM" className="bg-[#0A101D] text-white">
                   CRM
