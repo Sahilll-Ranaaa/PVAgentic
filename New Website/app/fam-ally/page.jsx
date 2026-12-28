@@ -1,6 +1,7 @@
 import FamAllyHero from "@/components/fam-ally/FamAllyHero";
 import FamAllyProblem from "@/components/fam-ally/FamAllyProblem";
 import FamAllyFeatures from "@/components/fam-ally/FamAllyFeatures";
+import ContactSalesRibbon from "@/components/product-sections/ContactSalesRibbon";
 import FamAllyRoadmap from "@/components/fam-ally/FamAllyRoadmap";
 import FamAllySecurity from "@/components/fam-ally/FamAllySecurity";
 import FamAllyDemo from "@/components/fam-ally/FamAllyDemo";
@@ -17,6 +18,7 @@ export default function FamAllyPage() {
       <FamAllyHero />
       <FamAllyProblem />
       <FamAllyFeatures />
+      <ContactSalesRibbon />
       <FamAllyRoadmap />
       <FamAllySecurity />
       <FamAllyDemo />

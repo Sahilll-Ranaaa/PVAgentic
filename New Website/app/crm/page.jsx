@@ -1,6 +1,7 @@
 import ProductHero from "@/components/product-sections/ProductHero";
 import ProductProblem from "@/components/product-sections/ProductProblem";
 import ProductFeatures from "@/components/product-sections/ProductFeatures";
+import ContactSalesRibbon from "@/components/product-sections/ContactSalesRibbon";
 import ProductRoadmap from "@/components/product-sections/ProductRoadmap";
 import ProductSecurity from "@/components/product-sections/ProductSecurity";
 import ProductDemo from "@/components/product-sections/ProductDemo";
@@ -18,6 +19,7 @@ export default function CrmPage() {
       <ProductHero data={crmData} />
       <ProductProblem data={crmData} />
       <ProductFeatures data={crmData} />
+      <ContactSalesRibbon />
       <ProductRoadmap data={crmData} />
       <ProductSecurity data={crmData} />
       <ProductDemo data={crmData} />

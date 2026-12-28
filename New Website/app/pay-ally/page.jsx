@@ -1,6 +1,7 @@
 import PayAllyHero from "@/components/pay-ally/PayAllyHero";
 import PayAllyProblem from "@/components/pay-ally/PayAllyProblem";
 import PayAllyFeatures from "@/components/pay-ally/PayAllyFeatures";
+import ContactSalesRibbon from "@/components/product-sections/ContactSalesRibbon";
 import PayAllyIntegrations from "@/components/pay-ally/PayAllyIntegrations";
 import PayAllyRoadmap from "@/components/pay-ally/PayAllyRoadmap";
 import PayAllySecurity from "@/components/pay-ally/PayAllySecurity";
@@ -19,6 +20,7 @@ export default function PayAllyPage() {
       <PayAllyHero />
       <PayAllyProblem />
       <PayAllyFeatures />
+      <ContactSalesRibbon />
       <PayAllyIntegrations />
       <PayAllyRoadmap />
       <PayAllySecurity />

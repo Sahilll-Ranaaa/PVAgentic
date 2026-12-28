@@ -1,6 +1,7 @@
 import ProductHero from "@/components/product-sections/ProductHero";
 import ProductProblem from "@/components/product-sections/ProductProblem";
 import ProductFeatures from "@/components/product-sections/ProductFeatures";
+import ContactSalesRibbon from "@/components/product-sections/ContactSalesRibbon";
 import ProductRoadmap from "@/components/product-sections/ProductRoadmap";
 import ProductSecurity from "@/components/product-sections/ProductSecurity";
 import ProductDemo from "@/components/product-sections/ProductDemo";
@@ -18,6 +19,7 @@ export default function ApAutomationPage() {
       <ProductHero data={apAutomationData} />
       <ProductProblem data={apAutomationData} />
       <ProductFeatures data={apAutomationData} />
+      <ContactSalesRibbon />
       <ProductRoadmap data={apAutomationData} />
       <ProductSecurity data={apAutomationData} />
       <ProductDemo data={apAutomationData} />

@@ -1,6 +1,7 @@
 import CompAllyHero from "@/components/comp-ally/CompAllyHero";
 import CompAllyProblem from "@/components/comp-ally/CompAllyProblem";
 import CompAllyFeatures from "@/components/comp-ally/CompAllyFeatures";
+import ContactSalesRibbon from "@/components/product-sections/ContactSalesRibbon";
 import CompAllyRoadmap from "@/components/comp-ally/CompAllyRoadmap";
 import CompAllySecurity from "@/components/comp-ally/CompAllySecurity";
 import CompAllyDemo from "@/components/comp-ally/CompAllyDemo";
@@ -17,6 +18,7 @@ export default function CompAllyPage() {
       <CompAllyHero />
       <CompAllyProblem />
       <CompAllyFeatures />
+      <ContactSalesRibbon />
       <CompAllyRoadmap />
       <CompAllySecurity />
       <CompAllyDemo />

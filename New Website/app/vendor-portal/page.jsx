@@ -1,6 +1,7 @@
 import ProductHero from "@/components/product-sections/ProductHero";
 import ProductProblem from "@/components/product-sections/ProductProblem";
 import ProductFeatures from "@/components/product-sections/ProductFeatures";
+import ContactSalesRibbon from "@/components/product-sections/ContactSalesRibbon";
 import VendorOnboardingJourney from "@/components/vendor-portal/VendorOnboardingJourney";
 import ProductRoadmap from "@/components/product-sections/ProductRoadmap";
 import ProductSecurity from "@/components/product-sections/ProductSecurity";
@@ -19,6 +20,7 @@ export default function VendorPortalPage() {
       <ProductHero data={vendorPortalData} />
       <ProductProblem data={vendorPortalData} />
       <ProductFeatures data={vendorPortalData} />
+      <ContactSalesRibbon />
       <VendorOnboardingJourney data={vendorPortalData} />
       <ProductRoadmap data={vendorPortalData} />
       <ProductSecurity data={vendorPortalData} />
