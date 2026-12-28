@@ -176,7 +176,7 @@ export const aboutPageData = {
     {
       name: "Saurav Bhandari",
       designation: "Assistant Manager",
-      image: "/team/saurav-bhandari.jpg",
+      image: "/team/saurav-photo.jpg",
       linkedIn: "https://www.linkedin.com/in/sauravbhandari93",
       longDescription: [
         "Saurav Bhandari (Ex-LNT) is an Assistant Manager at PV Advisory with strong problem-solving capabilities.",
