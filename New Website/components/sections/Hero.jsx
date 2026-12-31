@@ -102,7 +102,7 @@ export default function Hero() {
               onClick={() => scrollToSection("products")}
               whileHover={{ scale: 1.025 }}
               whileTap={{ scale: 0.97 }}
-              className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#8A2332] hover:bg-[#A1293B] text-white px-7 py-3.5 text-[15px] font-medium transition-colors shadow-[0_10px_28px_-6px_rgba(138,35,50,0.65)] w-full sm:w-auto cursor-pointer"
+              className="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#8A2332] hover:bg-[#A1293B] text-white px-8 py-3.5 text-[15px] font-semibold transition-colors shadow-[0_10px_28px_-6px_rgba(138,35,50,0.65)] w-full sm:w-auto cursor-pointer"
             >
               <span>Explore Our Solutions</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -113,7 +113,7 @@ export default function Hero() {
               onClick={() => scrollToSection("contact")}
               whileHover={{ scale: 1.025 }}
               whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center justify-center rounded-full border border-white/25 hover:border-white/75 hover:bg-white/[0.06] text-white px-6 py-3.5 text-[15px] font-medium transition-colors w-full sm:w-auto cursor-pointer"
+              className="inline-flex items-center justify-center rounded-xl border border-white/25 hover:border-white hover:bg-white/[0.06] text-white px-8 py-3.5 text-[15px] font-semibold transition-colors w-full sm:w-auto cursor-pointer"
             >
               Contact Us
             </motion.button>

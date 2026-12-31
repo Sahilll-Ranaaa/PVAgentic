@@ -14,6 +14,7 @@ import {
   Layers,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import ProductBreadcrumb from "@/components/product-sections/ProductBreadcrumb";
 
 const dashboardViews = [
   {
@@ -42,7 +43,9 @@ export default function CompAllyHero() {
     dashboardViews.find((v) => v.id === activeView) || dashboardViews[0];
 
   return (
-    <section className="relative bg-gradient-to-b from-[#000000] via-[#0B0B0B] to-[#FFFFFF] text-white pt-24 sm:pt-28 lg:pt-32 pb-16 lg:pb-24 overflow-hidden">
+    <>
+      <ProductBreadcrumb name="Comp-Ally" />
+      <section className="relative bg-gradient-to-b from-[#000000] via-[#0B0B0B] to-[#FFFFFF] text-white pt-16 sm:pt-20 lg:pt-24 pb-16 lg:pb-24 overflow-hidden">
       {/* Background Ambient Glow matching Home Hero */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[#8A2332]/20 rounded-full blur-[140px] pointer-events-none" />
 
@@ -231,5 +234,6 @@ export default function CompAllyHero() {
         </div>
       </div>
     </section>
+    </>
   );
 }

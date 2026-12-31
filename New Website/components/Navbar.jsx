@@ -439,7 +439,7 @@ export default function Navbar() {
               <Link
                 href="/contact"
                 onClick={closeAll}
-                className="hidden sm:inline-flex items-center justify-center bg-[#8A2332] hover:bg-[#6E1B27] text-white text-[15px] lg:text-[15.5px] py-2.5 px-6 rounded-md whitespace-nowrap font-semibold transition-colors"
+                className="hidden sm:inline-flex items-center justify-center bg-[#8A2332] hover:bg-[#A1293B] text-white text-[15px] lg:text-[15.5px] py-2.5 px-6 rounded-xl shadow-[0_8px_22px_-6px_rgba(138,35,50,0.5)] whitespace-nowrap font-semibold transition-colors"
               >
                 Contact Us
               </Link>
@@ -731,7 +731,7 @@ export default function Navbar() {
               <Link
                 href="/contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full inline-flex items-center justify-center bg-[#8A2332] hover:bg-[#6E1B27] text-white text-sm font-semibold py-3 px-5 rounded-md"
+                className="w-full inline-flex items-center justify-center bg-[#8A2332] hover:bg-[#A1293B] text-white text-sm font-semibold py-3 px-5 rounded-xl shadow-[0_8px_22px_-6px_rgba(138,35,50,0.5)] transition-colors"
               >
                 Contact Us
               </Link>

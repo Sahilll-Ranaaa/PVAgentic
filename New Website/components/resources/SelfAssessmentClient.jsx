@@ -8,6 +8,7 @@ import {
   ArrowRight,
   BarChart3,
   CheckCircle2,
+  ChevronRight,
   Download,
   RotateCcw,
 } from "lucide-react";
@@ -84,39 +85,40 @@ export default function SelfAssessmentClient() {
 
   return (
     <main className="min-h-screen bg-[#FFFFFF]">
-      {/* Pure Black + Maroon Blend Hero */}
-      <section className="relative bg-[#000000] text-white pt-24 sm:pt-28 lg:pt-32 pb-20 lg:pb-24 overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[820px] h-[420px] bg-[#8A2332]/25 rounded-full blur-[140px] pointer-events-none" />
+      {/* Dark Breadcrumb Bar */}
+      <div className="bg-[#000000] border-b border-white/10">
+        <div className="wrap py-3.5 flex items-center gap-2 text-[13px] text-[#94A3B8]">
+          <Link href="/" className="hover:text-white transition-colors">
+            Home
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5 text-[#64748B]" />
+          <span>Resources</span>
+          <ChevronRight className="w-3.5 h-3.5 text-[#64748B]" />
+          <span className="text-white/90 font-medium">Self Assessment</span>
+        </div>
+      </div>
+
+      {/* Compact Pure-Black + Maroon Blend Header Banner */}
+      <section className="relative bg-[#000000] text-white overflow-hidden">
+        <div className="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[380px] bg-[#8A2332]/25 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute -bottom-24 right-1/4 w-[480px] h-[260px] bg-[#8A2332]/15 rounded-full blur-[120px] pointer-events-none" />
 
-        <div className="wrap relative z-10 text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
+        <div className="wrap py-16 sm:py-20 lg:py-24 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-[36px] sm:text-[48px] lg:text-[60px] font-heading font-medium tracking-[-0.03em] leading-[1.12] text-white max-w-4xl mx-auto mb-5"
+            transition={{ duration: 0.5 }}
+            className="text-left max-w-3xl"
           >
-            Assess Your{" "}
-            <span className="text-[#8A2332]">Business Health</span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-[16px] sm:text-[18px] leading-[1.65] text-[#CBD5E1] max-w-2xl mx-auto mb-8"
-          >
-            Identify operational gaps and unlock growth potential with our
-            specialized assessment tools designed for modern finance functions.
-          </motion.p>
-
-          <div className="flex flex-wrap items-center justify-center gap-6 text-[13.5px] text-[#A6AFBF] font-medium">
-            <span>6 Core Finance Dimensions</span>
-            <span className="w-1 h-1 rounded-full bg-[#8A2332]" />
-            <span>30 Diagnostic Questions</span>
-            <span className="w-1 h-1 rounded-full bg-[#8A2332]" />
-            <span>5-Minute Self Checkup</span>
-          </div>
+            <span className="block w-11 h-[4px] bg-[#8A2332] mb-5" />
+            <h1 className="text-[40px] sm:text-[52px] lg:text-[62px] font-heading font-semibold tracking-[-0.03em] leading-[1.08] text-white mb-5">
+              Self Assessment
+            </h1>
+            <p className="text-[18px] sm:text-[21px] leading-[1.5] text-[#CBD5E1] max-w-[600px] font-normal m-0">
+              Identify operational gaps and unlock growth potential with our
+              specialized Finance Health Checkup across six core dimensions.
+            </p>
+          </motion.div>
         </div>
       </section>
 

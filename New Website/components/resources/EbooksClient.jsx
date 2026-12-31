@@ -7,6 +7,7 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  ChevronRight,
   Download,
   Search,
   X,
@@ -44,45 +45,40 @@ export default function EbooksClient() {
 
   return (
     <main className="min-h-screen bg-[#FFFFFF]">
-      {/* Pure Black + Maroon Blend Hero */}
-      <section className="relative bg-[#000000] text-white pt-24 sm:pt-28 lg:pt-32 pb-20 lg:pb-24 overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[820px] h-[420px] bg-[#8A2332]/25 rounded-full blur-[140px] pointer-events-none" />
+      {/* Dark Breadcrumb Bar */}
+      <div className="bg-[#000000] border-b border-white/10">
+        <div className="wrap py-3.5 flex items-center gap-2 text-[13px] text-[#94A3B8]">
+          <Link href="/" className="hover:text-white transition-colors">
+            Home
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5 text-[#64748B]" />
+          <span>Resources</span>
+          <ChevronRight className="w-3.5 h-3.5 text-[#64748B]" />
+          <span className="text-white/90 font-medium">E-Books</span>
+        </div>
+      </div>
+
+      {/* Compact Pure-Black + Maroon Blend Header Banner */}
+      <section className="relative bg-[#000000] text-white overflow-hidden">
+        <div className="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[380px] bg-[#8A2332]/25 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute -bottom-24 right-1/4 w-[480px] h-[260px] bg-[#8A2332]/15 rounded-full blur-[120px] pointer-events-none" />
 
-        <div className="wrap relative z-10 text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
+        <div className="wrap py-16 sm:py-20 lg:py-24 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-[36px] sm:text-[48px] lg:text-[60px] font-heading font-medium tracking-[-0.03em] leading-[1.12] text-white max-w-4xl mx-auto mb-5"
+            transition={{ duration: 0.5 }}
+            className="text-left max-w-3xl"
           >
-            Exclusive <span className="text-[#8A2332]">E-Books</span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-[16px] sm:text-[18px] leading-[1.65] text-[#CBD5E1] max-w-2xl mx-auto mb-10"
-          >
-            Deep-dive into strategic financial insights and procurement
-            frameworks with our curated library of professional e-books.
-          </motion.p>
-
-          <div className="flex flex-wrap items-center justify-center gap-3.5">
-            <Link
-              href="/resources"
-              className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#8A2332] hover:bg-[#A1293B] text-white font-semibold text-[14.5px] px-7 py-3.5 shadow-[0_10px_28px_-6px_rgba(138,35,50,0.65)] transition-colors"
-            >
-              Knowledge Repository
-            </Link>
-            <Link
-              href="/thought-leadership"
-              className="btn out font-semibold text-[14.5px] px-7 py-3.5 rounded-xl border-white/25 text-white hover:border-white hover:bg-white/[0.06] transition-colors"
-            >
-              Thought Leadership
-            </Link>
-          </div>
+            <span className="block w-11 h-[4px] bg-[#8A2332] mb-5" />
+            <h1 className="text-[40px] sm:text-[52px] lg:text-[62px] font-heading font-semibold tracking-[-0.03em] leading-[1.08] text-white mb-5">
+              Exclusive E-Books
+            </h1>
+            <p className="text-[18px] sm:text-[21px] leading-[1.5] text-[#CBD5E1] max-w-[600px] font-normal m-0">
+              Deep-dive into strategic financial insights and procurement
+              frameworks with our curated library of professional e-books.
+            </p>
+          </motion.div>
         </div>
       </section>
 

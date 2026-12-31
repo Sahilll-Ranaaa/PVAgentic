@@ -176,7 +176,7 @@ export default function PayAllyIntegrations() {
           <div className="pt-2">
             <a
               href="#demo"
-              className="btn pri inline-flex items-center gap-2 px-7 py-3.5 text-[15px] font-semibold text-white bg-[#8A2332] hover:bg-[#1d45e0] rounded-xl shadow-md shadow-[#8A2332]/25 hover:shadow-lg hover:shadow-[#8A2332]/35 hover:-translate-y-0.5 transition-all group cursor-pointer"
+              className="btn pri inline-flex items-center gap-2 px-8 py-3.5 text-[15px] font-semibold text-white bg-[#8A2332] hover:bg-[#A1293B] rounded-xl shadow-[0_10px_28px_-6px_rgba(138,35,50,0.65)] hover:-translate-y-0.5 transition-all group cursor-pointer"
             >
               <span>Book a Demo</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

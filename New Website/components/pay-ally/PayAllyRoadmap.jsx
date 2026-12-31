@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 
 const phases = [
   {
-    phase: "Weeks 1–4",
+    phase: "Days 1–4",
     title: "Prepare",
     subtitle: "Start with your business, not a blank system.",
     desc: "We understand your existing processes, data and approval requirements, then configure Pay-Ally around the way your teams actually work.",
@@ -17,7 +17,7 @@ const phases = [
     ],
   },
   {
-    phase: "Weeks 5–8",
+    phase: "Days 5–8",
     title: "Validate",
     subtitle: "Make sure it works before you go live.",
     desc: "Your team tests real workflows and transactions in a controlled sandbox, giving you the opportunity to identify gaps and refine the setup.",
@@ -28,7 +28,7 @@ const phases = [
     ],
   },
   {
-    phase: "Weeks 9–10",
+    phase: "Days 9–12",
     title: "Enable",
     subtitle: "Get your people ready for the change.",
     desc: "Role-based training helps users understand how Pay-Ally fits into their day-to-day work, making the transition seamless across departments.",
@@ -39,7 +39,7 @@ const phases = [
     ],
   },
   {
-    phase: "Go-Live",
+    phase: "Days 13–14 · Go-Live",
     title: "Put into Practice",
     subtitle: "Move from testing to real-world use.",
     desc: "With the environment validated and users prepared, Pay-Ally moves into live production across your configured procure-to-pay processes.",
@@ -69,7 +69,7 @@ export default function PayAllyRoadmap() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="eyebrow text-[#8A2332]">Implementation Roadmap</span>
           <h2 className="text-[32px] sm:text-[42px] lg:text-[48px] font-heading font-medium tracking-tight text-[#1C1A19] mb-4">
-            From first conversation to go-live in 6 to 10 weeks.
+            From first conversation to go-live in 2 weeks.
           </h2>
           <p className="text-[16px] sm:text-[17px] leading-[1.65] text-[#555E70]">
             Implementation often decides whether software works. We run rollouts ourselves end-to-end, so the system that goes live is the one we agreed with your team.

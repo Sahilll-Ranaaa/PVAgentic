@@ -39,34 +39,49 @@ export default function ThoughtLeadershipClient() {
 
   return (
     <main className="min-h-screen bg-[#FFFFFF]">
-      {/* Pure Black + Maroon Blend Hero */}
-      <section className="relative bg-[#000000] text-white pt-24 sm:pt-28 lg:pt-32 pb-20 lg:pb-24 overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[820px] h-[420px] bg-[#8A2332]/25 rounded-full blur-[140px] pointer-events-none" />
+      {/* Dark Breadcrumb Bar */}
+      <div className="bg-[#000000] border-b border-white/10">
+        <div className="wrap py-3.5 flex items-center gap-2 text-[13px] text-[#94A3B8]">
+          <Link href="/" className="hover:text-white transition-colors">
+            Home
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5 text-[#64748B]" />
+          <span>Resources</span>
+          <ChevronRight className="w-3.5 h-3.5 text-[#64748B]" />
+          <span className="text-white/90 font-medium">Thought Leadership</span>
+        </div>
+      </div>
+
+      {/* Compact Pure-Black + Maroon Blend Header Banner */}
+      <section className="relative bg-[#000000] text-white overflow-hidden">
+        <div className="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[380px] bg-[#8A2332]/25 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute -bottom-24 right-1/4 w-[480px] h-[260px] bg-[#8A2332]/15 rounded-full blur-[120px] pointer-events-none" />
 
-        <div className="wrap relative z-10 text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
+        <div className="wrap py-16 sm:py-20 lg:py-24 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-[36px] sm:text-[48px] lg:text-[60px] font-heading font-medium tracking-[-0.03em] leading-[1.12] text-white max-w-4xl mx-auto mb-5"
+            transition={{ duration: 0.5 }}
+            className="text-left max-w-3xl"
           >
-            Thought <span className="text-[#8A2332]">Leadership</span>
-          </motion.h1>
+            <span className="block w-11 h-[4px] bg-[#8A2332] mb-5" />
+            <h1 className="text-[40px] sm:text-[52px] lg:text-[62px] font-heading font-semibold tracking-[-0.03em] leading-[1.08] text-white mb-5">
+              Thought Leadership
+            </h1>
+            <p className="text-[18px] sm:text-[21px] leading-[1.5] text-[#CBD5E1] max-w-[600px] font-normal m-0">
+              Explore the latest insights, industry breakthroughs, and
+              consulting frameworks from the PVAdvisory team.
+            </p>
+          </motion.div>
+        </div>
+      </section>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-[16px] sm:text-[18px] leading-[1.65] text-[#CBD5E1] max-w-2xl mx-auto mb-9"
-          >
-            Explore the latest insights, industry breakthroughs, and consulting
-            frameworks from the PV Advisory team.
-          </motion.p>
-
-          {/* Search Input */}
-          <div className="max-w-xl mx-auto flex flex-col sm:flex-row items-center gap-3">
-            <div className="relative w-full">
+      {/* Main Content Feed + Featured Sidebar */}
+      <section className="py-12 md:py-16 bg-[#FFFFFF]">
+        <div className="wrap">
+          {/* Search Bar */}
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-8 mb-10 border-b border-[#E5E5E5]">
+            <div className="relative w-full sm:w-[400px]">
               <Search className="w-4 h-4 text-[#64748B] absolute left-4 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
@@ -76,7 +91,7 @@ export default function ThoughtLeadershipClient() {
                   setSearchQuery(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full pl-11 pr-10 h-12 bg-white border border-[#E5E5E5] rounded-xl text-[14.5px] text-[#1C1A19] placeholder-[#64748B] shadow-sm focus:outline-none focus:border-[#8A2332]"
+                className="w-full pl-11 pr-10 h-12 bg-[#F6F6F7] border border-[#E5E5E5] rounded-full text-[14px] text-[#1C1A19] placeholder-[#64748B] focus:bg-white focus:border-[#8A2332] focus:outline-none transition-colors"
               />
               {searchQuery && (
                 <button
@@ -92,13 +107,11 @@ export default function ThoughtLeadershipClient() {
                 </button>
               )}
             </div>
+            <span className="text-[13px] font-medium text-[#64748B]">
+              Showing {filteredBlogs.length} Articles
+            </span>
           </div>
-        </div>
-      </section>
 
-      {/* Main Content Feed + Featured Sidebar */}
-      <section className="py-12 md:py-16 bg-[#FFFFFF]">
-        <div className="wrap">
           <div className="flex flex-col lg:flex-row gap-12">
             {/* Left Sidebar: Featured Insights */}
             <aside className="w-full lg:w-[290px] shrink-0 order-2 lg:order-1">

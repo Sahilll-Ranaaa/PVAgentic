@@ -446,7 +446,7 @@ export default function Products() {
                     >
                       <Link
                         href={currentProduct.ctaLink}
-                        className="btn pri inline-flex items-center gap-2 py-2.5 px-5 rounded-md text-[14px]"
+                        className="btn pri inline-flex items-center gap-2 py-3 px-7 rounded-xl text-[14.5px]"
                       >
                         <span>{currentProduct.ctaText}</span>
                         <ArrowRight className="w-4 h-4" />

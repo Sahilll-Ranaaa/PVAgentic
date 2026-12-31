@@ -72,16 +72,16 @@ export default function ServiceBusinessPage({ data, variant = "service" }) {
 
   return (
     <main className="min-h-screen bg-[#FFFFFF]">
-      {/* Clean Breadcrumb Bar */}
-      <div className="bg-[#FFFFFF] border-b border-[#EFEFEF]">
-        <div className="wrap py-3.5 flex items-center gap-2 text-[13px] text-[#5C5552]">
-          <Link href="/" className="hover:text-[#8A2332] transition-colors">
+      {/* Dark Breadcrumb Bar */}
+      <div className="bg-[#000000] border-b border-white/10">
+        <div className="wrap py-3.5 flex items-center gap-2 text-[13px] text-[#94A3B8]">
+          <Link href="/" className="hover:text-white transition-colors">
             Home
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-[#94A3B8]" />
+          <ChevronRight className="w-3.5 h-3.5 text-[#64748B]" />
           <span>{isBusiness ? "Business" : "Services"}</span>
-          <ChevronRight className="w-3.5 h-3.5 text-[#94A3B8]" />
-          <span className="text-[#8A8F99] font-medium">
+          <ChevronRight className="w-3.5 h-3.5 text-[#64748B]" />
+          <span className="text-white/90 font-medium">
             {data.serviceName || data.heroTitleLead}
           </span>
         </div>
@@ -110,103 +110,19 @@ export default function ServiceBusinessPage({ data, variant = "service" }) {
         </div>
       </section>
 
-      {/* Overview Section */}
-      <section
-        id="overview"
-        className="scroll-mt-36 py-16 md:py-24 bg-[#FFFFFF] border-b border-[#E5E5E5]"
-      >
-        <div className="wrap">
-          {data.overviewImage ? (
-            <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-16 items-center">
-              <div>
-                <span className="eyebrow">Overview</span>
-                <h2 className="text-[30px] sm:text-[38px] lg:text-[42px] font-heading font-medium tracking-tight text-[#1C1A19] mb-6 leading-[1.16]">
-                  {data.overviewTitle}
-                </h2>
-                <div className="space-y-4 text-[15.5px] sm:text-[16.5px] leading-[1.7] text-[#4B5364]">
-                  {data.overviewParagraphs.map((para, idx) => (
-                    <p key={idx}>{para}</p>
-                  ))}
-                </div>
-
-                {data.overviewBullets && (
-                  <ul className="mt-6 space-y-3.5 p-0 list-none">
-                    {data.overviewBullets.map((item) => (
-                      <li
-                        key={item.label}
-                        className="flex items-start gap-3 text-[15px] leading-[1.6] text-[#4B5364]"
-                      >
-                        <CheckCircle2 className="w-4.5 h-4.5 text-[#8A2332] shrink-0 mt-1" />
-                        <span>
-                          <strong className="text-[#1C1A19] font-semibold">
-                            {item.label}:
-                          </strong>{" "}
-                          {item.text}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-
-              <div className="relative rounded-2xl overflow-hidden border border-[#E5E5E5] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.12)] aspect-[4/3] bg-[#F7F7F8]">
-                <Image
-                  src={data.overviewImage}
-                  alt={data.overviewImageAlt}
-                  fill
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-10 lg:gap-16 items-start">
-              <div>
-                <span className="eyebrow">Overview</span>
-                <h2 className="text-[30px] sm:text-[38px] lg:text-[42px] font-heading font-medium tracking-tight text-[#1C1A19] leading-[1.16]">
-                  {data.overviewTitle}
-                </h2>
-              </div>
-
-              <div className="space-y-4 text-[16px] sm:text-[17px] leading-[1.72] text-[#4B5364]">
-                {data.overviewParagraphs.map((para, idx) => (
-                  <p key={idx}>{para}</p>
-                ))}
-                {data.overviewBullets && (
-                  <ul className="mt-5 space-y-3.5 p-0 list-none">
-                    {data.overviewBullets.map((item) => (
-                      <li
-                        key={item.label}
-                        className="flex items-start gap-3 text-[15px] leading-[1.6] text-[#4B5364]"
-                      >
-                        <CheckCircle2 className="w-4.5 h-4.5 text-[#8A2332] shrink-0 mt-1" />
-                        <span>
-                          <strong className="text-[#1C1A19] font-semibold">
-                            {item.label}:
-                          </strong>{" "}
-                          {item.text}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
-
       {/* Core Offerings / Capabilities */}
       <section
         id="offerings"
-        className="scroll-mt-36 py-16 md:py-24 bg-[#F6F6F7] border-b border-[#E5E5E5]"
+        className="scroll-mt-36 py-16 md:py-24 bg-[#FFFFFF] border-b border-[#E5E5E5]"
       >
         <div className="wrap">
-          <div className="max-w-2xl mb-12">
+          <div className="max-w-3xl mb-12">
             <span className="eyebrow">{data.offeringsEyebrow}</span>
             <h2 className="text-[30px] sm:text-[40px] font-heading font-medium tracking-tight text-[#1C1A19] mb-4 leading-[1.16]">
               {data.offeringsHeading}
             </h2>
-            <p className="text-[16px] leading-[1.65] text-[#5C5552]">
+            <p className="text-[16px] sm:text-[17px] leading-[1.68] text-[#4B5364]">
+              {data.overviewParagraphs?.[0]}{" "}
               {data.offeringsIntro}
             </p>
           </div>
@@ -269,7 +185,7 @@ export default function ServiceBusinessPage({ data, variant = "service" }) {
       {/* DDIM Methodology (From PVAdvisory) */}
       <section
         id="methodology"
-        className="scroll-mt-24 py-16 md:py-24 bg-[#FFFFFF] border-b border-[#E5E5E5]"
+        className="scroll-mt-24 py-16 md:py-24 bg-[#F6F6F7] border-b border-[#E5E5E5]"
       >
         <div className="wrap">
           <div className="rounded-2xl overflow-hidden border border-[#E5E5E5] shadow-sm">

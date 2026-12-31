@@ -47,7 +47,7 @@ export default function CustomTechnology({ bgClass = "bg-[#FFFFFF]" }) {
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
               <Link
                 href="#contact"
-                className="btn pri inline-flex items-center gap-2 py-3 px-6 rounded-md font-medium text-[15px]"
+                className="btn pri inline-flex items-center gap-2 py-3.5 px-7 rounded-xl font-semibold text-[15px]"
               >
                 <span>Discuss a Business Challenge</span>
                 <ArrowRight className="w-4 h-4" />
