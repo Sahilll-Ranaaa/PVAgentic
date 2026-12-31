@@ -229,6 +229,16 @@ const productTheme = {
     collabTag: "bg-white border border-[#D4D4D8] text-[#262321] shadow-xs",
     tagIcon: "text-[#DB2777]",
   },
+  recon: {
+    activeBg: "bg-[#FDF2F4]",
+    activeText: "text-[#8A2332]",
+    accentBar: "bg-[#8A2332]",
+    activeChevron: "text-[#8A2332]",
+    canvasBg: "from-[#FDF7F8] to-[#F9E6E9] border-[#F2D0D5]",
+    badgeBg: "bg-[#FDF2F4] text-[#8A2332]",
+    collabTag: "bg-white border border-[#D4D4D8] text-[#262321] shadow-xs",
+    tagIcon: "text-[#8A2332]",
+  },
 };
 
 const productGroups = [
@@ -243,6 +253,10 @@ const productGroups = [
   {
     name: "Productivity and sales",
     productIds: ["task", "crm"],
+  },
+  {
+    name: "Reconciliation",
+    productIds: ["recon"],
   },
 ];
 

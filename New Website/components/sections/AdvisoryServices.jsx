@@ -95,7 +95,7 @@ export default function AdvisoryServices({ bgClass = "bg-[#F6F6F7]" }) {
 
                 {/* Top + Bottom Dark Readability Scrim */}
                 <div
-                  className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/25 to-black/88 group-hover:from-black/75 group-hover:via-black/45 group-hover:to-black/95 transition-all duration-300"
+                  className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/45 to-black/95 group-hover:from-black/80 group-hover:via-black/55 group-hover:to-black transition-all duration-300"
                   aria-hidden="true"
                 />
 

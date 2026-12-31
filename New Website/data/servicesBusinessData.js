@@ -33,6 +33,9 @@ export const ddimMethodology = [
 export const servicesPagesData = {
   consulting: {
     slug: "/consulting",
+    serviceName: "Consulting",
+    serviceTagline:
+      "How much stronger, leaner, and more controlled could your finance function be?",
     eyebrow: "What We Do · Advisory",
     heroTitleLead: "Strategic Consulting built for",
     heroTitleAccent: "measurable execution.",
@@ -58,10 +61,25 @@ export const servicesPagesData = {
     overviewImage: "/services/consulting.webp",
     overviewImageAlt: "PV Advisory strategic consulting partnership",
     overviewParagraphs: [
-      "In today's dynamic business landscape, it has become increasingly crucial for companies to equip themselves with the necessary tools and resources to adapt to the ever-changing market demands.",
-      "Consulting services are essential for businesses seeking to navigate the complex world of finance while pursuing organizational growth and change. These services encompass a range of strategic and advisory solutions aimed at optimizing financial processes, enhancing operational efficiency, and driving sustainable transformation. We bring expertise to help clients make informed decisions, manage risk, improve financial performance, and adapt to evolving market dynamics.",
-      "Through a combination of financial analysis, technology integration, and strategic planning, our services enable companies to stay competitive, resilient, and agile in an ever-changing business landscape.",
-      "There is a huge gap in the market between demand and supply of implementation services and we have the right mix of passion, expertise and self-belief that we can tremendously contribute to our customers' businesses. Our goal is to help organizations streamline their finance functions and enhance their overall efficiency and effectiveness.",
+      "Strategic and advisory solutions designed to streamline your finance function, strengthen controls, and deliver measurable execution.",
+    ],
+    overviewBullets: [
+      {
+        label: "Finance Process Optimization",
+        text: "Redesign and streamline core finance workflows for speed, accuracy, and operational efficiency.",
+      },
+      {
+        label: "Strategic Risk & Performance",
+        text: "Drive informed decisions through financial analysis, risk management, and structured planning.",
+      },
+      {
+        label: "Technology-Enabled Transformation",
+        text: "Integrate modern tools and automation so your finance team stays agile, resilient, and competitive.",
+      },
+      {
+        label: "Hands-On Implementation",
+        text: "Close the market gap in execution with practitioners who deliver outcomes beyond strategy decks.",
+      },
     ],
     offeringsEyebrow: "Key Services",
     offeringsHeading: "Four core advisory pillars for modern finance.",
@@ -123,6 +141,9 @@ export const servicesPagesData = {
 
   "startup-solutions": {
     slug: "/startup-solutions",
+    serviceName: "Startup Solutions",
+    serviceTagline:
+      "Outsourced finance, HR, and compliance so founders stay focused on building.",
     eyebrow: "What We Do · Growth",
     heroTitleLead: "Startup Solutions built so founders focus on",
     heroTitleAccent: "their core business.",
@@ -148,9 +169,25 @@ export const servicesPagesData = {
     overviewImage: "/services/startup-solutions.webp",
     overviewImageAlt: "Startup founders collaborating with finance advisors",
     overviewParagraphs: [
-      "Start-up solutions is an outsourced service that provides a holistic ecosystem to start-ups and small and medium enterprises.",
-      "It provides specialised services from setting up of the businesses to managing their support functions like finance, human resources and ongoing compliances.",
-      "For an entrepreneur, managing these non-core activities consumes a lot of time and effort which can be invested in their core business. Start-ups and SMEs need a trusted business partner who can manage all the non-core functions so that the business owner can focus on their core businesses.",
+      "An outsourced finance, HR, and compliance ecosystem designed so founders can focus entirely on growing their core business.",
+    ],
+    overviewBullets: [
+      {
+        label: "End-to-End Business Setup",
+        text: "Specialized support from initial incorporation through building structured back-office operations.",
+      },
+      {
+        label: "Finance, HR & Ongoing Compliance",
+        text: "Managed day-to-day accounting, payroll, and statutory filings without heavy internal overhead.",
+      },
+      {
+        label: "Founder Time Reclaimed",
+        text: "Offload time-consuming non-core activities to a dedicated, reliable business partner.",
+      },
+      {
+        label: "Investor-Ready Foundations",
+        text: "Virtual CFO oversight, clean MIS, and documented governance from early stage to scale.",
+      },
     ],
     offeringsEyebrow: "Key Services",
     offeringsHeading: "Eight building blocks for resilient early-stage scale.",
@@ -217,6 +254,9 @@ export const servicesPagesData = {
 
   outsourcing: {
     slug: "/outsourcing",
+    serviceName: "Outsourcing",
+    serviceTagline:
+      "Global finance, assurance, and analytics teams engineered for scale and precision.",
     eyebrow: "What We Do · Managed Ops",
     heroTitleLead: "Global Outsourcing engineered for",
     heroTitleAccent: "cost-efficiency and scale.",
@@ -242,9 +282,25 @@ export const servicesPagesData = {
     overviewImage: "/services/outsourcing.webp",
     overviewImageAlt: "Global finance and technology outsourcing collaboration",
     overviewParagraphs: [
-      "Outsourcing services is a business practice where a company delegates specific tasks or functions to external service providers. This strategic approach allows businesses to focus on their core competencies while benefiting from the expertise and cost-efficiency of specialized service providers. Outsourcing can help companies reduce operational costs, improve scalability, access global talent, and enhance overall efficiency, making it a valuable tool in today's competitive business landscape.",
-      "We are a renowned global firm specializing in outsourcing services. With a strong presence across the world, we offer expert solutions in various domains. Our extensive experience and diverse team make us a top choice for businesses seeking outsourcing partnerships.",
-      "We are primarily based in India which is a prime destination for outsourcing due to its blend of cost-effectiveness and high-quality services. Its vast talent pool, technological prowess, and English proficiency make it an ideal choice for global businesses looking to enhance efficiency and reduce operational costs without compromising on excellence.",
+      "Delegate specialized finance, assurance, analytics, and IT operations to high-performing teams in India without compromising control or quality.",
+    ],
+    overviewBullets: [
+      {
+        label: "Focus on Core Competencies",
+        text: "Offload recurring operational workloads so internal leaders stay focused on strategy and growth.",
+      },
+      {
+        label: "Global Talent & Cost Efficiency",
+        text: "Access India's deep finance, accounting, and technology talent pool with predictable cost savings.",
+      },
+      {
+        label: "Disciplined Scale Across Verticals",
+        text: "Expand capacity seamlessly across F&A, SOX assurance, data analytics, IT, and back-office support.",
+      },
+      {
+        label: "Quality Without Compromise",
+        text: "Process-driven delivery combining domain rigor, strong communication, and modern cloud tooling.",
+      },
     ],
     offeringsEyebrow: "Key Services",
     offeringsHeading: "Five specialized outsourcing verticals.",
@@ -311,6 +367,9 @@ export const servicesPagesData = {
 export const businessPagesData = {
   "small-business": {
     slug: "/small-business",
+    serviceName: "Small-Sized Businesses",
+    serviceTagline:
+      "Low-cost, easy-to-use solutions for small businesses and startups built for rapid growth.",
     eyebrow: "Business Solutions · Startups & Small",
     heroTitleLead: "Smart, affordable solutions for",
     heroTitleAccent: "small-sized businesses.",
@@ -334,8 +393,25 @@ export const businessPagesData = {
     ],
     overviewTitle: "Right-Sized Foundations Without Enterprise Bloat",
     overviewParagraphs: [
-      "Growing businesses and startups need financial visibility, clean expense tracking, and compliant workflows from day one—without spending months on heavy software deployments or building large internal back-office teams.",
-      "With PVAdvisory's Startup Solutions, you combine fast-deploying applications like AP Automation, Expense, Tasks, and CRM with hands-on finance and compliance guidance tailored to your stage of growth.",
+      "Give your growing business financial visibility, clean expense tracking, and compliant workflows from day one without heavy software overhead.",
+    ],
+    overviewBullets: [
+      {
+        label: "Zero Complexity Setup",
+        text: "Straightforward deployment designed to minimize learning curves for lean teams.",
+      },
+      {
+        label: "Modular Product Adoption",
+        text: "Start with AP Automation, Expense, Tasks, or CRM and expand as your revenue grows.",
+      },
+      {
+        label: "Hands-On Startup Guidance",
+        text: "Combine fast-deploying apps with practical finance, accounting, and compliance advisory.",
+      },
+      {
+        label: "Built for Clear ROI",
+        text: "Cost-effective, rapid rollouts tailored to growing budgets without internal back-office bloat.",
+      },
     ],
     offeringsEyebrow: "Why Small Businesses Choose Us",
     offeringsHeading: "Four advantages built for speed and clarity.",
@@ -378,6 +454,9 @@ export const businessPagesData = {
 
   "medium-business": {
     slug: "/medium-business",
+    serviceName: "Medium-Sized Businesses",
+    serviceTagline:
+      "Connected systems, approval controls, and advisory built for growing mid-market complexity.",
     eyebrow: "Business Solutions · Mid-Market",
     heroTitleLead: "Connected systems and control for",
     heroTitleAccent: "medium-sized businesses.",
@@ -401,8 +480,25 @@ export const businessPagesData = {
     ],
     overviewTitle: "Control Operational Complexity as You Scale",
     overviewParagraphs: [
-      "As transaction volumes, vendor ecosystems, and statutory filings expand across mid-market organizations, disconnected spreadsheets and manual sign-offs create bottlenecks and audit risk.",
-      "We bridge your existing ERP with integrated spend control, vendor collaboration, compliance tracking, and finance transformation consulting—ensuring every workflow fits how your business actually operates.",
+      "Replace disconnected spreadsheets and manual sign-offs with integrated spend control, vendor collaboration, and statutory governance.",
+    ],
+    overviewBullets: [
+      {
+        label: "Seamless ERP Integration",
+        text: "Connect directly with your existing accounting and operational stack without disruption.",
+      },
+      {
+        label: "Configurable Approval Controls",
+        text: "Enforce 3-way matching, statutory compliance tracking, and fixed asset governance.",
+      },
+      {
+        label: "Tailored to Your Workflows",
+        text: "Adapt processes and platforms around how your finance and operations teams actually work.",
+      },
+      {
+        label: "Dedicated Onboarding & Advisory",
+        text: "Structured implementation, role-based training, and consulting support through rollout.",
+      },
     ],
     offeringsEyebrow: "Why Mid-Market Teams Choose Us",
     offeringsHeading: "Four pillars built for mid-sized operational rigor.",
@@ -445,6 +541,9 @@ export const businessPagesData = {
 
   "large-business": {
     slug: "/large-business",
+    serviceName: "Large-Sized Businesses",
+    serviceTagline:
+      "Enterprise finance architecture, AI automation, and global governance built for scale.",
     eyebrow: "Business Solutions · Enterprise",
     heroTitleLead: "Enterprise architecture designed for",
     heroTitleAccent: "large-sized businesses.",
@@ -468,8 +567,25 @@ export const businessPagesData = {
     ],
     overviewTitle: "Standardization, Assurance, and AI at Global Scale",
     overviewParagraphs: [
-      "Large enterprises face cross-border regulatory complexity, fragmented legacy ERPs, high invoice volumes, and distributed asset registers spanning regions and business units.",
-      "Combining ex-Big 4 consulting leadership, custom AI engineering, dedicated F&A shared services, and the PVAdvisory enterprise suite, we deliver unified governance, automated controls, and real-time operational visibility.",
+      "Unify multi-entity finance governance, automated controls, and real-time operational visibility across complex global environments.",
+    ],
+    overviewBullets: [
+      {
+        label: "Multi-Entity & Global Scale",
+        text: "Support multi-currency, multi-region operations and fragmented legacy ERP landscapes.",
+      },
+      {
+        label: "Enterprise Governance & Risk",
+        text: "Maintain SOX readiness, unbroken audit trails, and statutory compliance across jurisdictions.",
+      },
+      {
+        label: "AI & Intelligent Automation",
+        text: "Automate high-volume invoices, reconciliations, and fixed asset registers with custom AI.",
+      },
+      {
+        label: "Ex-Big 4 & Shared Services Delivery",
+        text: "Pair senior consulting leadership with dedicated F&A and technology delivery teams in India.",
+      },
     ],
     offeringsEyebrow: "Why Enterprises Choose Us",
     offeringsHeading: "Four enterprise pillars built for global resilience.",

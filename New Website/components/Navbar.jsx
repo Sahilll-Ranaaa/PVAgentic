@@ -92,6 +92,16 @@ const productGroups = [
       },
     ],
   },
+  {
+    category: "Reconciliation",
+    items: [
+      {
+        name: "Recon",
+        tagline: "Payment Reconciliation",
+        href: "/ai-automation",
+      },
+    ],
+  },
 ];
 
 const businessItems = [
@@ -235,17 +245,15 @@ export default function Navbar() {
           {/* Desktop Navigation Links */}
           <ul className="hidden md:flex items-center justify-center gap-4 lg:gap-8 xl:gap-10 font-medium text-[16.5px] lg:text-[17.5px] list-none m-0 p-0 h-full">
             {/* Services (Full-width hover sub-header) */}
-            <li
-              className="h-full flex items-center"
-              onMouseEnter={() => openMenu("services")}
-            >
+            <li className="flex items-center">
               <button
                 type="button"
+                onMouseEnter={() => openMenu("services")}
                 onClick={() =>
                   setActiveMenu(activeMenu === "services" ? null : "services")
                 }
                 aria-expanded={activeMenu === "services"}
-                className={`group relative h-full px-2.5 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap focus:outline-none cursor-pointer ${
+                className={`group relative py-1 px-1 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap focus:outline-none cursor-pointer ${
                   activeMenu === "services" || isServicesActive
                     ? "text-[#8A2332] font-semibold"
                     : "text-[#1C1A19] hover:text-[#8A2332]"
@@ -272,17 +280,15 @@ export default function Navbar() {
             </li>
 
             {/* Products (Full-width hover sub-header) */}
-            <li
-              className="h-full flex items-center"
-              onMouseEnter={() => openMenu("products")}
-            >
+            <li className="flex items-center">
               <button
                 type="button"
+                onMouseEnter={() => openMenu("products")}
                 onClick={() =>
                   setActiveMenu(activeMenu === "products" ? null : "products")
                 }
                 aria-expanded={activeMenu === "products"}
-                className={`group relative h-full px-2.5 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap focus:outline-none cursor-pointer ${
+                className={`group relative py-1 px-1 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap focus:outline-none cursor-pointer ${
                   activeMenu === "products"
                     ? "text-[#8A2332] font-semibold"
                     : "text-[#1C1A19] hover:text-[#8A2332]"
@@ -309,13 +315,11 @@ export default function Navbar() {
             </li>
 
             {/* AI & Automation */}
-            <li
-              className="h-full flex items-center"
-              onMouseEnter={closeAll}
-            >
+            <li className="flex items-center">
               <Link
                 href="/ai-automation"
-                className={`group relative h-full px-2.5 inline-flex items-center transition-colors whitespace-nowrap ${
+                onMouseEnter={closeAll}
+                className={`group relative py-1 px-1 inline-flex items-center transition-colors whitespace-nowrap ${
                   pathname === "/ai-automation"
                     ? "text-[#8A2332] font-semibold"
                     : "text-[#1C1A19] hover:text-[#8A2332]"
@@ -335,17 +339,15 @@ export default function Navbar() {
             </li>
 
             {/* Business (Full-width hover sub-header) */}
-            <li
-              className="h-full flex items-center"
-              onMouseEnter={() => openMenu("business")}
-            >
+            <li className="flex items-center">
               <button
                 type="button"
+                onMouseEnter={() => openMenu("business")}
                 onClick={() =>
                   setActiveMenu(activeMenu === "business" ? null : "business")
                 }
                 aria-expanded={activeMenu === "business"}
-                className={`group relative h-full px-2.5 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap focus:outline-none cursor-pointer ${
+                className={`group relative py-1 px-1 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap focus:outline-none cursor-pointer ${
                   activeMenu === "business" || isBusinessActive
                     ? "text-[#8A2332] font-semibold"
                     : "text-[#1C1A19] hover:text-[#8A2332]"
@@ -371,44 +373,16 @@ export default function Navbar() {
               </button>
             </li>
 
-            {/* Case Studies */}
-            <li
-              className="h-full flex items-center"
-              onMouseEnter={closeAll}
-            >
-              <Link
-                href="/case-studies"
-                className={`group relative h-full px-2.5 inline-flex items-center transition-colors whitespace-nowrap ${
-                  pathname === "/case-studies"
-                    ? "text-[#8A2332] font-semibold"
-                    : "text-[#1C1A19] hover:text-[#8A2332]"
-                }`}
-              >
-                <span className="relative py-1.5">
-                  Case Studies
-                  <span
-                    className={`absolute left-0 right-0 bottom-0 h-[2.5px] bg-[#8A2332] transition-transform duration-200 origin-left ${
-                      pathname === "/case-studies"
-                        ? "scale-x-100"
-                        : "scale-x-0 group-hover:scale-x-100"
-                    }`}
-                  />
-                </span>
-              </Link>
-            </li>
-
             {/* Resources (Full-width hover sub-header) */}
-            <li
-              className="h-full flex items-center"
-              onMouseEnter={() => openMenu("resources")}
-            >
+            <li className="flex items-center">
               <button
                 type="button"
+                onMouseEnter={() => openMenu("resources")}
                 onClick={() =>
                   setActiveMenu(activeMenu === "resources" ? null : "resources")
                 }
                 aria-expanded={activeMenu === "resources"}
-                className={`group relative h-full px-2.5 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap focus:outline-none cursor-pointer ${
+                className={`group relative py-1 px-1 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap focus:outline-none cursor-pointer ${
                   activeMenu === "resources" || isResourcesActive
                     ? "text-[#8A2332] font-semibold"
                     : "text-[#1C1A19] hover:text-[#8A2332]"
@@ -435,13 +409,11 @@ export default function Navbar() {
             </li>
 
             {/* About Us */}
-            <li
-              className="h-full flex items-center"
-              onMouseEnter={closeAll}
-            >
+            <li className="flex items-center">
               <Link
                 href="/about"
-                className={`group relative h-full px-2.5 inline-flex items-center transition-colors whitespace-nowrap ${
+                onMouseEnter={closeAll}
+                className={`group relative py-1 px-1 inline-flex items-center transition-colors whitespace-nowrap ${
                   pathname === "/about"
                     ? "text-[#8A2332] font-semibold"
                     : "text-[#1C1A19] hover:text-[#8A2332]"
@@ -541,7 +513,7 @@ export default function Navbar() {
                 )}
 
                 {activeMenu === "products" && (
-                  <div className="grid grid-cols-3 gap-8">
+                  <div className="grid grid-cols-4 gap-8">
                     {productGroups.map((group) => (
                       <div key={group.category} className="flex flex-col">
                         <div className="text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#5C5552] pb-2.5 mb-3 border-b border-[#E5E0DD]">
@@ -708,16 +680,6 @@ export default function Navbar() {
                       ))}
                     </div>
                   )}
-                </li>
-
-                <li>
-                  <Link
-                    href="/case-studies"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block py-2 text-[#1C1A19] hover:text-[#8A2332]"
-                  >
-                    Case Studies
-                  </Link>
                 </li>
 
                 {/* Mobile Resources */}

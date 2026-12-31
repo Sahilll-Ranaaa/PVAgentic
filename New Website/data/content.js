@@ -276,6 +276,38 @@ export const productsData = [
       footerBadge: "Customer Interactions Synced",
     },
   },
+
+  // Group 4: Reconciliation
+  {
+    id: "recon",
+    name: "Recon",
+    group: "Reconciliation",
+    subtitle: "Payment reconciliation",
+    badge: "Recon",
+    title: "Automated Payment Reconciliation, Built for Accuracy.",
+    description:
+      "AI-powered matching of payment settlements against order, gateway, and bank transaction records—automatically identifying fee discrepancies, short payouts, and unresolved mismatches.",
+    chips: [
+      "Payment settlement matching",
+      "Order & gateway reconciliation",
+      "Discrepancy & short-payout alerts",
+      "Audit-ready exception tracking",
+    ],
+    ctaText: "Explore Recon",
+    ctaLink: "/ai-automation",
+    mockup: {
+      collaborator: "Ananya · Recon Controller",
+      collaboratorRole: "blue",
+      header: "RECON · PAYMENT RECONCILIATION",
+      rows: [
+        { label: "Order-to-Payout Match", value: "99.4% Auto-Reconciled", type: "tag-success" },
+        { label: "Gateway & Bank Sync", value: "Settlements Verified", type: "tag-info" },
+        { label: "Short Payouts Flagged", value: "12 Exceptions Queued", type: "text" },
+        { label: "Settlement Audit", value: "Audit Trail Export Ready", type: "highlight-blue" },
+      ],
+      footerBadge: "Payment Reconciliation · Synced",
+    },
+  },
 ];
 
 export const aiIntelligentAutomationData = {
