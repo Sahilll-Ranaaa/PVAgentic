@@ -53,8 +53,9 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="dk bg-[#04070F] text-white py-20 md:py-28 lg:py-32 overflow-hidden">
-      <div className="wrap grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+    <section id="contact" className="relative bg-[#000000] text-white py-20 md:py-28 lg:py-32 overflow-hidden">
+      <div className="absolute top-1/3 right-1/4 w-[600px] h-[360px] bg-[#8A2332]/20 rounded-full blur-[140px] pointer-events-none" />
+      <div className="wrap relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
         {/* Left Column */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
@@ -62,7 +63,7 @@ export default function Contact() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
         >
-          <span className="eyebrow text-[#1BB1CB]">Talk to our team</span>
+          <span className="eyebrow text-[#8A2332]">Talk to our team</span>
           <h2 className="text-[30px] sm:text-[38px] lg:text-[44px] font-heading font-medium tracking-tight text-white mb-4 leading-[1.16]">
             Have a business challenge technology could help solve?
           </h2>
@@ -78,21 +79,21 @@ export default function Contact() {
               className="flex items-center gap-3 text-[14px] sm:text-[15px] text-[#E1E4EC]"
               whileHover={{ x: 4, transition: { duration: 0.2 } }}
             >
-              <Clock className="w-4.5 h-4.5 text-[#1BB1CB] shrink-0" />
+              <Clock className="w-4.5 h-4.5 text-[#8A2332] shrink-0" />
               <span>A reply within one business day</span>
             </motion.li>
             <motion.li
               className="flex items-center gap-3 text-[14px] sm:text-[15px] text-[#E1E4EC]"
               whileHover={{ x: 4, transition: { duration: 0.2 } }}
             >
-              <Headphones className="w-4.5 h-4.5 text-[#1BB1CB] shrink-0" />
+              <Headphones className="w-4.5 h-4.5 text-[#8A2332] shrink-0" />
               <span>One call with a solutions lead, not a sales sequence</span>
             </motion.li>
             <motion.li
               className="flex items-center gap-3 text-[14px] sm:text-[15px] text-[#E1E4EC]"
               whileHover={{ x: 4, transition: { duration: 0.2 } }}
             >
-              <Lock className="w-4.5 h-4.5 text-[#1BB1CB] shrink-0" />
+              <Lock className="w-4.5 h-4.5 text-[#8A2332] shrink-0" />
               <span>NDA available on request</span>
             </motion.li>
           </ul>
@@ -125,7 +126,7 @@ export default function Contact() {
                 }
                 placeholder="Your full name"
                 autoComplete="name"
-                className="w-full bg-[#0A101D] border border-[#2A2F3B] rounded-[4px] text-white text-[15px] px-3.5 py-2 placeholder-[#6D7485] focus:outline-none focus:border-[#1BB1CB] transition-colors"
+                className="w-full bg-[#0B0B0B] border border-white/15 rounded-lg text-white text-[15px] px-3.5 py-2.5 placeholder-[#6D7485] focus:outline-none focus:border-[#8A2332] transition-colors"
               />
             </div>
 
@@ -147,7 +148,7 @@ export default function Contact() {
                 }
                 placeholder="you@company.com"
                 autoComplete="email"
-                className="w-full bg-[#0A101D] border border-[#2A2F3B] rounded-[4px] text-white text-[15px] px-3.5 py-2 placeholder-[#6D7485] focus:outline-none focus:border-[#1BB1CB] transition-colors"
+                className="w-full bg-[#0B0B0B] border border-white/15 rounded-lg text-white text-[15px] px-3.5 py-2.5 placeholder-[#6D7485] focus:outline-none focus:border-[#8A2332] transition-colors"
               />
             </div>
 
@@ -168,7 +169,7 @@ export default function Contact() {
                 }
                 placeholder="Company name"
                 autoComplete="organization"
-                className="w-full bg-[#0A101D] border border-[#2A2F3B] rounded-[4px] text-white text-[15px] px-3.5 py-2 placeholder-[#6D7485] focus:outline-none focus:border-[#1BB1CB] transition-colors"
+                className="w-full bg-[#0B0B0B] border border-white/15 rounded-lg text-white text-[15px] px-3.5 py-2.5 placeholder-[#6D7485] focus:outline-none focus:border-[#8A2332] transition-colors"
               />
             </div>
 
@@ -186,42 +187,42 @@ export default function Contact() {
                 onChange={(e) =>
                   setFormData({ ...formData, interest: e.target.value })
                 }
-                className="w-full bg-[#0A101D] border border-[#2A2F3B] rounded-[4px] text-white text-[15px] px-3.5 py-2 focus:outline-none focus:border-[#1BB1CB] transition-colors cursor-pointer"
+                className="w-full bg-[#0B0B0B] border border-white/15 rounded-lg text-white text-[15px] px-3.5 py-2.5 focus:outline-none focus:border-[#8A2332] transition-colors cursor-pointer"
               >
-                <option value="" className="bg-[#0A101D] text-[#7C8394]">
+                <option value="" className="bg-[#0B0B0B] text-[#7C8394]">
                   Select an area of interest...
                 </option>
-                <option value="Pay-Ally" className="bg-[#0A101D] text-white">
+                <option value="Pay-Ally" className="bg-[#0B0B0B] text-white">
                   Pay-Ally
                 </option>
-                <option value="Expense" className="bg-[#0A101D] text-white">
+                <option value="Expense" className="bg-[#0B0B0B] text-white">
                   Expense
                 </option>
-                <option value="Comp-Ally" className="bg-[#0A101D] text-white">
+                <option value="Comp-Ally" className="bg-[#0B0B0B] text-white">
                   Comp-Ally
                 </option>
-                <option value="AP Automation" className="bg-[#0A101D] text-white">
+                <option value="AP Automation" className="bg-[#0B0B0B] text-white">
                   AP Automation
                 </option>
-                <option value="Fam-Ally" className="bg-[#0A101D] text-white">
+                <option value="Fam-Ally" className="bg-[#0B0B0B] text-white">
                   Fam-Ally
                 </option>
-                <option value="Tasks" className="bg-[#0A101D] text-white">
+                <option value="Tasks" className="bg-[#0B0B0B] text-white">
                   Tasks
                 </option>
-                <option value="CRM" className="bg-[#0A101D] text-white">
+                <option value="CRM" className="bg-[#0B0B0B] text-white">
                   CRM
                 </option>
-                <option value="Vendor Portal" className="bg-[#0A101D] text-white">
+                <option value="Vendor Portal" className="bg-[#0B0B0B] text-white">
                   Vendor Portal
                 </option>
-                <option value="AI & Automation" className="bg-[#0A101D] text-white">
+                <option value="AI & Automation" className="bg-[#0B0B0B] text-white">
                   AI &amp; Automation
                 </option>
-                <option value="Custom Solutions" className="bg-[#0A101D] text-white">
+                <option value="Custom Solutions" className="bg-[#0B0B0B] text-white">
                   Custom Solutions
                 </option>
-                <option value="Other" className="bg-[#0A101D] text-white">
+                <option value="Other" className="bg-[#0B0B0B] text-white">
                   Other
                 </option>
               </select>
@@ -244,7 +245,7 @@ export default function Contact() {
                   setFormData({ ...formData, message: e.target.value })
                 }
                 placeholder="e.g. invoice processing across three entities, custom AI agent, or compliance tracker"
-                className="w-full bg-[#0A101D] border border-[#2A2F3B] rounded-[4px] text-white text-[15px] px-3.5 py-2 placeholder-[#6D7485] focus:outline-none focus:border-[#1BB1CB] transition-colors resize-y min-h-[70px]"
+                className="w-full bg-[#0B0B0B] border border-white/15 rounded-lg text-white text-[15px] px-3.5 py-2.5 placeholder-[#6D7485] focus:outline-none focus:border-[#8A2332] transition-colors resize-y min-h-[76px]"
               />
             </div>
 
@@ -258,7 +259,7 @@ export default function Contact() {
                 onChange={(e) =>
                   setFormData({ ...formData, consent: e.target.checked })
                 }
-                className="w-4 h-4 rounded border-[#2A2F3B] bg-[#0A101D] text-[#2F5BFF] focus:ring-0 cursor-pointer accent-[#2F5BFF] shrink-0"
+                className="w-4 h-4 rounded border-white/20 bg-[#0B0B0B] text-[#8A2332] focus:ring-0 cursor-pointer accent-[#8A2332] shrink-0"
               />
               <label
                 htmlFor="consent"
@@ -269,7 +270,7 @@ export default function Contact() {
                   href="https://thepvhub.com/privacy-policy/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#1BB1CB] hover:underline"
+                  className="text-[#8A2332] hover:text-[#A1293B] hover:underline"
                 >
                   Privacy Policy
                 </a>
@@ -284,17 +285,17 @@ export default function Contact() {
                 disabled={loading}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="btn wh w-full sm:w-auto text-center cursor-pointer font-semibold inline-flex items-center justify-center gap-2 px-6 py-2.5 text-[14.5px]"
+                className="group w-full sm:w-auto text-center cursor-pointer font-semibold inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-[#8A2332] hover:bg-[#A1293B] text-white text-[15px] shadow-[0_10px_28px_-6px_rgba(138,35,50,0.65)] transition-colors"
               >
                 {loading ? (
                   <>
-                    <span className="inline-block w-4 h-4 border-2 border-[#0B1020] border-t-transparent rounded-full animate-spin" />
+                    <span className="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                     <span>Submitting...</span>
                   </>
                 ) : (
                   <>
                     <span>Discuss a Business Challenge</span>
-                    <ArrowRight className="w-4 h-4 shrink-0" />
+                    <ArrowRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-1" />
                   </>
                 )}
               </motion.button>
@@ -307,10 +308,10 @@ export default function Contact() {
                   animate={{ opacity: 1, y: 0, height: "auto" }}
                   exit={{ opacity: 0, y: -10, height: 0 }}
                   transition={{ duration: 0.3 }}
-                  className="p-3 rounded-[4px] border border-[#1BB1CB] text-[#1BB1CB] bg-[#1BB1CB]/10 flex items-start gap-2.5 text-[13.5px] font-medium"
+                  className="p-3.5 rounded-lg border border-[#8A2332]/60 text-white bg-[#8A2332]/20 flex items-start gap-2.5 text-[13.5px] font-medium"
                   role="status"
                 >
-                  <CheckCircle className="w-4.5 h-4.5 shrink-0 mt-0.5" />
+                  <CheckCircle className="w-4.5 h-4.5 text-[#8A2332] shrink-0 mt-0.5" />
                   <span>
                     Thank you. Your enquiry has been received. Our solutions lead will review your requirement and reply within one business day.
                   </span>

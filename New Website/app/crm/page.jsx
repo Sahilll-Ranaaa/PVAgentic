@@ -8,7 +8,7 @@ import ProductDemo from "@/components/product-sections/ProductDemo";
 import { crmData } from "@/data/products/crm";
 
 export const metadata = {
-  title: "CRM | Every Customer Interaction, Connected | The PV Hub",
+  title: "CRM | Every Customer Interaction, Connected | PVAdvisory",
   description:
     "A streamlined commercial CRM to track enterprise sales pipelines, client lifecycles, account interactions, and revenue forecasts.",
 };

@@ -9,7 +9,7 @@ import ProductDemo from "@/components/product-sections/ProductDemo";
 import { vendorPortalData } from "@/data/products/vendorPortal";
 
 export const metadata = {
-  title: "Vendor portal | Supplier Onboarding & Self-Serve Portal | The PV Hub",
+  title: "Vendor portal | Supplier Onboarding & Self-Serve Portal | PVAdvisory",
   description:
     "A single secure portal for supplier KYC onboarding, PO tracking, digital invoice submission, and real-time payment visibility.",
 };

@@ -19,7 +19,7 @@ const features = [
     title: "Simple One-Time Setup & Task Delegation",
     tag: "Automated Cloud Onboarding",
     icon: Settings,
-    color: "text-[#2F5BFF]",
+    color: "text-[#8A2332]",
     desc: "Execute a cloud-hosted, automated setup once and delegate compliance tasks cleanly to owners and reviewers across entities and states.",
     bullets: [
       "Pre-mapped applicability across Direct Tax, Indirect Tax, Company Law, FEMA & Labour Laws",
@@ -29,21 +29,21 @@ const features = [
     preview: (
       <div className="bg-white rounded-xl p-4 border border-slate-200 text-left space-y-3">
         <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-          <span className="text-[11.5px] font-bold text-[#2F5BFF] uppercase">CLOUD SETUP WIZARD</span>
+          <span className="text-[11.5px] font-bold text-[#8A2332] uppercase">CLOUD SETUP WIZARD</span>
           <span className="text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full">
             Ready in 1 Setup
           </span>
         </div>
         <div className="space-y-2 text-[12px]">
-          <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200/80">
+          <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#F7F7F8] border border-slate-200/80">
             <span className="font-medium text-slate-800">1. Legal Entities &amp; States Mapped</span>
             <span className="text-emerald-600 font-bold">Done ✓</span>
           </div>
-          <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200/80">
+          <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#F7F7F8] border border-slate-200/80">
             <span className="font-medium text-slate-800">2. Statutory Categories Imported</span>
             <span className="text-emerald-600 font-bold">Done ✓</span>
           </div>
-          <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200/80">
+          <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#F7F7F8] border border-slate-200/80">
             <span className="font-medium text-slate-800">3. Recurring Due Dates Scheduled</span>
             <span className="text-blue-600 font-bold">Automated ✓</span>
           </div>
@@ -64,10 +64,10 @@ const features = [
       "Tamper-evident proof repository ready for statutory and internal audits",
     ],
     preview: (
-      <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 text-left space-y-3">
+      <div className="bg-[#F7F7F8] rounded-xl p-4 border border-slate-200 text-left space-y-3">
         <div className="flex items-center justify-between text-[12px] pb-2 border-b border-slate-200">
           <span className="font-bold text-slate-900">14 Selected Compliances</span>
-          <span className="bg-[#2F5BFF] text-white text-[11px] font-semibold px-3 py-1 rounded-md">
+          <span className="bg-[#8A2332] text-white text-[11px] font-semibold px-3 py-1 rounded-md">
             Approve Selected (14)
           </span>
         </div>
@@ -104,7 +104,7 @@ const features = [
       <div className="bg-white rounded-xl p-4 border border-slate-200 text-left space-y-3">
         <div className="flex items-center justify-between pb-2 border-b border-slate-100 text-[12px]">
           <span className="font-bold text-slate-900">Compliance Health Overview</span>
-          <span className="text-[#2F5BFF] font-semibold">Live Metrics</span>
+          <span className="text-[#8A2332] font-semibold">Live Metrics</span>
         </div>
         <div className="grid grid-cols-3 gap-2 text-center">
           <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200">
@@ -148,19 +148,19 @@ const features = [
           Responsibility Matrix (4 Roles)
         </span>
         <div className="grid grid-cols-2 gap-2 text-[11.5px]">
-          <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+          <div className="p-2.5 bg-[#F7F7F8] rounded-lg border border-slate-200">
             <strong className="text-slate-900 block">Admin</strong>
             <span className="text-slate-500">Calendar &amp; entity setup</span>
           </div>
-          <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+          <div className="p-2.5 bg-[#F7F7F8] rounded-lg border border-slate-200">
             <strong className="text-slate-900 block">Owner</strong>
             <span className="text-slate-500">Filing &amp; proof upload</span>
           </div>
-          <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
-            <strong className="text-[#2F5BFF] block">Reviewer</strong>
+          <div className="p-2.5 bg-[#F7F7F8] rounded-lg border border-slate-200">
+            <strong className="text-[#8A2332] block">Reviewer</strong>
             <span className="text-slate-500">Sign-off &amp; verification</span>
           </div>
-          <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+          <div className="p-2.5 bg-[#F7F7F8] rounded-lg border border-slate-200">
             <strong className="text-emerald-600 block">Leadership</strong>
             <span className="text-slate-500">Weekly executive view</span>
           </div>
@@ -191,8 +191,8 @@ const features = [
             </p>
           </div>
         </div>
-        <div className="p-3 rounded-xl bg-blue-50 border border-blue-200 flex items-start gap-3">
-          <CheckCircle2 className="w-5 h-5 text-[#2F5BFF] shrink-0 mt-0.5" />
+        <div className="p-3 rounded-xl bg-[#FDF2F4] border border-[#F2D0D5] flex items-start gap-3">
+          <CheckCircle2 className="w-5 h-5 text-[#8A2332] shrink-0 mt-0.5" />
           <div>
             <span className="font-bold text-[13px] text-slate-900 block">Real-Time Action Ready</span>
             <p className="text-[11.5px] text-slate-600 mt-0.5">
@@ -216,9 +216,9 @@ const features = [
       "Fast turnaround for bulk user changes, audit exports, and reporting tweaks",
     ],
     preview: (
-      <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 text-left space-y-3">
+      <div className="bg-[#F7F7F8] rounded-xl p-4 border border-slate-200 text-left space-y-3">
         <div className="flex items-center gap-3 pb-2.5 border-b border-slate-200">
-          <div className="w-10 h-10 rounded-full bg-[#2F5BFF] text-white flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-full bg-[#8A2332] text-white flex items-center justify-center shrink-0">
             <Headphones className="w-5 h-5" />
           </div>
           <div>
@@ -228,11 +228,11 @@ const features = [
         </div>
         <div className="text-[12px] text-slate-600 space-y-1.5">
           <p className="flex items-center gap-2">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#2F5BFF]" />
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#8A2332]" />
             <span>Same-day assistance for compliance calendar updates</span>
           </p>
           <p className="flex items-center gap-2">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#2F5BFF]" />
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#8A2332]" />
             <span>Guided setup for new branches &amp; subsidiaries</span>
           </p>
         </div>
@@ -246,11 +246,11 @@ export default function CompAllyFeatures() {
   const activeFeature = features.find((f) => f.id === activeTab) || features[0];
 
   return (
-    <section id="features" className="py-20 md:py-28 bg-[#F8FAFC] border-b border-[#E2E8F0]">
+    <section id="features" className="py-20 md:py-28 bg-[#FFFFFF] border-b border-[#E5E5E5]">
       <div className="wrap">
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="eyebrow text-[#2F5BFF]">Platform Features</span>
-          <h2 className="text-[32px] sm:text-[42px] lg:text-[48px] font-heading font-medium tracking-tight text-[#0B1020] mb-4">
+          <span className="eyebrow text-[#8A2332]">Platform Features</span>
+          <h2 className="text-[32px] sm:text-[42px] lg:text-[48px] font-heading font-medium tracking-tight text-[#1C1A19] mb-4">
             Everything needed to stay ahead of every compliance.
           </h2>
           <p className="text-[16px] sm:text-[17px] leading-[1.65] text-[#555E70]">
@@ -272,11 +272,11 @@ export default function CompAllyFeatures() {
                 whileTap={{ scale: 0.98 }}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full font-medium text-[13.5px] transition-all duration-200 border cursor-pointer ${
                   isActive
-                    ? "bg-[#0B1020] text-white border-[#0B1020] shadow-md ring-2 ring-[#2F5BFF]/30"
-                    : "bg-white text-[#475569] border-[#E2E8F0] hover:border-[#CBD5E1] hover:text-[#0B1020] hover:bg-[#F8FAFC]"
+                    ? "bg-[#1C1A19] text-white border-[#1C1A19] shadow-md ring-2 ring-[#8A2332]/30"
+                    : "bg-white text-[#475569] border-[#E5E5E5] hover:border-[#D4D4D8] hover:text-[#1C1A19] hover:bg-[#FFFFFF]"
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? "text-[#38BDF8]" : feat.color}`} />
+                <Icon className={`w-4 h-4 ${isActive ? "text-[#E6687A]" : feat.color}`} />
                 <span>{feat.title}</span>
               </motion.button>
             );
@@ -284,7 +284,7 @@ export default function CompAllyFeatures() {
         </div>
 
         {/* Active Feature Showcase Stage */}
-        <div className="max-w-5xl mx-auto bg-white rounded-3xl p-6 sm:p-10 border border-[#E2E8F0] shadow-sm">
+        <div className="max-w-5xl mx-auto bg-white rounded-3xl p-6 sm:p-10 border border-[#E5E5E5] shadow-sm">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeFeature.id}
@@ -296,11 +296,7 @@ export default function CompAllyFeatures() {
             >
               {/* Left Column: Feature Details */}
               <div className="lg:col-span-6 space-y-5 text-left">
-                <span className="inline-block text-[11.5px] font-bold uppercase tracking-wider text-[#2F5BFF] bg-[#2F5BFF]/10 px-3 py-1 rounded-full border border-[#2F5BFF]/20">
-                  {activeFeature.tag}
-                </span>
-
-                <h3 className="text-[26px] sm:text-[32px] font-heading font-medium tracking-tight text-[#0B1020] leading-snug">
+                <h3 className="text-[26px] sm:text-[32px] font-heading font-medium tracking-tight text-[#1C1A19] leading-snug">
                   {activeFeature.title}
                 </h3>
 
@@ -311,7 +307,7 @@ export default function CompAllyFeatures() {
                 <ul className="space-y-3 pt-2 list-none p-0 m-0">
                   {activeFeature.bullets.map((bullet, idx) => (
                     <li key={idx} className="flex items-start gap-3 text-[14px] text-[#262C3C]">
-                      <CheckCircle2 className="w-4.5 h-4.5 text-[#2F5BFF] mt-0.5 shrink-0" />
+                      <CheckCircle2 className="w-4.5 h-4.5 text-[#8A2332] mt-0.5 shrink-0" />
                       <span>{bullet}</span>
                     </li>
                   ))}
@@ -319,7 +315,7 @@ export default function CompAllyFeatures() {
               </div>
 
               {/* Right Column: Live Mockup Preview */}
-              <div className="lg:col-span-6 bg-[#F8FAFC] rounded-2xl p-6 border border-[#E2E8F0] shadow-xs">
+              <div className="lg:col-span-6 bg-[#FFFFFF] rounded-2xl p-6 border border-[#E5E5E5] shadow-xs">
                 {activeFeature.preview}
               </div>
             </motion.div>

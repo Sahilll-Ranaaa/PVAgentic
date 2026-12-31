@@ -6,11 +6,11 @@ import { CheckCircle2, ArrowRight } from "lucide-react";
 
 export default function PayAllyIntegrations() {
   return (
-    <section id="integrations" className="py-20 md:py-28 bg-[#FFFFFF] border-b border-[#E2E8F0] font-sans">
+    <section id="integrations" className="py-20 md:py-28 bg-[#FFFFFF] border-b border-[#E5E5E5] font-sans">
       <div className="wrap">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left Card Visual - Tree Diagram with Logo Cards */}
-          <div className="lg:col-span-6 bg-slate-50/90 sm:bg-sky-50/70 rounded-3xl p-6 sm:p-8 border border-sky-100 relative overflow-hidden flex flex-col items-center justify-between h-[380px] min-h-[380px] shadow-sm">
+          <div className="lg:col-span-6 bg-[#F7F7F8]/90 sm:bg-sky-50/70 rounded-3xl p-6 sm:p-8 border border-sky-100 relative overflow-hidden flex flex-col items-center justify-between h-[380px] min-h-[380px] shadow-sm">
           {/* Concentric Background Circles */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-30">
             <div className="w-64 h-64 rounded-full border border-sky-200/80" />
@@ -117,7 +117,7 @@ export default function PayAllyIntegrations() {
 
             {/* Middle Row: Pay-Ally (Central Hero Node) */}
             <div className="flex items-center justify-center w-full my-auto">
-              <div className="bg-white rounded-2xl px-6 py-2.5 shadow-xl border-2 border-[#2F5BFF] flex items-center justify-center ring-4 ring-[#2F5BFF]/15 hover:scale-105 transition-transform cursor-pointer h-[54px] min-w-[170px]">
+              <div className="bg-white rounded-2xl px-6 py-2.5 shadow-xl border-2 border-[#8A2332] flex items-center justify-center ring-4 ring-[#8A2332]/15 hover:scale-105 transition-transform cursor-pointer h-[54px] min-w-[170px]">
                 <Image
                   src="/Logo/Pay-Ally Logo.png"
                   alt="Pay-Ally Logo"
@@ -147,8 +147,8 @@ export default function PayAllyIntegrations() {
 
         {/* Right Content Column */}
         <div className="lg:col-span-6 space-y-5 text-left">
-          <span className="eyebrow text-[#2F5BFF]">Connected Ecosystem</span>
-          <h2 className="text-[28px] sm:text-[36px] lg:text-[40px] font-heading font-medium tracking-tight text-[#0B1020] leading-[1.18]">
+          <span className="eyebrow text-[#8A2332]">Connected Ecosystem</span>
+          <h2 className="text-[28px] sm:text-[36px] lg:text-[40px] font-heading font-medium tracking-tight text-[#1C1A19] leading-[1.18]">
             Real-Time ERP and Banking Integrations
           </h2>
 
@@ -176,7 +176,7 @@ export default function PayAllyIntegrations() {
           <div className="pt-2">
             <a
               href="#demo"
-              className="btn pri inline-flex items-center gap-2 px-7 py-3.5 text-[15px] font-semibold text-white bg-[#2F5BFF] hover:bg-[#1d45e0] rounded-xl shadow-md shadow-[#2F5BFF]/25 hover:shadow-lg hover:shadow-[#2F5BFF]/35 hover:-translate-y-0.5 transition-all group cursor-pointer"
+              className="btn pri inline-flex items-center gap-2 px-7 py-3.5 text-[15px] font-semibold text-white bg-[#8A2332] hover:bg-[#1d45e0] rounded-xl shadow-md shadow-[#8A2332]/25 hover:shadow-lg hover:shadow-[#8A2332]/35 hover:-translate-y-0.5 transition-all group cursor-pointer"
             >
               <span>Book a Demo</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

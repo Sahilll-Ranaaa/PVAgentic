@@ -30,7 +30,7 @@ const features = [
     title: "Smart Insights",
     tag: "Real-Time Risk Prevention",
     icon: Sparkles,
-    color: "text-[#2F5BFF]",
+    color: "text-[#8A2332]",
     desc: "Autonomous anomaly scoring and risk detection before payment execution. Detect duplicate bank accounts, unverified GSTINs, and non-compliant MSME vendor claims before a single rupee leaves the account.",
     bullets: [
       "Duplicate bank IFSC and account detection across vendor masters",
@@ -128,7 +128,7 @@ const features = [
     title: "ERP & Bank Links",
     tag: "Bidirectional Integration",
     icon: RefreshCw,
-    color: "text-[#2F5BFF]",
+    color: "text-[#8A2332]",
     desc: "Connect seamlessly to your ERP and your corporate banks. Push cleared payments directly to bank payment gateways and synchronize accounting vouchers without manual re-keying.",
     bullets: [
       "Ready connectors for SAP (S/4HANA & ECC), Oracle, NetSuite, Tally & Zoho",
@@ -146,12 +146,12 @@ export default function PayAllyFeatures() {
   return (
     <section
       id="features"
-      className="py-20 md:py-28 bg-[#F8FAFC] border-b border-[#E2E8F0]"
+      className="py-20 md:py-28 bg-[#FFFFFF] border-b border-[#E5E5E5]"
     >
       <div className="wrap">
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="eyebrow text-[#2F5BFF]">Platform Capabilities</span>
-          <h2 className="text-[32px] sm:text-[42px] lg:text-[48px] font-heading font-medium tracking-tight text-[#0B1020] mb-4">
+          <span className="eyebrow text-[#8A2332]">Platform Capabilities</span>
+          <h2 className="text-[32px] sm:text-[42px] lg:text-[48px] font-heading font-medium tracking-tight text-[#1C1A19] mb-4">
             Everything your finance &amp; procurement teams need.
           </h2>
           <p className="text-[16px] sm:text-[17px] leading-[1.65] text-[#555E70]">
@@ -174,13 +174,13 @@ export default function PayAllyFeatures() {
                 whileTap={{ scale: 0.98 }}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full font-medium text-[13.5px] transition-all duration-200 border cursor-pointer ${
                   isActive
-                    ? "bg-[#0B1020] text-white border-[#0B1020] shadow-md ring-2 ring-[#2F5BFF]/30"
-                    : "bg-white text-[#475569] border-[#E2E8F0] hover:border-[#CBD5E1] hover:text-[#0B1020] hover:bg-[#F8FAFC]"
+                    ? "bg-[#1C1A19] text-white border-[#1C1A19] shadow-md ring-2 ring-[#8A2332]/30"
+                    : "bg-white text-[#475569] border-[#E5E5E5] hover:border-[#D4D4D8] hover:text-[#1C1A19] hover:bg-[#FFFFFF]"
                 }`}
               >
                 <Icon
                   className={`w-4 h-4 ${
-                    isActive ? "text-[#38BDF8]" : feat.color
+                    isActive ? "text-[#E6687A]" : feat.color
                   }`}
                 />
                 <span>{feat.title}</span>
@@ -190,7 +190,7 @@ export default function PayAllyFeatures() {
         </div>
 
         {/* Active Feature Showcase Stage */}
-        <div className="max-w-5xl mx-auto bg-white rounded-3xl p-6 sm:p-10 border border-[#E2E8F0] shadow-sm">
+        <div className="max-w-5xl mx-auto bg-white rounded-3xl p-6 sm:p-10 border border-[#E5E5E5] shadow-sm">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeFeature.id}
@@ -202,11 +202,7 @@ export default function PayAllyFeatures() {
             >
               {/* Left Column: Feature Details */}
               <div className="lg:col-span-6 space-y-5 text-left">
-                <span className="inline-block text-[11.5px] font-bold uppercase tracking-wider text-[#2F5BFF] bg-[#2F5BFF]/10 px-3 py-1 rounded-full border border-[#2F5BFF]/20">
-                  {activeFeature.tag}
-                </span>
-
-                <h3 className="text-[26px] sm:text-[32px] font-heading font-medium tracking-tight text-[#0B1020] leading-snug">
+                <h3 className="text-[26px] sm:text-[32px] font-heading font-medium tracking-tight text-[#1C1A19] leading-snug">
                   {activeFeature.title}
                 </h3>
 
@@ -220,7 +216,7 @@ export default function PayAllyFeatures() {
                       key={idx}
                       className="flex items-start gap-3 text-[14px] text-[#262C3C]"
                     >
-                      <CheckCircle2 className="w-4.5 h-4.5 text-[#2F5BFF] mt-0.5 shrink-0" />
+                      <CheckCircle2 className="w-4.5 h-4.5 text-[#8A2332] mt-0.5 shrink-0" />
                       <span>{bullet}</span>
                     </li>
                   ))}
@@ -228,7 +224,7 @@ export default function PayAllyFeatures() {
               </div>
 
               {/* Right Column: Interactive Preview */}
-              <div className="lg:col-span-6 bg-[#F8FAFC] rounded-2xl p-4 sm:p-5 border border-[#E2E8F0] shadow-xs">
+              <div className="lg:col-span-6 bg-[#FFFFFF] rounded-2xl p-4 sm:p-5 border border-[#E5E5E5] shadow-xs">
                 {activeFeature.preview}
               </div>
             </motion.div>

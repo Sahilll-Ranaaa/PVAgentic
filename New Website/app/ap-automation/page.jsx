@@ -8,7 +8,7 @@ import ProductDemo from "@/components/product-sections/ProductDemo";
 import { apAutomationData } from "@/data/products/apAutomation";
 
 export const metadata = {
-  title: "AP automation | Effortless AI Accounts Payable | The PV Hub",
+  title: "AP automation | Effortless AI Accounts Payable | PVAdvisory",
   description:
     "Automated invoice ingestion, neural AI OCR reading, sub-second 3-way matching, and direct bank payout settlement for finance teams.",
 };

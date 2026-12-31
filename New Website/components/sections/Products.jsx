@@ -150,23 +150,23 @@ function ProductIcon({ id, className = "w-[18px] h-[18px]" }) {
 // Distinct brand color pairings and mockup canvas themes for each product
 const productTheme = {
   "pay-ally": {
-    activeBg: "bg-[#EFF6FF]",
-    activeText: "text-[#2563EB]",
-    accentBar: "bg-[#2563EB]",
-    activeChevron: "text-[#2563EB]",
-    canvasBg: "from-[#F8FAFC] to-[#EEF4FF] border-[#DFE6F2]",
-    badgeBg: "bg-[#EEF2FF] text-[#2563EB]",
-    collabTag: "bg-white border border-[#CBD5E1] text-[#0F172A] shadow-xs",
-    tagIcon: "text-[#2563EB]",
+    activeBg: "bg-[#FDF2F4]",
+    activeText: "text-[#8A2332]",
+    accentBar: "bg-[#8A2332]",
+    activeChevron: "text-[#8A2332]",
+    canvasBg: "from-[#FAF7F7] to-[#FDF2F4] border-[#E5E5E5]",
+    badgeBg: "bg-[#FDF2F4] text-[#8A2332]",
+    collabTag: "bg-white border border-[#D4D4D8] text-[#262321] shadow-xs",
+    tagIcon: "text-[#8A2332]",
   },
   vendor: {
-    activeBg: "bg-[#EEF2FF]",
+    activeBg: "bg-[#FDF2F4]",
     activeText: "text-[#4F46E5]",
     accentBar: "bg-[#4F46E5]",
     activeChevron: "text-[#4F46E5]",
-    canvasBg: "from-[#F8FAFC] to-[#EEF2FF] border-[#E0E7FF]",
-    badgeBg: "bg-[#EEF2FF] text-[#4F46E5]",
-    collabTag: "bg-white border border-[#CBD5E1] text-[#0F172A] shadow-xs",
+    canvasBg: "from-[#FAF7F7] to-[#FDF2F4] border-[#E5E5E5]",
+    badgeBg: "bg-[#FDF2F4] text-[#4F46E5]",
+    collabTag: "bg-white border border-[#D4D4D8] text-[#262321] shadow-xs",
     tagIcon: "text-[#4F46E5]",
   },
   ap: {
@@ -176,7 +176,7 @@ const productTheme = {
     activeChevron: "text-[#E11D48]",
     canvasBg: "from-[#FFF8F8] to-[#FFE4E6] border-[#FECDD3]",
     badgeBg: "bg-[#FFF1F2] text-[#E11D48]",
-    collabTag: "bg-white border border-[#CBD5E1] text-[#0F172A] shadow-xs",
+    collabTag: "bg-white border border-[#D4D4D8] text-[#262321] shadow-xs",
     tagIcon: "text-[#E11D48]",
   },
   expense: {
@@ -186,7 +186,7 @@ const productTheme = {
     activeChevron: "text-[#D97706]",
     canvasBg: "from-[#FFFCF3] to-[#FEF3C7] border-[#FDE68A]",
     badgeBg: "bg-[#FFFBEB] text-[#D97706]",
-    collabTag: "bg-white border border-[#CBD5E1] text-[#0F172A] shadow-xs",
+    collabTag: "bg-white border border-[#D4D4D8] text-[#262321] shadow-xs",
     tagIcon: "text-[#D97706]",
   },
   "comp-ally": {
@@ -196,7 +196,7 @@ const productTheme = {
     activeChevron: "text-[#059669]",
     canvasBg: "from-[#F4FDF8] to-[#D1FAE5] border-[#A7F3D0]",
     badgeBg: "bg-[#ECFDF5] text-[#059669]",
-    collabTag: "bg-white border border-[#CBD5E1] text-[#0F172A] shadow-xs",
+    collabTag: "bg-white border border-[#D4D4D8] text-[#262321] shadow-xs",
     tagIcon: "text-[#059669]",
   },
   "fam-ally": {
@@ -206,7 +206,7 @@ const productTheme = {
     activeChevron: "text-[#7C3AED]",
     canvasBg: "from-[#FAF7FF] to-[#EDE9FE] border-[#DDD6FE]",
     badgeBg: "bg-[#F5F3FF] text-[#7C3AED]",
-    collabTag: "bg-white border border-[#CBD5E1] text-[#0F172A] shadow-xs",
+    collabTag: "bg-white border border-[#D4D4D8] text-[#262321] shadow-xs",
     tagIcon: "text-[#7C3AED]",
   },
   task: {
@@ -216,7 +216,7 @@ const productTheme = {
     activeChevron: "text-[#0891B2]",
     canvasBg: "from-[#F2FEFF] to-[#CCFBF1] border-[#99F6E4]",
     badgeBg: "bg-[#ECFEFF] text-[#0891B2]",
-    collabTag: "bg-white border border-[#CBD5E1] text-[#0F172A] shadow-xs",
+    collabTag: "bg-white border border-[#D4D4D8] text-[#262321] shadow-xs",
     tagIcon: "text-[#0891B2]",
   },
   crm: {
@@ -226,7 +226,7 @@ const productTheme = {
     activeChevron: "text-[#DB2777]",
     canvasBg: "from-[#FDF4F9] to-[#FCE7F3] border-[#FBCFE8]",
     badgeBg: "bg-[#FDF2F8] text-[#DB2777]",
-    collabTag: "bg-white border border-[#CBD5E1] text-[#0F172A] shadow-xs",
+    collabTag: "bg-white border border-[#D4D4D8] text-[#262321] shadow-xs",
     tagIcon: "text-[#DB2777]",
   },
 };
@@ -276,7 +276,7 @@ export default function Products() {
   };
 
   return (
-    <section id="products" className="pt-20 md:pt-28 pb-12 md:pb-16 bg-[#F5F5F5]">
+    <section id="products" className="pt-20 md:pt-28 pb-12 md:pb-16 bg-[#FFFFFF]">
       <div className="wrap">
         {/* Section Header */}
         <motion.div
@@ -287,7 +287,7 @@ export default function Products() {
           transition={{ duration: 0.6 }}
         >
           <span className="eyebrow">Products &amp; solutions</span>
-          <h2 className="text-[34px] sm:text-[44px] lg:text-[52px] font-heading font-medium tracking-tight text-[#0B1020] mb-4">
+          <h2 className="text-[34px] sm:text-[44px] lg:text-[52px] font-heading font-medium tracking-tight text-[#1C1A19] mb-4">
             What we offer
           </h2>
           <p className="text-[17px] md:text-[18px] leading-[1.6] text-[#4B5364] max-w-[620px]">
@@ -300,17 +300,14 @@ export default function Products() {
         <div className="grid grid-cols-1 lg:grid-cols-[350px_1fr] gap-8 items-start">
           {/* Left: Scalable Product Names Navigation Grouped in 3 Suites */}
           <nav
-            className="flex flex-col bg-[#F8FAFD] border border-[#E2E8F0] rounded-[20px] p-3 shadow-[0_4px_20px_-8px_rgba(11,16,32,0.04)] lg:sticky lg:top-[100px]"
+            className="flex flex-col bg-[#FFFFFF] border border-[#E5E5E5] rounded-[20px] p-3 shadow-[0_4px_20px_-8px_rgba(11,16,32,0.04)] lg:sticky lg:top-[100px]"
             role="tablist"
             aria-label="Enterprise Products"
           >
-            {/* Header: Suite Count */}
+            {/* Header: Suite Label */}
             <div className="flex items-center justify-between px-2.5 pt-1.5 pb-3 border-b border-[#EBF0F7] mb-1.5 shrink-0">
               <span className="text-[11px] font-bold tracking-[0.08em] uppercase text-[#64748B]">
                 Enterprise Suite
-              </span>
-              <span className="text-[11px] font-semibold text-[#2F5BFF] bg-[#EEF2FF] px-2.5 py-0.5 rounded-full">
-                {productsData.length} Products
               </span>
             </div>
 
@@ -351,8 +348,8 @@ export default function Products() {
                           onKeyDown={(e) => handleKeyDown(e, globalIdx)}
                           className={`flex items-center gap-3 p-2.5 rounded-xl text-left transition-all duration-200 relative overflow-hidden outline-none w-full ${
                             isActive
-                              ? "bg-white border border-[#D8E2F0] shadow-[0_8px_22px_-4px_rgba(47,91,255,0.14),0_2px_6px_-1px_rgba(0,0,0,0.04)] translate-x-1"
-                              : "bg-transparent border border-transparent hover:bg-white hover:border-[#E2E8F0] hover:translate-x-0.5 text-[#0B1020]"
+                              ? "bg-white border border-[#D8E2F0] shadow-[0_8px_22px_-4px_rgba(138,35,50,0.14),0_2px_6px_-1px_rgba(0,0,0,0.04)] translate-x-1"
+                              : "bg-transparent border border-transparent hover:bg-white hover:border-[#E5E5E5] hover:translate-x-0.5 text-[#1C1A19]"
                           }`}
                         >
                           {/* Smooth sliding left active accent indicator */}
@@ -364,19 +361,8 @@ export default function Products() {
                             />
                           )}
 
-                          {/* Icon Container */}
-                          <div
-                            className={`w-9 h-9 rounded-lg grid place-items-center shrink-0 transition-all duration-200 ${
-                              isActive
-                                ? `${theme.activeBg} ${theme.activeText} scale-105 shadow-sm`
-                                : "bg-neutral-100 text-[#64748B] hover:bg-neutral-200/60 hover:text-[#475569]"
-                            }`}
-                          >
-                            <ProductIcon id={prod.id} className="w-[18px] h-[18px]" />
-                          </div>
-
-                          <div className="flex-1 min-w-0">
-                            <strong className="block text-[14px] font-semibold text-[#0B1020] truncate">
+                          <div className="flex-1 min-w-0 pl-1.5">
+                            <strong className="block text-[14px] font-semibold text-[#1C1A19] truncate">
                               {prod.name}
                             </strong>
                             <span className="block text-[11.5px] text-[#64748B] truncate">
@@ -401,7 +387,7 @@ export default function Products() {
           </nav>
 
           {/* Right: Active Product Viewport with AnimatePresence */}
-          <div className="bg-white border border-[#E2E8F0] rounded-[20px] p-6 sm:p-7 lg:p-8 shadow-[0_16px_36px_-16px_rgba(11,16,32,0.08)] overflow-hidden w-full">
+          <div className="bg-white border border-[#E5E5E5] rounded-[20px] p-6 sm:p-7 lg:p-8 shadow-[0_16px_36px_-16px_rgba(11,16,32,0.08)] overflow-hidden w-full">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeTab}
@@ -413,13 +399,7 @@ export default function Products() {
               >
                 {/* Product Info */}
                 <div className="flex flex-col">
-                  <span
-                    className={`inline-block text-[11.5px] font-bold uppercase tracking-[0.05em] ${activeTheme.badgeBg} px-3 py-1 rounded-full w-fit mb-3`}
-                  >
-                    {currentProduct.badge}
-                  </span>
-
-                  <h3 className="text-[21px] sm:text-[24px] font-heading font-semibold text-[#0B1020] leading-[1.25] mb-3">
+                  <h3 className="text-[21px] sm:text-[24px] font-heading font-semibold text-[#1C1A19] leading-[1.25] mb-3">
                     {currentProduct.title}
                   </h3>
 
@@ -435,7 +415,7 @@ export default function Products() {
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ delay: cIdx * 0.04, duration: 0.2 }}
-                        className="inline-flex items-center gap-2 text-[12.5px] font-medium text-[#2D3748] bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1.5 rounded-lg"
+                        className="inline-flex items-center gap-2 text-[12.5px] font-medium text-[#2D3748] bg-[#FFFFFF] border border-[#E5E5E5] px-3 py-1.5 rounded-lg"
                       >
                         <ShieldCheck className={`w-3.5 h-3.5 ${activeTheme.tagIcon} shrink-0`} />
                         <span>{chip}</span>
@@ -477,10 +457,10 @@ export default function Products() {
 
                   {/* Mockup Card Window */}
                   <motion.div
-                    className="w-full max-w-[320px] bg-white border border-[#CBD5E1] rounded-[12px] shadow-[0_12px_28px_-8px_rgba(15,23,42,0.12)] overflow-hidden"
+                    className="w-full max-w-[320px] bg-white border border-[#D4D4D8] rounded-[12px] shadow-[0_12px_28px_-8px_rgba(15,23,42,0.12)] overflow-hidden"
                     whileHover={{ y: -3, transition: { duration: 0.2 } }}
                   >
-                    <div className="bg-[#F8FAFC] border-b border-[#E2E8F0] px-3.5 py-2 flex items-center justify-between">
+                    <div className="bg-[#FFFFFF] border-b border-[#E5E5E5] px-3.5 py-2 flex items-center justify-between">
                       <div className="flex gap-1.5">
                         <span className="w-2 h-2 rounded-full bg-[#EF4444]" />
                         <span className="w-2 h-2 rounded-full bg-[#F59E0B]" />
@@ -507,22 +487,22 @@ export default function Products() {
                             </span>
                           )}
                           {row.type === "tag-info" && (
-                            <span className="bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE] text-[10.5px] font-semibold px-2 py-0.5 rounded">
+                            <span className="bg-[#FDF2F4] text-[#8A2332] border border-[#BFDBFE] text-[10.5px] font-semibold px-2 py-0.5 rounded">
                               {row.value}
                             </span>
                           )}
                           {row.type === "highlight-blue" && (
-                            <span className="font-bold text-[#2F5BFF]">
+                            <span className="font-bold text-[#8A2332]">
                               {row.value}
                             </span>
                           )}
                           {row.type === "highlight-teal" && (
-                            <span className="font-bold text-[#1BB1CB]">
+                            <span className="font-bold text-[#D95367]">
                               {row.value}
                             </span>
                           )}
                           {row.type === "text" && (
-                            <span className="font-semibold text-[#0B1020]">
+                            <span className="font-semibold text-[#1C1A19]">
                               {row.value}
                             </span>
                           )}
@@ -533,7 +513,7 @@ export default function Products() {
 
                   {/* Floating Integration Badge */}
                   <motion.div
-                    className="absolute bottom-3.5 right-3.5 z-10 flex items-center gap-1.5 bg-white border border-[#CBD5E1] text-[#0F172A] text-[10.5px] font-semibold px-2.5 py-1 rounded-full shadow-md"
+                    className="absolute bottom-3.5 right-3.5 z-10 flex items-center gap-1.5 bg-white border border-[#D4D4D8] text-[#262321] text-[10.5px] font-semibold px-2.5 py-1 rounded-full shadow-md"
                     animate={{ y: [0, 3, 0] }}
                     transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
                   >

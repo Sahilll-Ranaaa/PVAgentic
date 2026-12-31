@@ -9,7 +9,7 @@ import PayAllyPricing from "@/components/pay-ally/PayAllyPricing";
 import PayAllyDemo from "@/components/pay-ally/PayAllyDemo";
 
 export const metadata = {
-  title: "Pay-Ally | Realtime Audit-Ready Procure-to-Pay Platform | The PV Hub",
+  title: "Pay-Ally | Realtime Audit-Ready Procure-to-Pay Platform | PVAdvisory",
   description:
     "India's first real-time audit ready Procure-to-Pay platform. Eliminate payment leakage, automate 3-way matching, and enforce pre-disbursement compliance with Pay-Ally.",
 };

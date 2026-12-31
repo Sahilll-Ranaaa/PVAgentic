@@ -71,7 +71,7 @@ const itemVariants = {
 export default function Stats() {
   return (
     <motion.section
-      className="dk bg-[#04070F] text-white pt-14 pb-24 md:pb-28 overflow-hidden"
+      className="bg-[#000000] text-white pt-14 pb-24 md:pb-28 overflow-hidden"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.2 }}
@@ -82,7 +82,7 @@ export default function Stats() {
           variants={itemVariants}
           className="mb-14 text-[28px] md:text-[38px] font-heading font-medium tracking-tight"
         >
-          The PV Hub in numbers
+          We are in Numbers
         </motion.h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0">
@@ -91,7 +91,7 @@ export default function Stats() {
               key={idx}
               variants={itemVariants}
               whileHover={{ y: -3, transition: { duration: 0.2 } }}
-              className="lg:border-l border-[#2A2F3B] px-0 lg:px-9 min-h-[130px] flex flex-col justify-center"
+              className="lg:border-l border-[#222222] px-0 lg:px-9 min-h-[130px] flex flex-col justify-center"
             >
               <div className="font-heading font-medium text-[44px] sm:text-[52px] lg:text-[62px] leading-none tracking-[-0.04em] mb-3 text-white">
                 {stat.prefix && (

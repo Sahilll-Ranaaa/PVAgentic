@@ -1,187 +1,125 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
-import {
-  PackageCheck,
-  Cloud,
-  Users,
-  Sparkles,
-  ShieldCheck,
-} from "lucide-react";
-import { motion } from "framer-motion";
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.05,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.55,
-      ease: [0.16, 1, 0.3, 1],
-    },
-  },
-};
-
-const badges = [
-  { text: "Ready-made products, tailored to you", icon: PackageCheck },
-  { text: "Cloud-based, access anywhere", icon: Cloud },
-  { text: "Built for finance and operations teams", icon: Users },
-  { text: "AI-powered automation", icon: Sparkles },
-  { text: "ISO certified", icon: ShieldCheck },
-];
+import { useRef, useState } from "react";
+import { ArrowRight } from "lucide-react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { HeroAmbientCanvas } from "./HeroOrbitVisual";
 
 export default function Hero() {
+  const sectionRef = useRef(null);
+  const [ripple, setRipple] = useState(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  // Smooth Accenture-inspired split exit on scroll
+  const leftX = useTransform(scrollYProgress, [0, 1], [0, -56]);
+  const rightX = useTransform(scrollYProgress, [0, 1], [0, 56]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0.12]);
+
+  const handleHeroClick = (e) => {
+    setRipple({ x: e.clientX, y: e.clientY, id: Date.now() });
+  };
+
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
-    <section className="dk bg-[#04070F] text-white min-h-[calc(100vh-88px)] flex flex-col justify-center py-16 md:py-20 relative overflow-hidden">
-      <div className="wrap grid grid-cols-1 lg:grid-cols-[1.12fr_0.88fr] gap-12 items-center">
-        {/* Left Column */}
-        <motion.div
-          className="flex flex-col items-start"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          {/* Small Label */}
-          <motion.div variants={itemVariants} className="mb-4">
-            <span className="inline-flex items-center gap-2 text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.08em] text-[#1BB1CB] bg-[#1BB1CB]/10 border border-[#1BB1CB]/25 px-3.5 py-1.5 rounded-full">
-              Business applications, AI and process automation
-            </span>
-          </motion.div>
+    <section
+      ref={sectionRef}
+      onClick={handleHeroClick}
+      className="bg-[#000000] text-white min-h-[calc(100vh-92px)] flex flex-col justify-center py-20 md:py-28 relative overflow-hidden cursor-default"
+    >
+      {/* Sculptural 3D Flowing Particle-Ribbon Wave Background */}
+      <HeroAmbientCanvas externalRipple={ripple} />
 
-          {/* Heading */}
-          <motion.h1
-            variants={itemVariants}
-            className="text-[34px] sm:text-[44px] lg:text-[52px] font-medium tracking-[-0.035em] leading-[1.18] text-white mb-5 font-heading"
-          >
-            Technology built around the{" "}
-            <span className="ai-gradient">way your business works.</span>
-          </motion.h1>
+      {/* Subtle Bottom Seamless Fade into Pure Black Stats Band */}
+      <div
+        className="absolute inset-x-0 bottom-0 h-28 pointer-events-none z-0"
+        style={{
+          background:
+            "linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000000 100%)",
+        }}
+        aria-hidden="true"
+      />
 
-          {/* Text Description */}
-          <motion.p
-            variants={itemVariants}
-            className="max-w-[580px] text-[15.5px] sm:text-[16.5px] leading-[1.65] text-[#C4C9D6] mb-7"
-          >
-            Ready-to-use software solutions for Procure-to-Pay, Expense Management,
-            Compliance and Asset Management, complemented by AI-powered solutions
-            and custom automation tailored to your unique business processes.
-            Each solution works independently, allowing you to start with what
-            you need and seamlessly expand as your business evolves.
-          </motion.p>
-
-          {/* Badges List (2 Columns on tablet+, 1 Column on mobile) */}
-          <motion.ul
-            variants={itemVariants}
-            className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 p-0 m-0 mb-9 list-none w-full max-w-[620px]"
-          >
-            {badges.map((badge, idx) => {
-              const Icon = badge.icon;
-              return (
-                <motion.li
-                  key={idx}
-                  className="flex items-center gap-3 text-[14.5px] text-[#E1E4EC]"
-                  whileHover={{ x: 4, transition: { duration: 0.2 } }}
-                >
-                  <Icon className="w-[18px] h-[18px] text-[#1BB1CB] shrink-0" />
-                  <span>{badge.text}</span>
-                </motion.li>
-              );
-            })}
-          </motion.ul>
-
-          {/* Action Buttons */}
-          <motion.div
-            variants={itemVariants}
-            className="flex flex-wrap items-center gap-4 w-full sm:w-auto"
-          >
-            <motion.div
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.98 }}
-              className="w-full sm:w-auto"
+      <motion.div
+        style={{ opacity: contentOpacity }}
+        className="wrap relative z-10 grid grid-cols-1 lg:grid-cols-[1.22fr_0.78fr] gap-12 lg:gap-16 items-center"
+      >
+        {/* Left Column: Commanding Split-Line Headline */}
+        <motion.div style={{ x: leftX }} className="flex flex-col items-start">
+          <h1 className="text-[42px] sm:text-[54px] lg:text-[66px] xl:text-[72px] font-heading font-semibold tracking-[-0.035em] leading-[1.08] text-white m-0">
+            <motion.span
+              initial={{ opacity: 0, x: 26 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              className="block"
             >
-              <Link
-                href="#contact"
-                className="btn wh w-full sm:w-auto text-center block"
-              >
-                Discuss a Business Challenge
-              </Link>
-            </motion.div>
-            <motion.div
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.98 }}
-              className="w-full sm:w-auto"
+              Technology built around
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0, x: -26 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.75, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="block"
             >
-              <Link
-                href="#products"
-                className="btn out w-full sm:w-auto text-center block"
-              >
-                Explore Our Solutions
-              </Link>
-            </motion.div>
-          </motion.div>
+              the{" "}
+              <span className="text-[#8A2332]">way your business works.</span>
+            </motion.span>
+          </h1>
         </motion.div>
 
-        {/* Right Column: Visual Graphic with Radial Blur & Floating Animation */}
-        <div className="relative flex items-center justify-center">
-          {/* Animated Radial Glow Pulse */}
-          <motion.div
-            className="absolute -inset-8 pointer-events-none filter blur-[40px] z-0"
-            style={{
-              background:
-                "radial-gradient(circle at 50% 50%, rgba(47,91,255,0.28), rgba(6,182,212,0.16) 45%, transparent 72%)",
-            }}
-            animate={{
-              scale: [1, 1.08, 1],
-              opacity: [0.7, 1, 0.7],
-            }}
-            transition={{
-              repeat: Infinity,
-              duration: 5,
-              ease: "easeInOut",
-            }}
-            aria-hidden="true"
-          />
+        {/* Right Column: Clean Editorial Statement & Pill CTAs */}
+        <motion.div
+          style={{ x: rightX }}
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col items-start max-w-[460px] lg:justify-self-end"
+        >
+          {/* Accent Bar */}
+          <span className="block w-11 h-[4px] bg-[#8A2332] mb-5" />
 
-          {/* Floating Card Container */}
-          <motion.div
-            className="relative z-10 w-full max-w-[580px] rounded-[18px] overflow-hidden shadow-[0_20px_50px_-12px_rgba(0,0,0,0.5)]"
-            animate={{
-              y: [0, -10, 0],
-            }}
-            transition={{
-              repeat: Infinity,
-              duration: 5.5,
-              ease: "easeInOut",
-            }}
-            whileHover={{
-              y: -14,
-              scale: 1.015,
-              transition: { duration: 0.3 },
-            }}
-          >
-            <Image
-              src="/hero-tools-ecosystem.svg"
-              alt="The PV Hub Connected Enterprise Tools Ecosystem"
-              width={760}
-              height={600}
-              className="w-full h-auto block"
-              priority
-            />
-          </motion.div>
-        </div>
-      </div>
+          <h2 className="text-[20px] sm:text-[22px] font-heading font-semibold text-white tracking-[-0.015em] mb-3">
+            Built for real enterprise operations
+          </h2>
+
+          <p className="text-[15.5px] sm:text-[16.5px] leading-[1.68] text-[#C8CCD6] mb-8 font-normal">
+            Enterprise finance platforms, intelligent automation, and advisory
+            solutions tailored around how your teams actually work.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3.5 w-full sm:w-auto">
+            <motion.button
+              type="button"
+              onClick={() => scrollToSection("products")}
+              whileHover={{ scale: 1.025 }}
+              whileTap={{ scale: 0.97 }}
+              className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#8A2332] hover:bg-[#A1293B] text-white px-7 py-3.5 text-[15px] font-medium transition-colors shadow-[0_10px_28px_-6px_rgba(138,35,50,0.65)] w-full sm:w-auto cursor-pointer"
+            >
+              <span>Explore Our Solutions</span>
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+            </motion.button>
+
+            <motion.button
+              type="button"
+              onClick={() => scrollToSection("contact")}
+              whileHover={{ scale: 1.025 }}
+              whileTap={{ scale: 0.97 }}
+              className="inline-flex items-center justify-center rounded-full border border-white/25 hover:border-white/75 hover:bg-white/[0.06] text-white px-6 py-3.5 text-[15px] font-medium transition-colors w-full sm:w-auto cursor-pointer"
+            >
+              Contact Us
+            </motion.button>
+          </div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 }

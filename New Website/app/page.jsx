@@ -2,12 +2,11 @@
 
 import Hero from "@/components/sections/Hero";
 import Stats from "@/components/sections/Stats";
+import ClientsRibbon from "@/components/sections/ClientsRibbon";
 import Products from "@/components/sections/Products";
-import AiIntelligentAutomation from "@/components/sections/AiIntelligentAutomation";
 import CustomTechnology from "@/components/sections/CustomTechnology";
-import AiArchitecture from "@/components/sections/AiArchitecture";
 import WhyWorkWithUs from "@/components/sections/WhyWorkWithUs";
-import SelectedWork from "@/components/sections/SelectedWork";
+import AdvisoryServices from "@/components/sections/AdvisoryServices";
 import Implementation from "@/components/sections/Implementation";
 import About from "@/components/sections/About";
 import Faq from "@/components/sections/Faq";
@@ -18,15 +17,14 @@ export default function Home() {
     <>
       <Hero />
       <Stats />
+      <ClientsRibbon />
       <Products />
-      <AiIntelligentAutomation />
-      <CustomTechnology />
-      <AiArchitecture />
-      <WhyWorkWithUs />
-      <SelectedWork />
-      <Implementation />
-      <About />
-      <Faq />
+      <CustomTechnology bgClass="bg-[#F6F6F7]" />
+      <WhyWorkWithUs bgClass="bg-[#FFFFFF]" />
+      <AdvisoryServices bgClass="bg-[#F6F6F7]" />
+      <Implementation bgClass="bg-[#FFFFFF]" />
+      <About bgClass="bg-[#F6F6F7]" />
+      <Faq bgClass="bg-[#FFFFFF]" />
       <Contact />
     </>
   );

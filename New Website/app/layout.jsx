@@ -3,9 +3,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata = {
-  title: "The PV Hub | Business applications, AI and process automation",
+  title: "PVAdvisory | Business applications, AI and process automation",
   description:
-    "Software, AI and automation for finance and operations teams. Talk to The PV Hub. (More to be added)",
+    "Software, AI and automation for finance and operations teams. Talk to PVAdvisory. (More to be added)",
   keywords: [
     "Enterprise AI",
     "Process Automation",
@@ -15,7 +15,7 @@ export const metadata = {
     "Fam-Ally",
     "Financial Operations",
   ],
-  authors: [{ name: "The PV Hub · Panchavaktra Advisory" }],
+  authors: [{ name: "PVAdvisory · Panchavaktra Advisory" }],
   icons: {
     icon: "/favicon.png",
   },
@@ -28,7 +28,7 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#04070F",
+  themeColor: "#1C1A19",
 };
 
 export default function RootLayout({ children }) {
@@ -56,7 +56,7 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-[#F5F5F5] text-[#0B1020] antialiased">
+      <body className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#1C1A19] antialiased">
         <Navbar />
         <main id="top" className="flex-1">
           {children}

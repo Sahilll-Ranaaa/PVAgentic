@@ -42,13 +42,13 @@ const cardVariants = {
   },
 };
 
-export default function AiIntelligentAutomation() {
+export default function AiIntelligentAutomation({ bgClass = "bg-[#FFFFFF]" }) {
   const { eyebrow, heading, intro, solutions } = aiIntelligentAutomationData;
 
   return (
     <section
       id="ai-automation"
-      className="py-16 md:py-24 bg-[#FFFFFF] border-t border-[#E2E8F0]"
+      className={`py-16 md:py-24 ${bgClass} border-t border-[#E5E5E5]`}
     >
       <div className="wrap">
         {/* Section Header */}
@@ -60,7 +60,7 @@ export default function AiIntelligentAutomation() {
           transition={{ duration: 0.5 }}
         >
           <span className="eyebrow">{eyebrow}</span>
-          <h2 className="text-[32px] sm:text-[40px] lg:text-[46px] font-heading font-medium tracking-tight text-[#0B1020] mb-3">
+          <h2 className="text-[32px] sm:text-[40px] lg:text-[46px] font-heading font-medium tracking-tight text-[#1C1A19] mb-3">
             {heading}
           </h2>
           <p className="text-[16px] md:text-[17px] leading-[1.6] text-[#4B5364] max-w-[640px]">
@@ -86,24 +86,21 @@ export default function AiIntelligentAutomation() {
                 key={item.id}
                 variants={cardVariants}
                 whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                className={`${spanClass} bg-white border border-[#E2E6EF] hover:border-[#BACDFF] rounded-xl p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden transition-all duration-200 hover:shadow-[0_10px_24px_-8px_rgba(47,91,255,0.12)] group`}
+                className={`${spanClass} bg-white border border-[#E5E5E5] hover:border-[#E3A7B0] rounded-xl p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden transition-all duration-200 hover:shadow-[0_10px_24px_-8px_rgba(138,35,50,0.12)] group`}
               >
                 {/* Top accent line on hover */}
-                <span className="absolute top-0 left-0 right-0 h-[2.5px] bg-[#2F5BFF] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+                <span className="absolute top-0 left-0 right-0 h-[2.5px] bg-[#8A2332] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
 
                 <div>
-                  {/* Top Bar: Compact Icon + Tag */}
+                  {/* Top Bar: Compact Icon */}
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-9 h-9 rounded-lg bg-[#EEF2FF] text-[#2F5BFF] group-hover:bg-[#2F5BFF] group-hover:text-white grid place-items-center transition-colors duration-200">
+                    <div className="w-9 h-9 rounded-lg bg-[#FDF2F4] text-[#8A2332] group-hover:bg-[#8A2332] group-hover:text-white grid place-items-center transition-colors duration-200">
                       <Icon className="w-4 h-4 transition-transform duration-200 group-hover:scale-105" />
                     </div>
-                    <span className="text-[10.5px] font-bold tracking-[0.04em] text-[#64748B] bg-[#F1F5F9] px-2.5 py-0.5 rounded uppercase">
-                      {item.tag}
-                    </span>
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-[17px] sm:text-[18px] font-heading font-semibold text-[#0B1020] leading-snug mb-2 group-hover:text-[#2F5BFF] transition-colors">
+                  <h3 className="text-[17px] sm:text-[18px] font-heading font-semibold text-[#1C1A19] leading-snug mb-2 group-hover:text-[#8A2332] transition-colors">
                     {item.title}
                   </h3>
 

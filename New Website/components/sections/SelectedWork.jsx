@@ -25,7 +25,7 @@ export default function SelectedWork() {
   return (
     <section
       id="selected-work"
-      className="py-16 md:py-24 bg-[#FFFFFF] border-t border-[#E2E8F0]"
+      className="py-16 md:py-24 bg-[#FFFFFF] border-t border-[#E5E5E5]"
     >
       <div className="wrap">
         {/* Section Header */}
@@ -37,7 +37,7 @@ export default function SelectedWork() {
           transition={{ duration: 0.5 }}
         >
           <span className="eyebrow">Case Studies</span>
-          <h2 className="text-[32px] sm:text-[40px] lg:text-[46px] font-heading font-medium tracking-tight text-[#0B1020] mb-4">
+          <h2 className="text-[32px] sm:text-[40px] lg:text-[46px] font-heading font-medium tracking-tight text-[#1C1A19] mb-4">
             {heading}
           </h2>
           <p className="text-[16px] md:text-[17px] leading-[1.65] text-[#4B5364] max-w-[680px]">
@@ -46,7 +46,7 @@ export default function SelectedWork() {
         </motion.div>
 
         {/* Minimal Interactive Directory / Ledger */}
-        <div className="bg-white border border-[#E2E8F0] rounded-2xl shadow-[0_12px_36px_-16px_rgba(11,16,32,0.06)] overflow-hidden divide-y divide-[#EBF0F8]">
+        <div className="bg-white border border-[#E5E5E5] rounded-2xl shadow-[0_12px_36px_-16px_rgba(11,16,32,0.06)] overflow-hidden divide-y divide-[#EBF0F8]">
           {projects.map((proj, idx) => {
             const isExpanded = expandedId === proj.id;
             const itemNum = String(idx + 1).padStart(2, "0");
@@ -55,7 +55,7 @@ export default function SelectedWork() {
               <div
                 key={proj.id}
                 className={`transition-colors duration-200 ${
-                  isExpanded ? "bg-[#F8FAFD]" : "hover:bg-[#FAFCFF]"
+                  isExpanded ? "bg-[#FFFFFF]" : "hover:bg-[#FFFFFF]"
                 }`}
               >
                 {/* Clickable Row Header */}
@@ -71,15 +71,15 @@ export default function SelectedWork() {
                       {itemNum}
                     </span>
 
-                    <span className="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider text-[#64748B] bg-white border border-[#E2E8F0] px-2.5 py-1 rounded-md shrink-0">
+                    <span className="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider text-[#64748B] bg-white border border-[#E5E5E5] px-2.5 py-1 rounded-md shrink-0">
                       {proj.sector.split("&")[0].trim()}
                     </span>
 
                     <h3
                       className={`text-[16.5px] sm:text-[18px] font-heading font-semibold transition-colors truncate ${
                         isExpanded
-                          ? "text-[#2F5BFF]"
-                          : "text-[#0B1020] group-hover:text-[#2F5BFF]"
+                          ? "text-[#8A2332]"
+                          : "text-[#1C1A19] group-hover:text-[#8A2332]"
                       }`}
                     >
                       {proj.title}
@@ -91,11 +91,11 @@ export default function SelectedWork() {
                     <div
                       className={`inline-flex items-center gap-1.5 text-[12px] sm:text-[13px] font-medium px-3 py-1 rounded-full transition-colors ${
                         isExpanded
-                          ? "bg-[#EEF2FF] border border-[#BFDBFE] text-[#1E40AF]"
-                          : "bg-[#F8FAFC] border border-[#E2E8F0] text-[#475569] group-hover:border-[#CBD5E1] group-hover:text-[#0B1020]"
+                          ? "bg-[#FDF2F4] border border-[#BFDBFE] text-[#1E40AF]"
+                          : "bg-[#FFFFFF] border border-[#E5E5E5] text-[#475569] group-hover:border-[#D4D4D8] group-hover:text-[#1C1A19]"
                       }`}
                     >
-                      <TrendingUp className="w-3.5 h-3.5 text-[#2F5BFF] shrink-0" />
+                      <TrendingUp className="w-3.5 h-3.5 text-[#8A2332] shrink-0" />
                       <span className="truncate max-w-[280px] sm:max-w-[420px]">
                         {proj.resultLine}
                       </span>
@@ -104,8 +104,8 @@ export default function SelectedWork() {
                     <div
                       className={`w-8 h-8 rounded-full grid place-items-center shrink-0 transition-transform duration-250 ${
                         isExpanded
-                          ? "bg-[#EEF2FF] text-[#2F5BFF] rotate-180"
-                          : "text-[#94A3B8] group-hover:text-[#2F5BFF] group-hover:bg-[#F1F5F9]"
+                          ? "bg-[#FDF2F4] text-[#8A2332] rotate-180"
+                          : "text-[#94A3B8] group-hover:text-[#8A2332] group-hover:bg-[#F5F5F6]"
                       }`}
                     >
                       <ChevronDown className="w-4 h-4" />
@@ -129,7 +129,7 @@ export default function SelectedWork() {
                           {/* Left: Full Sector, Narrative & Result Summary */}
                           <div>
                             <div className="flex items-center gap-2 mb-2 sm:hidden">
-                              <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#64748B] bg-white border border-[#E2E8F0] px-2.5 py-0.5 rounded">
+                              <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#64748B] bg-white border border-[#E5E5E5] px-2.5 py-0.5 rounded">
                                 Sector: {proj.sector}
                               </span>
                             </div>
@@ -147,10 +147,10 @@ export default function SelectedWork() {
                           </div>
 
                           {/* Right: Key Impact Metric Blocks */}
-                          <div className="grid grid-cols-3 gap-3 bg-white border border-[#E2E8F0] p-4 sm:p-5 rounded-xl shadow-xs">
+                          <div className="grid grid-cols-3 gap-3 bg-white border border-[#E5E5E5] p-4 sm:p-5 rounded-xl shadow-xs">
                             {proj.stats.map((stat, sIdx) => (
                               <div key={sIdx} className="text-center sm:text-left">
-                                <span className="block font-heading font-bold text-[20px] sm:text-[24px] text-[#2F5BFF] leading-none mb-1.5">
+                                <span className="block font-heading font-bold text-[20px] sm:text-[24px] text-[#8A2332] leading-none mb-1.5">
                                   {stat.value}
                                 </span>
                                 <span className="block text-[11px] sm:text-[11.5px] font-medium text-[#64748B] leading-tight">

@@ -20,7 +20,7 @@ const features = [
     title: "Asset Data Upload & Digital Register",
     tag: "Centralized Cloud Repository",
     icon: Layers,
-    color: "text-[#2F5BFF]",
+    color: "text-[#8A2332]",
     desc: "Bulk-upload existing asset schedules and digitize all records, documents, processes, and approvals across your entire fixed asset register from commissioning through retirement.",
     bullets: [
       "Unified repository for asset invoices, warranty deeds, AMC contracts & installation certificates",
@@ -31,7 +31,7 @@ const features = [
       <div className="bg-white rounded-xl p-4 border border-slate-200 text-left space-y-3">
         <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
           <div>
-            <span className="text-[11px] font-bold text-[#2F5BFF] uppercase block">ASSET #PV-1-10001</span>
+            <span className="text-[11px] font-bold text-[#8A2332] uppercase block">ASSET #PV-1-10001</span>
             <span className="font-bold text-[14px] text-slate-900">Dell Blade Server R750 · Server Room A</span>
           </div>
           <span className="text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full">
@@ -39,23 +39,23 @@ const features = [
           </span>
         </div>
         <div className="space-y-2 text-[12px]">
-          <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200/70">
+          <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#F7F7F8] border border-slate-200/70">
             <span className="flex items-center gap-2 font-medium text-slate-700">
-              <FileText className="w-4 h-4 text-[#2F5BFF]" />
+              <FileText className="w-4 h-4 text-[#8A2332]" />
               Vendor Tax Invoice &amp; PO
             </span>
             <span className="text-emerald-600 font-semibold">Archived</span>
           </div>
-          <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200/70">
+          <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#F7F7F8] border border-slate-200/70">
             <span className="flex items-center gap-2 font-medium text-slate-700">
-              <CheckCircle2 className="w-4 h-4 text-[#2F5BFF]" />
+              <CheckCircle2 className="w-4 h-4 text-[#8A2332]" />
               Commissioning Sign-Off Approval
             </span>
             <span className="text-emerald-600 font-semibold">Verified</span>
           </div>
-          <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200/70">
+          <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#F7F7F8] border border-slate-200/70">
             <span className="flex items-center gap-2 font-medium text-slate-700">
-              <FileText className="w-4 h-4 text-[#2F5BFF]" />
+              <FileText className="w-4 h-4 text-[#8A2332]" />
               3-Year AMC &amp; Warranty Policy
             </span>
             <span className="text-blue-600 font-semibold">Active (2028)</span>
@@ -77,7 +77,7 @@ const features = [
       "Actionable discrepancy queues assigned directly to location custodians",
     ],
     preview: (
-      <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 text-left space-y-3">
+      <div className="bg-[#F7F7F8] rounded-xl p-4 border border-slate-200 text-left space-y-3">
         <div className="flex items-center justify-between text-[12px] pb-2 border-b border-slate-200">
           <span className="font-bold text-slate-800">FAR Gap &amp; Exception Summary</span>
           <span className="text-emerald-700 font-semibold bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
@@ -129,10 +129,10 @@ const features = [
           </div>
         </div>
         <div className="grid grid-cols-2 gap-2 text-[11.5px] font-semibold">
-          <div className="bg-[#EFF6FF] text-[#2563EB] border border-blue-200 py-2 px-3 rounded-lg text-center">
+          <div className="bg-[#FDF2F4] text-[#8A2332] border border-[#F2D0D5] py-2 px-3 rounded-lg text-center">
             Download QR Tag
           </div>
-          <div className="bg-slate-50 text-slate-700 border border-slate-200 py-2 px-3 rounded-lg text-center">
+          <div className="bg-[#F7F7F8] text-slate-700 border border-slate-200 py-2 px-3 rounded-lg text-center">
             Download Barcode
           </div>
         </div>
@@ -152,10 +152,10 @@ const features = [
       "Real-time custodian verification across offices, plants, and warehouses",
     ],
     preview: (
-      <div className="bg-[#0F172A] rounded-xl border border-[#334155] p-4 text-left text-white space-y-3">
-        <div className="flex items-center justify-between pb-2 border-b border-[#334155]">
+      <div className="bg-[#262321] rounded-xl border border-[#4A4441] p-4 text-left text-white space-y-3">
+        <div className="flex items-center justify-between pb-2 border-b border-[#4A4441]">
           <span className="flex items-center gap-2 text-[12px] font-semibold text-slate-200">
-            <Smartphone className="w-4 h-4 text-[#38BDF8]" />
+            <Smartphone className="w-4 h-4 text-[#E6687A]" />
             Mobile Physical Audit · Q4 Cycle
           </span>
           <span className="text-[11px] font-bold text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded">
@@ -163,20 +163,20 @@ const features = [
           </span>
         </div>
         <div className="grid grid-cols-3 gap-2 text-center">
-          <div className="bg-[#1E293B] p-2.5 rounded-lg">
+          <div className="bg-[#383330] p-2.5 rounded-lg">
             <span className="text-lg font-bold text-white block">420</span>
             <span className="text-[10.5px] text-slate-400">Total Assets</span>
           </div>
-          <div className="bg-[#1E293B] p-2.5 rounded-lg">
+          <div className="bg-[#383330] p-2.5 rounded-lg">
             <span className="text-lg font-bold text-emerald-400 block">415</span>
             <span className="text-[10.5px] text-slate-400">QR Scanned</span>
           </div>
-          <div className="bg-[#1E293B] p-2.5 rounded-lg">
+          <div className="bg-[#383330] p-2.5 rounded-lg">
             <span className="text-lg font-bold text-amber-400 block">5</span>
             <span className="text-[10.5px] text-slate-400">Discrepancies</span>
           </div>
         </div>
-        <div className="text-[11.5px] text-[#38BDF8] font-medium bg-[#1E1B4B] border border-[#3730A3] px-3 py-2 rounded-lg text-center">
+        <div className="text-[11.5px] text-[#E6687A] font-medium bg-[#1E1B4B] border border-[#3730A3] px-3 py-2 rounded-lg text-center">
           Reconciliation Report Ready for Excel / PDF Export
         </div>
       </div>
@@ -202,18 +202,18 @@ const features = [
             Approved &amp; In Transit
           </span>
         </div>
-        <div className="flex items-center justify-between bg-slate-50 p-3 rounded-lg border border-slate-200 text-[12px]">
+        <div className="flex items-center justify-between bg-[#F7F7F8] p-3 rounded-lg border border-slate-200 text-[12px]">
           <div>
             <span className="text-[10px] uppercase text-slate-400 block">Origin</span>
             <span className="font-bold text-slate-900 flex items-center gap-1">
               <Building2 className="w-3.5 h-3.5 text-slate-500" /> Gurugram HQ
             </span>
           </div>
-          <ArrowLeftRight className="w-4 h-4 text-[#2F5BFF]" />
+          <ArrowLeftRight className="w-4 h-4 text-[#8A2332]" />
           <div className="text-right">
             <span className="text-[10px] uppercase text-slate-400 block">Destination</span>
             <span className="font-bold text-slate-900 flex items-center gap-1 justify-end">
-              <Building2 className="w-3.5 h-3.5 text-[#2F5BFF]" /> Bengaluru Hub
+              <Building2 className="w-3.5 h-3.5 text-[#8A2332]" /> Bengaluru Hub
             </span>
           </div>
         </div>
@@ -229,7 +229,7 @@ const features = [
     title: "Real-Time Dashboards & Audit-Ready Reports",
     tag: "Consolidated Leadership View",
     icon: FileText,
-    color: "text-[#2F5BFF]",
+    color: "text-[#8A2332]",
     desc: "Monitor country, state, entity, and department asset distribution live, and export audit-ready reconciliation, depreciation, and disposal reports in one click.",
     bullets: [
       "Live asset dashboards segmented by entity, country, state, and status",
@@ -237,10 +237,10 @@ const features = [
       "Complete historical register trails for statutory and internal auditors",
     ],
     preview: (
-      <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 text-left space-y-2.5">
+      <div className="bg-[#F7F7F8] rounded-xl p-4 border border-slate-200 text-left space-y-2.5">
         <div className="flex items-center justify-between text-[12px] pb-2 border-b border-slate-200">
           <span className="font-bold text-slate-800">Audit-Ready Export Pack</span>
-          <span className="text-[#2F5BFF] font-semibold bg-blue-50 border border-blue-200 px-2 py-0.5 rounded">
+          <span className="text-[#8A2332] font-semibold bg-[#FDF2F4] border border-[#F2D0D5] px-2 py-0.5 rounded">
             Live Synced
           </span>
         </div>
@@ -268,11 +268,11 @@ export default function FamAllyFeatures() {
   const activeFeature = features.find((f) => f.id === activeTab) || features[0];
 
   return (
-    <section id="features" className="py-20 md:py-28 bg-[#F8FAFC] border-b border-[#E2E8F0]">
+    <section id="features" className="py-20 md:py-28 bg-[#FFFFFF] border-b border-[#E5E5E5]">
       <div className="wrap">
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="eyebrow text-[#2F5BFF]">Platform Features</span>
-          <h2 className="text-[32px] sm:text-[42px] lg:text-[48px] font-heading font-medium tracking-tight text-[#0B1020] mb-4">
+          <span className="eyebrow text-[#8A2332]">Platform Features</span>
+          <h2 className="text-[32px] sm:text-[42px] lg:text-[48px] font-heading font-medium tracking-tight text-[#1C1A19] mb-4">
             Complete fixed asset lifecycle control in one place.
           </h2>
           <p className="text-[16px] sm:text-[17px] leading-[1.65] text-[#555E70]">
@@ -294,11 +294,11 @@ export default function FamAllyFeatures() {
                 whileTap={{ scale: 0.98 }}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full font-medium text-[13.5px] transition-all duration-200 border cursor-pointer ${
                   isActive
-                    ? "bg-[#0B1020] text-white border-[#0B1020] shadow-md ring-2 ring-[#2F5BFF]/30"
-                    : "bg-white text-[#475569] border-[#E2E8F0] hover:border-[#CBD5E1] hover:text-[#0B1020] hover:bg-[#F8FAFC]"
+                    ? "bg-[#1C1A19] text-white border-[#1C1A19] shadow-md ring-2 ring-[#8A2332]/30"
+                    : "bg-white text-[#475569] border-[#E5E5E5] hover:border-[#D4D4D8] hover:text-[#1C1A19] hover:bg-[#FFFFFF]"
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? "text-[#38BDF8]" : feat.color}`} />
+                <Icon className={`w-4 h-4 ${isActive ? "text-[#E6687A]" : feat.color}`} />
                 <span>{feat.title}</span>
               </motion.button>
             );
@@ -306,7 +306,7 @@ export default function FamAllyFeatures() {
         </div>
 
         {/* Active Feature Showcase Stage */}
-        <div className="max-w-5xl mx-auto bg-white rounded-3xl p-6 sm:p-10 border border-[#E2E8F0] shadow-sm">
+        <div className="max-w-5xl mx-auto bg-white rounded-3xl p-6 sm:p-10 border border-[#E5E5E5] shadow-sm">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeFeature.id}
@@ -318,11 +318,7 @@ export default function FamAllyFeatures() {
             >
               {/* Left Column: Feature Details */}
               <div className="lg:col-span-6 space-y-5 text-left">
-                <span className="inline-block text-[11.5px] font-bold uppercase tracking-wider text-[#2F5BFF] bg-[#2F5BFF]/10 px-3 py-1 rounded-full border border-[#2F5BFF]/20">
-                  {activeFeature.tag}
-                </span>
-
-                <h3 className="text-[26px] sm:text-[32px] font-heading font-medium tracking-tight text-[#0B1020] leading-snug">
+                <h3 className="text-[26px] sm:text-[32px] font-heading font-medium tracking-tight text-[#1C1A19] leading-snug">
                   {activeFeature.title}
                 </h3>
 
@@ -333,7 +329,7 @@ export default function FamAllyFeatures() {
                 <ul className="space-y-3 pt-2 list-none p-0 m-0">
                   {activeFeature.bullets.map((bullet, idx) => (
                     <li key={idx} className="flex items-start gap-3 text-[14px] text-[#262C3C]">
-                      <CheckCircle2 className="w-4.5 h-4.5 text-[#2F5BFF] mt-0.5 shrink-0" />
+                      <CheckCircle2 className="w-4.5 h-4.5 text-[#8A2332] mt-0.5 shrink-0" />
                       <span>{bullet}</span>
                     </li>
                   ))}
@@ -341,7 +337,7 @@ export default function FamAllyFeatures() {
               </div>
 
               {/* Right Column: Live Mockup Preview */}
-              <div className="lg:col-span-6 bg-[#F8FAFC] rounded-2xl p-6 border border-[#E2E8F0] shadow-xs">
+              <div className="lg:col-span-6 bg-[#FFFFFF] rounded-2xl p-6 border border-[#E5E5E5] shadow-xs">
                 {activeFeature.preview}
               </div>
             </motion.div>

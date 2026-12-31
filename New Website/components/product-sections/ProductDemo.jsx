@@ -49,13 +49,13 @@ export default function ProductDemo({ data }) {
   return (
     <section
       id="demo"
-      className="py-20 md:py-28 bg-[#04070F] text-white overflow-hidden relative"
+      className="py-20 md:py-28 bg-[#000000] text-white overflow-hidden relative"
     >
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#2F5BFF]/15 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/3 right-1/4 w-[600px] h-[360px] bg-[#8A2332]/20 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="wrap grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
         <div>
-          <span className="eyebrow text-[#1BB1CB]">
+          <span className="eyebrow text-[#8A2332]">
             Live Product Walkthrough
           </span>
           <h2 className="text-[34px] sm:text-[44px] lg:text-[50px] font-heading font-medium tracking-tight text-white mb-5 leading-[1.15]">
@@ -68,15 +68,15 @@ export default function ProductDemo({ data }) {
 
           <ul className="flex flex-col gap-3.5 p-0 m-0 list-none text-[15px] text-[#E1E4EC]">
             <li className="flex items-center gap-3">
-              <Clock className="w-5 h-5 text-[#1BB1CB] shrink-0" />
+              <Clock className="w-5 h-5 text-[#8A2332] shrink-0" />
               <span>A reply within one business day</span>
             </li>
             <li className="flex items-center gap-3">
-              <Headphones className="w-5 h-5 text-[#1BB1CB] shrink-0" />
+              <Headphones className="w-5 h-5 text-[#8A2332] shrink-0" />
               <span>One call with a solutions lead, not a sales sequence</span>
             </li>
             <li className="flex items-center gap-3">
-              <Lock className="w-5 h-5 text-[#1BB1CB] shrink-0" />
+              <Lock className="w-5 h-5 text-[#8A2332] shrink-0" />
               <span>NDA available on request</span>
             </li>
           </ul>
@@ -92,7 +92,7 @@ export default function ProductDemo({ data }) {
         <div className="w-full max-w-[560px] lg:ml-auto">
           <form
             onSubmit={handleSubmit}
-            className="flex flex-col gap-3.5 bg-[#0A101D] p-6 sm:p-8 rounded-2xl border border-[#2A2F3B] shadow-2xl"
+            className="flex flex-col gap-3.5 bg-[#0B0B0B] p-6 sm:p-8 rounded-2xl border border-white/10 shadow-2xl"
           >
             <div>
               <label
@@ -110,7 +110,7 @@ export default function ProductDemo({ data }) {
                   setFormData({ ...formData, name: e.target.value })
                 }
                 placeholder="Jane Doe"
-                className="w-full bg-[#040816] border border-[#2A2F3B] rounded-[4px] text-white text-[14.5px] px-3.5 py-2.5 placeholder-[#6D7485] focus:outline-none focus:border-[#1BB1CB] transition-colors"
+                className="w-full bg-[#121212] border border-white/15 rounded-lg text-white text-[14.5px] px-3.5 py-2.5 placeholder-[#6D7485] focus:outline-none focus:border-[#8A2332] transition-colors"
               />
             </div>
 
@@ -131,7 +131,7 @@ export default function ProductDemo({ data }) {
                     setFormData({ ...formData, email: e.target.value })
                   }
                   placeholder="you@company.com"
-                  className="w-full bg-[#040816] border border-[#2A2F3B] rounded-[4px] text-white text-[14.5px] px-3.5 py-2.5 placeholder-[#6D7485] focus:outline-none focus:border-[#1BB1CB] transition-colors"
+                  className="w-full bg-[#121212] border border-white/15 rounded-lg text-white text-[14.5px] px-3.5 py-2.5 placeholder-[#6D7485] focus:outline-none focus:border-[#8A2332] transition-colors"
                 />
               </div>
 
@@ -151,7 +151,7 @@ export default function ProductDemo({ data }) {
                     setFormData({ ...formData, company: e.target.value })
                   }
                   placeholder="Company Name"
-                  className="w-full bg-[#040816] border border-[#2A2F3B] rounded-[4px] text-white text-[14.5px] px-3.5 py-2.5 placeholder-[#6D7485] focus:outline-none focus:border-[#1BB1CB] transition-colors"
+                  className="w-full bg-[#121212] border border-white/15 rounded-lg text-white text-[14.5px] px-3.5 py-2.5 placeholder-[#6D7485] focus:outline-none focus:border-[#8A2332] transition-colors"
                 />
               </div>
             </div>
@@ -171,7 +171,7 @@ export default function ProductDemo({ data }) {
                   setFormData({ ...formData, phone: e.target.value })
                 }
                 placeholder="+91 (555) 000-0000"
-                className="w-full bg-[#040816] border border-[#2A2F3B] rounded-[4px] text-white text-[14.5px] px-3.5 py-2.5 placeholder-[#6D7485] focus:outline-none focus:border-[#1BB1CB] transition-colors"
+                className="w-full bg-[#121212] border border-white/15 rounded-lg text-white text-[14.5px] px-3.5 py-2.5 placeholder-[#6D7485] focus:outline-none focus:border-[#8A2332] transition-colors"
               />
             </div>
 
@@ -190,7 +190,7 @@ export default function ProductDemo({ data }) {
                   setFormData({ ...formData, message: e.target.value })
                 }
                 placeholder={data.demoPlaceholder}
-                className="w-full bg-[#040816] border border-[#2A2F3B] rounded-[4px] text-white text-[14.5px] px-3.5 py-2.5 placeholder-[#6D7485] focus:outline-none focus:border-[#1BB1CB] transition-colors resize-y min-h-[70px]"
+                className="w-full bg-[#121212] border border-white/15 rounded-lg text-white text-[14.5px] px-3.5 py-2.5 placeholder-[#6D7485] focus:outline-none focus:border-[#8A2332] transition-colors resize-y min-h-[70px]"
               />
             </div>
 
@@ -204,7 +204,7 @@ export default function ProductDemo({ data }) {
                 onChange={(e) =>
                   setFormData({ ...formData, consent: e.target.checked })
                 }
-                className="w-4 h-4 mt-0.5 rounded border-[#2A2F3B] bg-[#040816] text-[#2F5BFF] focus:ring-0 cursor-pointer accent-[#2F5BFF] shrink-0"
+                className="w-4 h-4 mt-0.5 rounded border-white/20 bg-[#121212] text-[#8A2332] focus:ring-0 cursor-pointer accent-[#8A2332] shrink-0"
               />
               <label
                 htmlFor={`${data.slug}-consent`}
@@ -215,7 +215,7 @@ export default function ProductDemo({ data }) {
                   href="https://thepvhub.com/privacy-policy/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#1BB1CB] hover:underline"
+                  className="text-[#8A2332] hover:text-[#A1293B] hover:underline"
                 >
                   Privacy Policy
                 </a>
@@ -226,18 +226,18 @@ export default function ProductDemo({ data }) {
             <button
               type="submit"
               disabled={loading}
-              className="btn wh w-full py-3.5 text-[15px] font-bold rounded-[6px] shadow-md hover:shadow-lg transition-all cursor-pointer mt-1"
+              className="group w-full py-3.5 text-[15px] font-semibold rounded-xl bg-[#8A2332] hover:bg-[#A1293B] text-white shadow-[0_10px_28px_-6px_rgba(138,35,50,0.65)] transition-colors cursor-pointer mt-1 inline-flex items-center justify-center gap-2"
             >
-              {loading ? "Submitting Request..." : "Book a Demo"}
-              {!loading && <ArrowRight className="w-4 h-4 ml-1" />}
+              <span>{loading ? "Submitting Request..." : "Book a Demo"}</span>
+              {!loading && <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />}
             </button>
 
             {submitted && (
               <div
-                className="p-3.5 rounded-[6px] border border-[#1BB1CB]/40 text-[#9BE6F3] bg-[#1BB1CB]/10 flex items-center gap-2.5 text-[13.5px] font-medium mt-1"
+                className="p-3.5 rounded-lg border border-[#8A2332]/60 text-white bg-[#8A2332]/20 flex items-center gap-2.5 text-[13.5px] font-medium mt-1"
                 role="status"
               >
-                <CheckCircle className="w-4.5 h-4.5 text-[#1BB1CB] shrink-0" />
+                <CheckCircle className="w-4.5 h-4.5 text-[#8A2332] shrink-0" />
                 <span>
                   Demo request received! Our team will reach out within one business day.
                 </span>

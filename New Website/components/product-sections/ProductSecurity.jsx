@@ -11,12 +11,12 @@ export default function ProductSecurity({ data }) {
   return (
     <section
       id="security"
-      className="py-20 md:py-24 bg-[#F8FAFC] border-b border-[#E2E8F0]"
+      className="py-20 md:py-24 bg-[#FFFFFF] border-b border-[#E5E5E5]"
     >
       <div className="wrap">
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="eyebrow text-[#2F5BFF]">Security &amp; Governance</span>
-          <h2 className="text-[32px] sm:text-[42px] font-heading font-medium tracking-tight text-[#0B1020] mb-4">
+          <span className="eyebrow text-[#8A2332]">Security &amp; Governance</span>
+          <h2 className="text-[32px] sm:text-[42px] font-heading font-medium tracking-tight text-[#1C1A19] mb-4">
             {data.securityTitle}
           </h2>
           <p className="text-[16px] sm:text-[17px] leading-[1.65] text-[#555E70]">
@@ -25,8 +25,8 @@ export default function ProductSecurity({ data }) {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-          <div className="bg-white rounded-2xl p-6 border border-[#E2E8F0] shadow-xs text-left">
-            <div className="w-14 h-12 rounded-xl overflow-hidden bg-[#003399] flex items-center justify-center mb-4 border border-[#E2E8F0] shadow-xs">
+          <div className="bg-white rounded-2xl p-6 border border-[#E5E5E5] shadow-xs text-left">
+            <div className="w-14 h-12 rounded-xl overflow-hidden bg-[#003399] flex items-center justify-center mb-4 border border-[#E5E5E5] shadow-xs">
               <Image
                 src="/Logo/GDPR Logo.png"
                 alt="GDPR Compliant"
@@ -36,7 +36,7 @@ export default function ProductSecurity({ data }) {
                 unoptimized
               />
             </div>
-            <h3 className="font-bold text-[16px] text-[#0B1020] mb-1.5">
+            <h3 className="font-bold text-[16px] text-[#1C1A19] mb-1.5">
               GDPR Compliant
             </h3>
             <p className="text-[13px] text-[#555E70] leading-relaxed">
@@ -44,8 +44,8 @@ export default function ProductSecurity({ data }) {
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl p-6 border border-[#E2E8F0] shadow-xs text-left">
-            <div className="w-12 h-12 rounded-xl overflow-hidden bg-white flex items-center justify-center p-1 mb-4 border border-[#E2E8F0] shadow-xs">
+          <div className="bg-white rounded-2xl p-6 border border-[#E5E5E5] shadow-xs text-left">
+            <div className="w-12 h-12 rounded-xl overflow-hidden bg-white flex items-center justify-center p-1 mb-4 border border-[#E5E5E5] shadow-xs">
               <Image
                 src="/Logo/ISO Logo.png"
                 alt="ISO 27001 Certified"
@@ -55,7 +55,7 @@ export default function ProductSecurity({ data }) {
                 unoptimized
               />
             </div>
-            <h3 className="font-bold text-[16px] text-[#0B1020] mb-1.5">
+            <h3 className="font-bold text-[16px] text-[#1C1A19] mb-1.5">
               ISO 27001 Certified
             </h3>
             <p className="text-[13px] text-[#555E70] leading-relaxed">
@@ -63,11 +63,11 @@ export default function ProductSecurity({ data }) {
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl p-6 border border-[#E2E8F0] shadow-xs text-left">
+          <div className="bg-white rounded-2xl p-6 border border-[#E5E5E5] shadow-xs text-left">
             <div className="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mb-4 border border-purple-100">
               <KeyRound className="w-6 h-6" />
             </div>
-            <h3 className="font-bold text-[16px] text-[#0B1020] mb-1.5">
+            <h3 className="font-bold text-[16px] text-[#1C1A19] mb-1.5">
               Role-Based Access
             </h3>
             <p className="text-[13px] text-[#555E70] leading-relaxed">
@@ -75,11 +75,11 @@ export default function ProductSecurity({ data }) {
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl p-6 border border-[#E2E8F0] shadow-xs text-left">
+          <div className="bg-white rounded-2xl p-6 border border-[#E5E5E5] shadow-xs text-left">
             <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4 border border-amber-100">
               <FileLock2 className="w-6 h-6" />
             </div>
-            <h3 className="font-bold text-[16px] text-[#0B1020] mb-1.5">
+            <h3 className="font-bold text-[16px] text-[#1C1A19] mb-1.5">
               Tamper-Evident Trail
             </h3>
             <p className="text-[13px] text-[#555E70] leading-relaxed">

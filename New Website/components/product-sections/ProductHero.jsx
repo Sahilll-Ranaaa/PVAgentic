@@ -16,21 +16,10 @@ import {
  */
 export default function ProductHero({ data }) {
   return (
-    <section className="relative bg-gradient-to-b from-[#040816] via-[#0A1329] to-[#F8FAFC] text-white pt-24 sm:pt-28 lg:pt-32 pb-16 lg:pb-24 overflow-hidden">
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[#2F5BFF]/15 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-10 left-10 w-96 h-96 bg-[#00E5FF]/10 rounded-full blur-[120px] pointer-events-none" />
+    <section className="relative bg-gradient-to-b from-[#000000] via-[#0B0B0B] to-[#FFFFFF] text-white pt-24 sm:pt-28 lg:pt-32 pb-16 lg:pb-24 overflow-hidden">
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[#8A2332]/20 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="wrap relative z-10 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.08em] text-[#38BDF8] bg-[#38BDF8]/10 border border-[#38BDF8]/25 px-4 py-1.5 rounded-full mb-6"
-        >
-          <Sparkles className="w-3.5 h-3.5 text-[#38BDF8]" />
-          <span>{data.eyebrow}</span>
-        </motion.div>
-
         <motion.h1
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -38,7 +27,7 @@ export default function ProductHero({ data }) {
           className="text-[34px] sm:text-[48px] lg:text-[60px] font-heading font-medium tracking-[-0.03em] leading-[1.12] text-white max-w-5xl mx-auto mb-6"
         >
           {data.headlineLead}{" "}
-          <span className="ai-gradient">{data.headlineAccent}</span>
+          <span className="text-[#8A2332]">{data.headlineAccent}</span>
         </motion.h1>
 
         <motion.p
@@ -71,17 +60,17 @@ export default function ProductHero({ data }) {
           <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
             <a
               href="#demo"
-              className="btn wh font-semibold text-[15px] px-8 py-3.5 rounded-xl shadow-[0_10px_30px_rgba(255,255,255,0.2)] inline-flex items-center gap-2"
+              className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#8A2332] hover:bg-[#A1293B] text-white font-semibold text-[15px] px-8 py-3.5 shadow-[0_10px_28px_-6px_rgba(138,35,50,0.65)] transition-colors"
             >
               <span>Book a Demo</span>
-              <ArrowRight className="w-4 h-4 text-[#0B1020]" />
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </a>
           </motion.div>
 
           <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
             <a
               href="#features"
-              className="btn out font-semibold text-[15px] px-8 py-3.5 rounded-xl border-[#334155] text-white hover:border-white transition-colors"
+              className="btn out font-semibold text-[15px] px-8 py-3.5 rounded-xl border-white/25 text-white hover:border-white hover:bg-white/[0.06] transition-colors"
             >
               Explore Capabilities
             </a>
@@ -98,7 +87,7 @@ export default function ProductHero({ data }) {
             const Icon = getProductIcon(item.icon);
             return (
               <span key={idx} className="flex items-center gap-2">
-                <Icon className="w-4 h-4 text-[#38BDF8]" />
+                <Icon className="w-4 h-4 text-[#E6687A]" />
                 {item.label}
               </span>
             );
@@ -112,12 +101,12 @@ export default function ProductHero({ data }) {
           className="relative max-w-6xl mx-auto group"
         >
           <div
-            className="absolute -inset-4 bg-gradient-to-r from-[#2F5BFF]/20 via-[#00E5FF]/15 to-[#2F5BFF]/20 rounded-3xl blur-2xl pointer-events-none opacity-75 transition-all duration-500 ease-out group-hover:opacity-100 group-hover:scale-[1.01]"
+            className="absolute -inset-4 bg-gradient-to-r from-[#8A2332]/20 via-[#8A2332]/10 to-[#8A2332]/20 rounded-3xl blur-2xl pointer-events-none opacity-75 transition-all duration-500 ease-out group-hover:opacity-100 group-hover:scale-[1.01]"
             aria-hidden="true"
           />
 
-          <div className="relative rounded-2xl bg-[#0B1120] border border-[#1E293B] shadow-[0_32px_90px_-15px_rgba(4,8,22,0.65)] overflow-hidden text-left transition-all duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.01] group-hover:border-[#38BDF8]/30 group-hover:shadow-[0_42px_110px_-15px_rgba(47,91,255,0.35)]">
-            <div className="bg-[#070D1A] px-4 py-3 border-b border-[#1E293B] flex items-center justify-between">
+          <div className="relative rounded-2xl bg-[#0A0A0A] border border-white/10 shadow-[0_32px_90px_-15px_rgba(0,0,0,0.7)] overflow-hidden text-left transition-all duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.01] group-hover:border-[#8A2332]/40 group-hover:shadow-[0_42px_110px_-15px_rgba(138,35,50,0.35)]">
+            <div className="bg-[#0A0A0A] px-4 py-3 border-b border-white/10 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="w-3 h-3 rounded-full bg-[#EF4444]" />
                 <span className="w-3 h-3 rounded-full bg-[#F59E0B]" />
@@ -150,7 +139,7 @@ export default function ProductHero({ data }) {
                   {data.cockpitMetrics.map((m, idx) => (
                     <div
                       key={idx}
-                      className="bg-[#0F172A] p-4 rounded-xl border border-[#1E293B]"
+                      className="bg-[#262321] p-4 rounded-xl border border-[#383330]"
                     >
                       <span className="text-[11.5px] font-bold text-[#64748B] uppercase tracking-wider block mb-1">
                         {m.label}
@@ -172,8 +161,8 @@ export default function ProductHero({ data }) {
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                  <div className="lg:col-span-8 bg-[#0F172A] rounded-xl border border-[#1E293B] overflow-hidden">
-                    <div className="px-4 py-3 border-b border-[#1E293B] flex items-center justify-between">
+                  <div className="lg:col-span-8 bg-[#262321] rounded-xl border border-[#383330] overflow-hidden">
+                    <div className="px-4 py-3 border-b border-[#383330] flex items-center justify-between">
                       <span className="text-[13px] font-bold text-[#E2E8F0]">
                         {data.cockpitTitle}
                       </span>
@@ -184,7 +173,7 @@ export default function ProductHero({ data }) {
 
                     <div className="overflow-x-auto no-scrollbar">
                       <table className="w-full text-left text-[13px] text-[#94A3B8]">
-                        <thead className="bg-[#090E1A] text-[11px] font-bold uppercase text-[#64748B] tracking-wider border-b border-[#1E293B]">
+                        <thead className="bg-[#090E1A] text-[11px] font-bold uppercase text-[#64748B] tracking-wider border-b border-[#383330]">
                           <tr>
                             {data.cockpitColumns.map((col, idx) => (
                               <th key={idx} className="py-2.5 px-4">
@@ -193,11 +182,11 @@ export default function ProductHero({ data }) {
                             ))}
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#1E293B]/70 font-sans">
+                        <tbody className="divide-y divide-[#383330]/70 font-sans">
                           {data.cockpitRows.map((row, idx) => (
                             <tr
                               key={idx}
-                              className="hover:bg-[#1E293B]/40 transition-colors"
+                              className="hover:bg-[#383330]/40 transition-colors"
                             >
                               <td className="py-3 px-4 font-medium text-white">
                                 {row.col1}
@@ -225,7 +214,7 @@ export default function ProductHero({ data }) {
                     </div>
                   </div>
 
-                  <div className="lg:col-span-4 bg-gradient-to-br from-[#1E1B4B] via-[#0F172A] to-[#0A0F1D] p-5 rounded-xl border border-[#3730A3]/60 shadow-xl space-y-3.5">
+                  <div className="lg:col-span-4 bg-gradient-to-br from-[#1E1B4B] via-[#262321] to-[#0A0F1D] p-5 rounded-xl border border-[#3730A3]/60 shadow-xl space-y-3.5">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <div className="w-7 h-7 rounded-lg bg-[#6366F1] flex items-center justify-center text-white shadow-sm">
@@ -235,7 +224,7 @@ export default function ProductHero({ data }) {
                           {data.name} AI Core
                         </span>
                       </div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#38BDF8] bg-[#38BDF8]/15 px-2 py-0.5 rounded">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#E6687A] bg-[#E6687A]/15 px-2 py-0.5 rounded">
                         Realtime Check
                       </span>
                     </div>
@@ -253,7 +242,7 @@ export default function ProductHero({ data }) {
                       </span>
                       <a
                         href="#features"
-                        className="text-[#38BDF8] font-bold hover:underline inline-flex items-center gap-1"
+                        className="text-[#E6687A] font-bold hover:underline inline-flex items-center gap-1"
                       >
                         <span>Explore</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -263,7 +252,7 @@ export default function ProductHero({ data }) {
                 </div>
 
                 {data.cockpitFootnote && (
-                  <p className="text-[11.5px] text-[#94A3B8] text-left pt-1 border-t border-[#1E293B]/70">
+                  <p className="text-[11.5px] text-[#94A3B8] text-left pt-1 border-t border-[#383330]/70">
                     {data.cockpitFootnote}
                   </p>
                 )}
@@ -287,7 +276,7 @@ export default function ProductHero({ data }) {
                 >
                   <Icon className="w-5 h-5" />
                 </div>
-                <span className="text-xl sm:text-2xl font-extrabold text-[#0B1020] block font-heading">
+                <span className="text-xl sm:text-2xl font-extrabold text-[#1C1A19] block font-heading">
                   {pillar.title}
                 </span>
                 <span className="text-sm text-[#64748B] font-medium mt-1.5 block">

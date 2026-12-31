@@ -13,7 +13,7 @@ export const vendorPortalData = {
     { icon: "message", label: "Audit-Logged Query Threads" },
     { icon: "lock", label: "GDPR & ISO 27001 Compliant" },
   ],
-  browserUrl: "vendor.thepvhub.com / portal / supplier-network",
+  browserUrl: "vendor.pvadvisory.in / portal / supplier-network",
   browserStatus: "2-Way Pay-Ally & ERP Sync Live",
   cockpitTitle: "Supplier Self-Serve Network Overview",
   cockpitSubtitle: "Active Onboarding, POs & Payments",
@@ -103,7 +103,7 @@ export const vendorPortalData = {
       title: "Vendor Onboarding",
       tag: "4-Step Digital KYC",
       icon: "usercheck",
-      color: "text-[#2F5BFF]",
+      color: "text-[#8A2332]",
       desc: "Invite suppliers digitally so they upload all statutory and bank documents once, route through internal approval, and become active in your system.",
       bullets: [
         "Branded email invite link replaces back-and-forth PDF registration forms",
@@ -229,7 +229,7 @@ export const vendorPortalData = {
       title: "Dashboard & Reports",
       tag: "Supplier Analytics",
       icon: "trending",
-      color: "text-[#2F5BFF]",
+      color: "text-[#8A2332]",
       desc: "Provide every vendor with a clean operational dashboard summarizing open POs, pending invoices, overdue payments, and exportable transaction reports.",
       bullets: [
         "At-a-glance KPIs for open orders, billed value, and settled payouts",

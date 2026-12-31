@@ -15,7 +15,7 @@ export const crmData = {
     { icon: "message", label: "Connected Interactions" },
     { icon: "lock", label: "GDPR & ISO 27001 Governed" },
   ],
-  browserUrl: "crm.thepvhub.com / dashboard",
+  browserUrl: "crm.pvadvisory.in / dashboard",
   browserStatus: "UAT · Early Access Preview",
   dashboardImage: "/assets/crm-dashboard.png",
   dashboardWidth: 1012,
@@ -110,7 +110,7 @@ export const crmData = {
       title: "Lead & Contact Management",
       tag: "Accounts & Stakeholders",
       icon: "users",
-      color: "text-[#2F5BFF]",
+      color: "text-[#8A2332]",
       desc: "Keep every prospect, active client account, key contact, and decision-maker stakeholder mapped cleanly in one searchable directory.",
       bullets: [
         "Organize leads, client accounts, and multi-entity contacts in one workspace",

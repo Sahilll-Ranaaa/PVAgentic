@@ -1,9 +1,9 @@
 export const aboutPageData = {
-  eyebrow: "About The PV Hub",
+  eyebrow: "About PVAdvisory",
   headlineLead: "Two decades inside finance, turning ideas into",
   headlineAccent: "tangible results",
   subtitle:
-    "At The PV Hub, we aim to empower businesses of all sizes—whether you're a small start-up, a growing mid-sized enterprise, or a large corporation—with innovative solutions that optimize and transform financial functions.",
+    "At PVAdvisory, we aim to empower businesses of all sizes—whether you're a small start-up, a growing mid-sized enterprise, or a large corporation—with innovative solutions that optimize and transform financial functions.",
   heroPillars: [
     {
       icon: "users",
@@ -44,7 +44,7 @@ export const aboutPageData = {
     {
       title: "Customer delight",
       description: "Provide more than what customer expects",
-      accent: "#2F5BFF",
+      accent: "#8A2332",
     },
     {
       title: "Quality",
@@ -225,7 +225,7 @@ export const aboutPageData = {
       image: "/team/lakshay.jpg",
       linkedIn: "https://www.linkedin.com/in/lakshayjangra394/",
       longDescription: [
-        "He is a Consultant at The PV Hub.",
+        "He is a Consultant at PVAdvisory.",
         "He specializes in full-stack web and mobile application development.",
         "He works effectively in team environments, contributing to collaborative problem-solving and project success.",
         "He is enthusiastic about learning new technologies and continuously developing his skills.",

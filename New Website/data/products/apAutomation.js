@@ -13,7 +13,7 @@ export const apAutomationData = {
     { icon: "zap", label: "Automatic 3-Way Match" },
     { icon: "lock", label: "Direct Bank & ERP Sync" },
   ],
-  browserUrl: "ap.thepvhub.com / workbench / invoice-matching",
+  browserUrl: "ap.pvadvisory.in / workbench / invoice-matching",
   browserStatus: "AI OCR & 3-Way Engine Live",
   cockpitTitle: "Accounts Payable Automation Workbench",
   cockpitSubtitle: "Live Ingestion & Settlement Queue",
@@ -105,7 +105,7 @@ export const apAutomationData = {
       title: "Omnichannel Invoice Ingestion",
       tag: "Zero Manual Sorting",
       icon: "filecheck",
-      color: "text-[#2F5BFF]",
+      color: "text-[#8A2332]",
       desc: "Capture multi-page PDFs, e-invoices, and scanned bills automatically from AP email inboxes, shared folders, and supplier portals.",
       bullets: [
         "Dedicated email ingestion pipes attachments straight into the AP queue",

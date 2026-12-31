@@ -8,7 +8,7 @@ import ProductDemo from "@/components/product-sections/ProductDemo";
 import { expenseData } from "@/data/products/expense";
 
 export const metadata = {
-  title: "Expense | Intelligent Expense Claims & Policy Control | The PV Hub",
+  title: "Expense | Intelligent Expense Claims & Policy Control | PVAdvisory",
   description:
     "Digital employee reimbursement and corporate spend tracking with AI Optical Receipt OCR and automated policy threshold enforcement.",
 };

@@ -2,9 +2,9 @@ import CaseStudiesContent from "@/components/case-studies/CaseStudiesContent";
 import Contact from "@/components/sections/Contact";
 
 export const metadata = {
-  title: "Case Studies | Proven Finance & Operational Impact | The PV Hub",
+  title: "Case Studies | Proven Finance & Operational Impact | PVAdvisory",
   description:
-    "Representative enterprise engagements demonstrating how The PV Hub platforms, AI agents, and custom automation transform finance and procurement operations.",
+    "Representative enterprise engagements demonstrating how PVAdvisory platforms, AI agents, and custom automation transform finance and procurement operations.",
 };
 
 export default function CaseStudiesPage() {

@@ -21,7 +21,7 @@ export async function POST(request) {
       interest: interest || "General Enquiry",
       message,
       consent: !!consent,
-      source: "The PV Hub Website - Business Challenge Enquiry",
+      source: "PVAdvisory Website - Business Challenge Enquiry",
       submittedAt: new Date().toISOString(),
     };
 

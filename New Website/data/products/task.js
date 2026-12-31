@@ -13,7 +13,7 @@ export const taskData = {
     { icon: "clock", label: "Pending Sign-Off Queues" },
     { icon: "lock", label: "GDPR & ISO 27001 Governed" },
   ],
-  browserUrl: "tasks.thepvhub.com / dashboard",
+  browserUrl: "tasks.pvadvisory.in / dashboard",
   browserStatus: "Enterprise Live View",
   dashboardImage: "/assets/task-dashboard.png",
   dashboardWidth: 1012,
@@ -108,7 +108,7 @@ export const taskData = {
       title: "Personal Dashboard (Open, Due Today, Overdue, Needs Action)",
       tag: "Daily Priority View",
       icon: "layers",
-      color: "text-[#2F5BFF]",
+      color: "text-[#8A2332]",
       desc: "Start every day with live counters showing Open tasks, Due today, Overdue items, tasks needing your action, and work completed this week.",
       bullets: [
         "Instant KPI breakdown of Open, Due Today, Overdue & Needs Your Action",

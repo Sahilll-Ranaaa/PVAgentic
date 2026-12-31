@@ -50,24 +50,24 @@ export function getProductIcon(name) {
 
 export const statusToneClasses = {
   emerald: "text-[#10B981] bg-[#10B981]/10 border-[#10B981]/20",
-  cyan: "text-[#38BDF8] bg-[#38BDF8]/10 border-[#38BDF8]/20",
+  cyan: "text-[#E6687A] bg-[#E6687A]/10 border-[#E6687A]/20",
   amber: "text-[#F59E0B] bg-[#F59E0B]/15 border-[#F59E0B]/30",
 };
 
 export const metricToneClasses = {
   emerald: "text-[#10B981]",
-  cyan: "text-[#38BDF8]",
+  cyan: "text-[#E6687A]",
   white: "text-white",
 };
 
 export const pillarToneClasses = {
-  blue: "bg-blue-50 text-[#2F5BFF] border-blue-100",
+  blue: "bg-[#FDF2F4] text-[#8A2332] border-[#F2D0D5]",
   purple: "bg-purple-50 text-[#7C3AED] border-purple-100",
   emerald: "bg-emerald-50 text-[#10B981] border-emerald-100",
 };
 
 export const previewBadgeToneClasses = {
   emerald: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  blue: "bg-[#EFF6FF] text-[#2563EB] border-blue-200",
+  blue: "bg-[#FDF2F4] text-[#8A2332] border-[#F2D0D5]",
   amber: "bg-amber-50 text-amber-700 border-amber-200",
 };

@@ -5,7 +5,7 @@ import AboutPeople from "@/components/about/AboutPeople";
 import Contact from "@/components/sections/Contact";
 
 export const metadata = {
-  title: "About Us | The PV Hub – Panchavaktra Advisory LLP",
+  title: "About Us | PVAdvisory – Panchavaktra Advisory LLP",
   description:
     "Learn who we are, our vision, mission, core values, end-to-end implementation ownership, and leadership drawn from Big 4 finance and technology practices.",
 };

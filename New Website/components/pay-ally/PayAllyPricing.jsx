@@ -147,11 +147,11 @@ export default function PayAllyPricing() {
   };
 
   return (
-    <section id="pricing" className="py-20 md:py-28 bg-[#F8FAFC] border-b border-[#E2E8F0]">
+    <section id="pricing" className="py-20 md:py-28 bg-[#FFFFFF] border-b border-[#E5E5E5]">
       <div className="wrap">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="eyebrow text-[#2F5BFF]">Transparent Pricing</span>
-          <h2 className="text-[32px] sm:text-[42px] font-heading font-medium tracking-tight text-[#0B1020] mb-4">
+          <span className="eyebrow text-[#8A2332]">Transparent Pricing</span>
+          <h2 className="text-[32px] sm:text-[42px] font-heading font-medium tracking-tight text-[#1C1A19] mb-4">
             Plans built to scale with your transaction volume.
           </h2>
           <p className="text-[16px] sm:text-[17px] leading-[1.65] text-[#555E70] mb-8">
@@ -159,13 +159,13 @@ export default function PayAllyPricing() {
           </p>
 
           {/* Monthly / Annual Toggle */}
-          <div className="inline-flex items-center p-1 rounded-full bg-[#F1F5F9] border border-[#E2E8F0]">
+          <div className="inline-flex items-center p-1 rounded-full bg-[#F5F5F6] border border-[#E5E5E5]">
             <button
               onClick={() => setBillingCycle("monthly")}
               className={`px-5 py-2 rounded-full text-[13.5px] font-semibold transition-all cursor-pointer ${
                 billingCycle === "monthly"
-                  ? "bg-white text-[#0B1020] shadow-sm"
-                  : "text-[#64748B] hover:text-[#0B1020]"
+                  ? "bg-white text-[#1C1A19] shadow-sm"
+                  : "text-[#64748B] hover:text-[#1C1A19]"
               }`}
             >
               Monthly Billing
@@ -174,8 +174,8 @@ export default function PayAllyPricing() {
               onClick={() => setBillingCycle("annual")}
               className={`px-5 py-2 rounded-full text-[13.5px] font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
                 billingCycle === "annual"
-                  ? "bg-[#0B1020] text-white shadow-sm"
-                  : "text-[#64748B] hover:text-[#0B1020]"
+                  ? "bg-[#1C1A19] text-white shadow-sm"
+                  : "text-[#64748B] hover:text-[#1C1A19]"
               }`}
             >
               <span>Annual Billing</span>
@@ -197,12 +197,12 @@ export default function PayAllyPricing() {
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               className={`rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all relative ${
                 plan.isPopular
-                  ? "bg-[#0B1020] text-white shadow-xl border-2 border-[#2F5BFF]"
-                  : "bg-white text-[#0B1020] border border-[#E2E8F0] hover:shadow-md"
+                  ? "bg-[#1C1A19] text-white shadow-xl border-2 border-[#8A2332]"
+                  : "bg-white text-[#1C1A19] border border-[#E5E5E5] hover:shadow-md"
               }`}
             >
               {plan.isPopular && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#2F5BFF] text-white text-[10.5px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm flex items-center gap-1">
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#8A2332] text-white text-[10.5px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm flex items-center gap-1">
                   <Sparkles className="w-3 h-3" />
                   <span>Most Popular</span>
                 </div>
@@ -211,7 +211,7 @@ export default function PayAllyPricing() {
               <div>
                 <span
                   className={`text-[12px] font-bold uppercase tracking-wider block mb-2 ${
-                    plan.isPopular ? "text-[#38BDF8]" : "text-[#2F5BFF]"
+                    plan.isPopular ? "text-[#E6687A]" : "text-[#8A2332]"
                   }`}
                 >
                   {plan.badge}
@@ -229,7 +229,7 @@ export default function PayAllyPricing() {
                   {plan.desc}
                 </p>
 
-                <div className="mb-6 pb-6 border-b border-[#E2E8F0]/30">
+                <div className="mb-6 pb-6 border-b border-[#E5E5E5]/30">
                   <div className="flex items-baseline flex-wrap gap-x-1.5">
                     <span className="text-3xl font-extrabold font-heading">
                       {billingCycle === "annual" ? plan.priceAnnual : plan.priceMonthly}
@@ -270,10 +270,10 @@ export default function PayAllyPricing() {
                     <li key={fIdx} className="flex items-start gap-2.5">
                       <Check
                         className={`w-4 h-4 mt-0.5 shrink-0 ${
-                          plan.isPopular ? "text-[#38BDF8]" : "text-[#2F5BFF]"
+                          plan.isPopular ? "text-[#E6687A]" : "text-[#8A2332]"
                         }`}
                       />
-                      <span className={plan.isPopular ? "text-[#CBD5E1]" : "text-[#334155]"}>
+                      <span className={plan.isPopular ? "text-[#CBD5E1]" : "text-[#4A4441]"}>
                         {feat}
                       </span>
                     </li>
@@ -319,17 +319,17 @@ export default function PayAllyPricing() {
                 setShowCompare((prev) => !prev);
               }
             }}
-            className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-[#CBD5E1] border-l-4 border-l-[#0A1226] hover:border-[#1b2540] rounded-2xl px-6 py-5 shadow-sm hover:shadow-md transition-all cursor-pointer"
+            className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-[#D4D4D8] border-l-4 border-l-[#8A2332] hover:border-[#6E1B27] rounded-2xl px-6 py-5 shadow-sm hover:shadow-md transition-all cursor-pointer"
           >
             <div>
-              <h3 className="text-[20px] sm:text-[24px] font-heading font-semibold text-[#0B1020]">
+              <h3 className="text-[20px] sm:text-[24px] font-heading font-semibold text-[#1C1A19]">
                 Compare Plans Breakdown
               </h3>
               <p className="text-[14px] text-[#64748B] mt-1">
                 Detailed feature, integration, and support comparison across all Pay-Ally editions.
               </p>
             </div>
-            <span className="inline-flex items-center gap-2 self-start sm:self-auto px-5 py-2.5 rounded-full bg-[#0A1226] group-hover:bg-[#1b2540] text-white text-[13.5px] font-semibold shadow-xs transition-colors shrink-0">
+            <span className="inline-flex items-center gap-2 self-start sm:self-auto px-5 py-2.5 rounded-full bg-[#8A2332] group-hover:bg-[#6E1B27] text-white text-[13.5px] font-semibold shadow-xs transition-colors shrink-0">
               <span>{showCompare ? "Hide Comparison" : "Show Comparison"}</span>
               <ChevronDown
                 className={`w-4 h-4 text-white transition-transform duration-200 ${
@@ -340,18 +340,18 @@ export default function PayAllyPricing() {
           </div>
 
           {showCompare && (
-            <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] shadow-sm">
               <div className="overflow-x-auto md:overflow-visible rounded-2xl">
                 <table className="w-full min-w-[780px] text-left border-separate border-spacing-0">
                   <thead>
-                    <tr className="bg-[#0B1020] text-white">
-                      <th className="sticky top-[89px] z-30 bg-[#0B1020] rounded-tl-2xl py-4 px-5 text-[13px] font-semibold uppercase tracking-wider w-[32%] shadow-[0_2px_8px_rgba(11,16,32,0.12)]">
+                    <tr className="bg-[#1C1A19] text-white">
+                      <th className="sticky top-[89px] z-30 bg-[#1C1A19] rounded-tl-2xl py-4 px-5 text-[13px] font-semibold uppercase tracking-wider w-[32%] shadow-[0_2px_8px_rgba(11,16,32,0.12)]">
                         Plan Features
                       </th>
                       {plans.map((plan, pIdx) => (
                         <th
                           key={plan.name}
-                          className={`sticky top-[89px] z-30 bg-[#0B1020] py-4 px-4 text-center w-[17%] shadow-[0_2px_8px_rgba(11,16,32,0.12)] ${
+                          className={`sticky top-[89px] z-30 bg-[#1C1A19] py-4 px-4 text-center w-[17%] shadow-[0_2px_8px_rgba(11,16,32,0.12)] ${
                             pIdx === plans.length - 1 ? "rounded-tr-2xl" : ""
                           }`}
                         >
@@ -372,10 +372,10 @@ export default function PayAllyPricing() {
                   <tbody>
                     {comparisonSections.map((section) => (
                       <React.Fragment key={section.title}>
-                        <tr className="bg-[#F8FAFC] border-y border-[#E2E8F0]">
+                        <tr className="bg-[#FFFFFF] border-y border-[#E5E5E5]">
                           <td
                             colSpan={5}
-                            className="py-3 px-5 text-[12px] font-bold uppercase tracking-wider text-[#2F5BFF]"
+                            className="py-3 px-5 text-[12px] font-bold uppercase tracking-wider text-[#8A2332]"
                           >
                             {section.title}
                           </td>
@@ -387,13 +387,13 @@ export default function PayAllyPricing() {
                               rIdx % 2 === 1 ? "bg-[#FAFAFA]" : "bg-white"
                             }`}
                           >
-                            <td className="py-3.5 px-5 text-[13.5px] font-medium text-[#0B1020]">
+                            <td className="py-3.5 px-5 text-[13.5px] font-medium text-[#1C1A19]">
                               {row.name}
                             </td>
                             {row.values.map((val, pIdx) => (
                               <td
                                 key={pIdx}
-                                className="py-3.5 px-4 text-center text-[13px] font-medium text-[#334155]"
+                                className="py-3.5 px-4 text-center text-[13px] font-medium text-[#4A4441]"
                               >
                                 {typeof val === "boolean" ? (
                                   val ? (

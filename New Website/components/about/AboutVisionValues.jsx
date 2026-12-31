@@ -9,7 +9,7 @@ export default function AboutVisionValues() {
   return (
     <section
       id="values"
-      className="py-20 md:py-28 bg-[#F8FAFC] border-b border-[#E2E8F0]"
+      className="py-20 md:py-28 bg-[#FFFFFF] border-b border-[#E5E5E5]"
     >
       <div className="wrap space-y-16">
         {/* Vision & Mission */}
@@ -23,13 +23,13 @@ export default function AboutVisionValues() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="bg-white rounded-3xl p-8 border border-[#E2E8F0] shadow-sm flex flex-col justify-between"
+                className="bg-white rounded-3xl p-8 border border-[#E5E5E5] shadow-sm flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#2F5BFF] border border-blue-100 flex items-center justify-center mb-5">
+                  <div className="w-11 h-11 rounded-xl bg-[#FDF2F4] text-[#8A2332] border border-[#F2D0D5] flex items-center justify-center mb-5">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-[24px] font-heading font-semibold text-[#0B1020] mb-3">
+                  <h3 className="text-[24px] font-heading font-semibold text-[#1C1A19] mb-3">
                     {item.title}
                   </h3>
                   <p className="text-[15.5px] leading-[1.7] text-[#4B5364]">
@@ -44,8 +44,8 @@ export default function AboutVisionValues() {
         {/* Core Values Grid */}
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="eyebrow text-[#2F5BFF]">Our Values</span>
-            <h2 className="text-[30px] sm:text-[38px] font-heading font-medium tracking-tight text-[#0B1020]">
+            <span className="eyebrow text-[#8A2332]">Our Values</span>
+            <h2 className="text-[30px] sm:text-[38px] font-heading font-medium tracking-tight text-[#1C1A19]">
               Principles that guide every engagement.
             </h2>
           </div>
@@ -58,14 +58,14 @@ export default function AboutVisionValues() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.4, delay: idx * 0.06 }}
-                className="bg-white rounded-2xl p-6 border border-[#E2E8F0] shadow-xs flex items-start gap-4 hover:shadow-md transition-all"
+                className="bg-white rounded-2xl p-6 border border-[#E5E5E5] shadow-xs flex items-start gap-4 hover:shadow-md transition-all"
               >
                 <div
                   className="w-1.5 h-12 rounded-full shrink-0 mt-0.5"
                   style={{ backgroundColor: val.accent }}
                 />
                 <div>
-                  <h3 className="text-[18px] font-heading font-semibold text-[#0B1020] mb-1">
+                  <h3 className="text-[18px] font-heading font-semibold text-[#1C1A19] mb-1">
                     {val.title}
                   </h3>
                   <p className="text-[14px] text-[#555E70] leading-relaxed">

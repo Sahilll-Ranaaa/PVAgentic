@@ -1,6 +1,6 @@
 export const siteConfig = {
-  name: "The PV Hub",
-  title: "The PV Hub – Enterprise process automation",
+  name: "PVAdvisory",
+  title: "PVAdvisory – Enterprise process automation",
   description:
     "Autonomous Enterprise AI. Six AI-powered platforms connect procurement, accounts payable, compliance, and fixed assets into one unified audit-ready layer.",
   contactEmail: "info@pvadvisory.in",
@@ -438,11 +438,11 @@ export const implementationData = {
   eyebrow: "Implementation",
   heading: "From first conversation to go-live",
   description:
-    "Implementation often decides whether a rollout works. We run it ourselves, so the process that goes live is the one we agreed with your team. Product rollouts typically take six to ten weeks. Custom work is scoped individually.",
+    "Implementation often decides whether a rollout works. We run it ourselves, so the process that goes live is the one we agreed with your team. Product rollouts typically take two weeks. Custom work is scoped individually.",
   steps: [
     {
       num: "01",
-      phase: "Weeks 1 to 4",
+      phase: "Days 1–4",
       title: "Prepare & configure",
       subtitle: "Start with your business, not a blank system.",
       description:
@@ -455,7 +455,7 @@ export const implementationData = {
     },
     {
       num: "02",
-      phase: "Weeks 5 to 8",
+      phase: "Days 5–8",
       title: "Validate",
       subtitle: "Make sure it works before you go live.",
       description:
@@ -468,7 +468,7 @@ export const implementationData = {
     },
     {
       num: "03",
-      phase: "Week 9",
+      phase: "Days 9–12",
       title: "Enable",
       subtitle: "Get your people ready for the change.",
       description:
@@ -481,7 +481,7 @@ export const implementationData = {
     },
     {
       num: "04",
-      phase: "From week 10",
+      phase: "From Day 13",
       title: "Embed & improve",
       subtitle: "Keep the momentum after launch.",
       description:
@@ -823,7 +823,7 @@ export const faqsData = [
   {
     question: "How long does implementation take?",
     answer:
-      "Most rollouts go live in six to ten weeks, depending on how many business processes and legal entities are in scope.",
+      "Most rollouts go live in two weeks, depending on how many business processes and legal entities are in scope.",
   },
   {
     question: "How is our data protected?",

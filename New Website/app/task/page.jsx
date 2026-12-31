@@ -8,7 +8,7 @@ import ProductDemo from "@/components/product-sections/ProductDemo";
 import { taskData } from "@/data/products/task";
 
 export const metadata = {
-  title: "Task | Organise Work & Keep Things Moving | The PV Hub",
+  title: "Task | Organise Work & Keep Things Moving | PVAdvisory",
   description:
     "Real-time visibility into cross-functional activities, clear task ownership, recurring operational checklists, and pending sign-offs.",
 };

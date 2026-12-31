@@ -11,12 +11,12 @@ export default function ProductProblem({ data }) {
   return (
     <section
       id="problem"
-      className="py-20 md:py-28 bg-[#FFFFFF] border-b border-[#E2E8F0]"
+      className="py-20 md:py-28 bg-[#FFFFFF] border-b border-[#E5E5E5]"
     >
       <div className="wrap">
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="eyebrow text-[#2F5BFF]">The Operational Problem</span>
-          <h2 className="text-[32px] sm:text-[42px] lg:text-[48px] font-heading font-medium tracking-tight text-[#0B1020] mb-4">
+          <span className="eyebrow text-[#8A2332]">The Operational Problem</span>
+          <h2 className="text-[32px] sm:text-[42px] lg:text-[48px] font-heading font-medium tracking-tight text-[#1C1A19] mb-4">
             {data.problemTitle}
           </h2>
           <p className="text-[16px] sm:text-[17px] leading-[1.65] text-[#555E70]">
@@ -30,15 +30,15 @@ export default function ProductProblem({ data }) {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6 }}
-            className="bg-[#FAFAFA] rounded-3xl p-7 sm:p-9 border border-[#E2E8F0] shadow-sm flex flex-col justify-between"
+            className="bg-[#FAFAFA] rounded-3xl p-7 sm:p-9 border border-[#E5E5E5] shadow-sm flex flex-col justify-between"
           >
             <div>
-              <div className="flex items-center gap-3.5 pb-5 border-b border-[#E2E8F0]">
+              <div className="flex items-center gap-3.5 pb-5 border-b border-[#E5E5E5]">
                 <div className="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center font-bold shrink-0">
                   <XCircle className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-[20px] sm:text-[22px] font-bold text-[#0B1020]">
+                  <h3 className="text-[20px] sm:text-[22px] font-bold text-[#1C1A19]">
                     {data.problemTraditionalTitle}
                   </h3>
                   <p className="text-[13px] text-[#64748B]">
@@ -66,18 +66,18 @@ export default function ProductProblem({ data }) {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6 }}
-            className="bg-[#FFFFFF] rounded-3xl p-7 sm:p-9 border-2 border-[#2F5BFF] shadow-[0_20px_50px_-15px_rgba(47,91,255,0.15)] flex flex-col justify-between relative overflow-hidden"
+            className="bg-[#FFFFFF] rounded-3xl p-7 sm:p-9 border-2 border-[#8A2332] shadow-[0_20px_50px_-15px_rgba(138,35,50,0.15)] flex flex-col justify-between relative overflow-hidden"
           >
             <div>
               <div className="flex items-center gap-3.5 pb-5 border-b border-[#F1F5F9]">
-                <div className="w-10 h-10 rounded-xl bg-[#2F5BFF] text-white flex items-center justify-center font-bold shrink-0 shadow-sm">
+                <div className="w-10 h-10 rounded-xl bg-[#8A2332] text-white flex items-center justify-center font-bold shrink-0 shadow-sm">
                   <CheckCircle className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-[20px] sm:text-[22px] font-bold text-[#0B1020]">
+                  <h3 className="text-[20px] sm:text-[22px] font-bold text-[#1C1A19]">
                     {data.problemModernTitle}
                   </h3>
-                  <p className="text-[13px] text-[#2F5BFF] font-semibold">
+                  <p className="text-[13px] text-[#8A2332] font-semibold">
                     {data.problemModernSub}
                   </p>
                 </div>
@@ -87,9 +87,9 @@ export default function ProductProblem({ data }) {
                 {data.problemModernPoints.map((pt, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-3 text-[#0B1020] text-[14.5px] font-medium"
+                    className="flex items-start gap-3 text-[#1C1A19] text-[14.5px] font-medium"
                   >
-                    <Check className="w-4.5 h-4.5 text-[#2F5BFF] mt-0.5 shrink-0" />
+                    <Check className="w-4.5 h-4.5 text-[#8A2332] mt-0.5 shrink-0" />
                     <span>{pt}</span>
                   </li>
                 ))}

@@ -7,7 +7,7 @@ import FamAllySecurity from "@/components/fam-ally/FamAllySecurity";
 import FamAllyDemo from "@/components/fam-ally/FamAllyDemo";
 
 export const metadata = {
-  title: "Fam-Ally | Fixed Asset Management... Simplified! | The PV Hub",
+  title: "Fam-Ally | Fixed Asset Management... Simplified! | PVAdvisory",
   description:
     "A cloud-based all-inclusive Fixed Assets Management Solution that automates the entire lifecycle of fixed assets from commission to retirement with Barcode, QR & RFID audits.",
 };

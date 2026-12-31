@@ -13,7 +13,7 @@ export const expenseData = {
     { icon: "check", label: "Multi-Level Approvals" },
     { icon: "lock", label: "GDPR & ISO 27001 Compliant" },
   ],
-  browserUrl: "expense.thepvhub.com / claims / workbench",
+  browserUrl: "expense.pvadvisory.in / claims / workbench",
   browserStatus: "AI-OCR & Claims Queue Live",
   cockpitTitle: "Corporate Expense & Claims Hub",
   cockpitSubtitle: "Live Reimbursement Queue",
@@ -103,7 +103,7 @@ export const expenseData = {
       title: "AI-OCR Receipt Capture",
       tag: "Snap, Read & Review",
       icon: "scan",
-      color: "text-[#2F5BFF]",
+      color: "text-[#8A2332]",
       desc: "Employees snap or upload receipt photos and PDFs; AI-OCR reads merchant, date, category, currency, and line totals so users only review and correct before adding to a claim.",
       bullets: [
         "Reads thermal bills, travel invoices, and digital receipts accurately",

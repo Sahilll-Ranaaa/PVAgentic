@@ -34,7 +34,7 @@ const nodes = [
   },
 ];
 
-export default function AiArchitecture() {
+export default function AiArchitecture({ bgClass = "bg-[#FFFFFF]" }) {
   const [activeAi, setActiveAi] = useState("match"); // matches default view in design
   const [isHovered, setIsHovered] = useState(false);
   const timerRef = useRef(null);
@@ -63,7 +63,7 @@ export default function AiArchitecture() {
       id="ai-intelligence"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="py-20 md:py-28 bg-[#FFFFFF] border-t border-b border-[#E2E8F0] overflow-hidden"
+      className={`py-20 md:py-28 ${bgClass} border-t border-b border-[#E5E5E5] overflow-hidden`}
     >
       <div className="wrap">
         {/* Section Header */}
@@ -74,9 +74,7 @@ export default function AiArchitecture() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
         >
-          <span className="ai-eyebrow-pill">
-            <span className="ai-spark-dot"></span> Built-in AI Intelligence
-          </span>
+          <span className="eyebrow">Built-in AI Intelligence</span>
           <h2>Autonomous AI that audits, matches &amp; protects in real time.</h2>
           <p>
             Hover over any AI core along the semi-circle dial to preview neural
@@ -94,8 +92,8 @@ export default function AiArchitecture() {
               <svg className="ai-dial-svg" viewBox="0 0 400 420">
                 <defs>
                   <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#2F5BFF" stopOpacity="0.3" />
-                    <stop offset="50%" stopColor="#2F5BFF" stopOpacity="0.95" />
+                    <stop offset="0%" stopColor="#8A2332" stopOpacity="0.3" />
+                    <stop offset="50%" stopColor="#8A2332" stopOpacity="0.95" />
                     <stop offset="100%" stopColor="#4F46E5" stopOpacity="0.3" />
                   </linearGradient>
                   <filter id="dialGlow" x="-20%" y="-20%" width="140%" height="140%">
@@ -151,7 +149,7 @@ export default function AiArchitecture() {
                     y2: activeNode.cy,
                   }}
                   transition={{ type: "spring", stiffness: 220, damping: 26 }}
-                  stroke="#2F5BFF"
+                  stroke="#8A2332"
                   strokeWidth="2"
                   strokeDasharray="3 3"
                 />
@@ -163,7 +161,7 @@ export default function AiArchitecture() {
                   }}
                   transition={{ type: "spring", stiffness: 220, damping: 26 }}
                   r="5"
-                  fill="#2F5BFF"
+                  fill="#8A2332"
                   filter="url(#dialGlow)"
                 />
                 <motion.circle
@@ -182,7 +180,7 @@ export default function AiArchitecture() {
                   }}
                   r="9"
                   fill="none"
-                  stroke="#2F5BFF"
+                  stroke="#8A2332"
                   strokeWidth="1.5"
                 />
               </svg>
@@ -201,7 +199,7 @@ export default function AiArchitecture() {
                 />
                 <div className="ai-core-center">
                   <motion.svg
-                    className="w-[18px] h-[18px] fill-[#2F5BFF] text-[#2F5BFF]"
+                    className="w-[18px] h-[18px] fill-[#8A2332] text-[#8A2332]"
                     viewBox="0 0 24 24"
                     animate={{ rotate: [0, 360] }}
                     transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
@@ -418,7 +416,7 @@ export default function AiArchitecture() {
                         <div className="ocr-line" style={{ width: "75%" }}></div>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "10px", paddingTop: "8px", borderTop: "1px dashed #E2E8F0" }}>
                           <span style={{ fontSize: "11px", color: "#64748B" }}>Line Items: 14 Extracted</span>
-                          <span style={{ fontSize: "13.5px", fontWeight: "700", color: "#0B1020" }}>₹3,84,200.00</span>
+                          <span style={{ fontSize: "13.5px", fontWeight: "700", color: "#1C1A19" }}>₹3,84,200.00</span>
                         </div>
                       </div>
                     </div>
@@ -495,9 +493,9 @@ export default function AiArchitecture() {
                           animate={{
                             scale: [1, 1.1, 1],
                             boxShadow: [
-                              "0 0 0 0 rgba(47,91,255,0.4)",
-                              "0 0 0 10px rgba(47,91,255,0)",
-                              "0 0 0 0 rgba(47,91,255,0.4)",
+                              "0 0 0 0 rgba(138,35,50,0.4)",
+                              "0 0 0 10px rgba(138,35,50,0)",
+                              "0 0 0 0 rgba(138,35,50,0.4)",
                             ],
                           }}
                           transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }}
@@ -583,7 +581,7 @@ export default function AiArchitecture() {
                           transition={{ repeat: Infinity, duration: 4, ease: "linear" }}
                         />
                         <div style={{ zIndex: 2, textAlign: "center" }}>
-                          <div style={{ fontSize: "24px", fontWeight: "700", color: "#0B1020", letterSpacing: "-.03em" }}>
+                          <div style={{ fontSize: "24px", fontWeight: "700", color: "#1C1A19", letterSpacing: "-.03em" }}>
                             96<span style={{ fontSize: "14px", color: "#059669" }}>/100</span>
                           </div>
                           <div style={{ fontSize: "10px", fontWeight: "700", color: "#059669", letterSpacing: ".05em", textTransform: "uppercase" }}>

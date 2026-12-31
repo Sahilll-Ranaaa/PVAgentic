@@ -7,7 +7,7 @@ import CompAllySecurity from "@/components/comp-ally/CompAllySecurity";
 import CompAllyDemo from "@/components/comp-ally/CompAllyDemo";
 
 export const metadata = {
-  title: "Comp-Ally | Cloud-Based Compliance Tracking Software | The PV Hub",
+  title: "Comp-Ally | Cloud-Based Compliance Tracking Software | PVAdvisory",
   description:
     "Comp-Ally is a simple cloud-based compliance tracking software that tracks compliance tasks, sends automatic due-date alerts, triggers reviewer escalations, and centralizes proofs.",
 };
