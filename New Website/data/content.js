@@ -361,12 +361,12 @@ export const aiIntelligentAutomationData = {
 
 export const customTechData = {
   eyebrow: "Custom Engineering",
-  heading: "Custom technology implementation and automation",
+  heading: "AI technology implementation and automation",
   intro:
     "Tailored systems and automated workflows engineered around the way your enterprise actually works.",
   bullets: [
     {
-      title: "Tailored application development",
+      title: "Custom application development",
       description:
         "Custom-built web and business applications engineered to fit specific enterprise workflows and compliance requirements.",
       icon: "Code2",
